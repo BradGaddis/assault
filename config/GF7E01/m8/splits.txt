@@ -5,3 +5,804 @@ Sections:
 	.rodata     type:rodata align:16
 	.data       type:data align:16
 	.bss        type:bss align:16
+
+_unresolved:
+	.text       start:0x00000000 end:0x000000B8
+
+_epilog:
+	.text       start:0x000000B8 end:0x00000104
+
+_prolog:
+	.text       start:0x00000104 end:0x00000160
+
+fn_11_160:
+	.text       start:0x00000160 end:0x00000208
+
+fn_11_208:
+	.text       start:0x00000208 end:0x0000027C
+
+fn_11_27C:
+	.text       start:0x0000027C end:0x00000334
+
+fn_11_334:
+	.text       start:0x00000334 end:0x00000348
+
+fn_11_348:
+	.text       start:0x00000348 end:0x0000035C
+
+fn_11_35C:
+	.text       start:0x0000035C end:0x00000370
+
+fn_11_370:
+	.text       start:0x00000370 end:0x00000458
+
+fn_11_458:
+	.text       start:0x00000458 end:0x000004A0
+
+fn_11_4A0:
+	.text       start:0x000004A0 end:0x00000500
+
+fn_11_14B8:
+	.text       start:0x000014B8 end:0x00001720
+	.rodata     start:0x00000390 end:0x00000398
+
+fn_11_1720:
+	.text       start:0x00001720 end:0x000018A4
+
+fn_11_1A48:
+	.text       start:0x00001A48 end:0x00001AD4
+
+fn_11_1BD4:
+	.text       start:0x00001BD4 end:0x00001C00
+
+fn_11_1D0C:
+	.text       start:0x00001D0C end:0x00001D38
+
+fn_11_1E44:
+	.text       start:0x00001E44 end:0x00001E64
+
+fn_11_1F10:
+	.text       start:0x00001F10 end:0x00001F88
+
+fn_11_2244:
+	.text       start:0x00002244 end:0x000022D0
+
+fn_11_3F38:
+	.text       start:0x00003F38 end:0x00003F60
+
+fn_11_3F60:
+	.text       start:0x00003F60 end:0x00003F88
+
+fn_11_3F88:
+	.text       start:0x00003F88 end:0x00003FB0
+
+fn_11_3FB0:
+	.text       start:0x00003FB0 end:0x00003FD8
+
+fn_11_3FD8:
+	.text       start:0x00003FD8 end:0x00004000
+
+fn_11_4000:
+	.text       start:0x00004000 end:0x00004028
+
+fn_11_4028:
+	.text       start:0x00004028 end:0x000040C4
+
+fn_11_40C4:
+	.text       start:0x000040C4 end:0x000040E8
+
+fn_11_40E8:
+	.text       start:0x000040E8 end:0x0000410C
+
+fn_11_410C:
+	.text       start:0x0000410C end:0x00004130
+
+fn_11_4130:
+	.text       start:0x00004130 end:0x00004154
+
+fn_11_4154:
+	.text       start:0x00004154 end:0x00004178
+
+fn_11_4178:
+	.text       start:0x00004178 end:0x0000419C
+
+fn_11_419C:
+	.text       start:0x0000419C end:0x000041C0
+
+fn_11_41C0:
+	.text       start:0x000041C0 end:0x000041E4
+
+fn_11_41E4:
+	.text       start:0x000041E4 end:0x00004210
+
+fn_11_4210:
+	.text       start:0x00004210 end:0x0000426C
+
+fn_11_4DA0:
+	.text       start:0x00004DA0 end:0x00004E58
+
+fn_11_5440:
+	.text       start:0x00005440 end:0x000054B8
+
+fn_11_5960:
+	.text       start:0x00005960 end:0x00005A14
+
+fn_11_5C1C:
+	.text       start:0x00005C1C end:0x00005CDC
+
+fn_11_60D8:
+	.text       start:0x000060D8 end:0x0000615C
+
+fn_11_615C:
+	.text       start:0x0000615C end:0x0000620C
+
+fn_11_687C:
+	.text       start:0x0000687C end:0x000069FC
+
+fn_11_69FC:
+	.text       start:0x000069FC end:0x00006A50
+
+fn_11_7ED0:
+	.text       start:0x00007ED0 end:0x00008028
+	.rodata     start:0x000007F0 end:0x000007F8
+
+fn_11_8028:
+	.text       start:0x00008028 end:0x000080B4
+
+fn_11_8CDC:
+	.text       start:0x00008CDC end:0x00008DC0
+
+fn_11_8FB0:
+	.text       start:0x00008FB0 end:0x00009110
+
+fn_11_9110:
+	.text       start:0x00009110 end:0x00009324
+
+fn_11_9324:
+	.text       start:0x00009324 end:0x000093A8
+
+fn_11_9754:
+	.text       start:0x00009754 end:0x000098AC
+
+fn_11_A39C:
+	.text       start:0x0000A39C end:0x0000A474
+
+fn_11_A474:
+	.text       start:0x0000A474 end:0x0000A4F8
+
+fn_11_A75C:
+	.text       start:0x0000A75C end:0x0000A8C4
+
+fn_11_AFB8:
+	.text       start:0x0000AFB8 end:0x0000AFE8
+
+fn_11_AFE8:
+	.text       start:0x0000AFE8 end:0x0000B0D0
+
+fn_11_B0D0:
+	.text       start:0x0000B0D0 end:0x0000B1DC
+
+fn_11_B1DC:
+	.text       start:0x0000B1DC end:0x0000B24C
+
+fn_11_B24C:
+	.text       start:0x0000B24C end:0x0000B3CC
+
+fn_11_B9FC:
+	.text       start:0x0000B9FC end:0x0000BA98
+
+fn_11_BD0C:
+	.text       start:0x0000BD0C end:0x0000BE08
+
+fn_11_BE08:
+	.text       start:0x0000BE08 end:0x0000BF4C
+
+fn_11_BF4C:
+	.text       start:0x0000BF4C end:0x0000C094
+
+fn_11_C094:
+	.text       start:0x0000C094 end:0x0000C0E0
+
+fn_11_C6AC:
+	.text       start:0x0000C6AC end:0x0000C7F8
+
+fn_11_C7F8:
+	.text       start:0x0000C7F8 end:0x0000C85C
+
+fn_11_C85C:
+	.text       start:0x0000C85C end:0x0000C888
+
+fn_11_C888:
+	.text       start:0x0000C888 end:0x0000C8CC
+
+fn_11_C8CC:
+	.text       start:0x0000C8CC end:0x0000CA10
+
+fn_11_CA10:
+	.text       start:0x0000CA10 end:0x0000CA5C
+
+fn_11_CA5C:
+	.text       start:0x0000CA5C end:0x0000CAD4
+
+fn_11_D238:
+	.text       start:0x0000D238 end:0x0000D300
+
+fn_11_D300:
+	.text       start:0x0000D300 end:0x0000D3A8
+
+fn_11_D784:
+	.text       start:0x0000D784 end:0x0000D90C
+	.rodata     start:0x00000A50 end:0x00000A58
+
+fn_11_D90C:
+	.text       start:0x0000D90C end:0x0000DA14
+
+fn_11_DE1C:
+	.text       start:0x0000DE1C end:0x0000DFE8
+	.rodata     start:0x00000A80 end:0x00000A88
+
+fn_11_DFE8:
+	.text       start:0x0000DFE8 end:0x0000E0EC
+
+fn_11_E708:
+	.text       start:0x0000E708 end:0x0000E778
+
+fn_11_F824:
+	.text       start:0x0000F824 end:0x0000F974
+
+fn_11_F974:
+	.text       start:0x0000F974 end:0x0000FA80
+
+fn_11_FA80:
+	.text       start:0x0000FA80 end:0x0000FB70
+
+fn_11_10644:
+	.text       start:0x00010644 end:0x000107E8
+
+fn_11_10CD4:
+	.text       start:0x00010CD4 end:0x00010DE8
+
+fn_11_10DE8:
+	.text       start:0x00010DE8 end:0x00010E98
+
+fn_11_10E98:
+	.text       start:0x00010E98 end:0x00010FA8
+
+fn_11_10FA8:
+	.text       start:0x00010FA8 end:0x00010FFC
+
+fn_11_1147C:
+	.text       start:0x0001147C end:0x000115AC
+
+fn_11_115AC:
+	.text       start:0x000115AC end:0x00011630
+
+fn_11_13070:
+	.text       start:0x00013070 end:0x0001312C
+
+fn_11_1312C:
+	.text       start:0x0001312C end:0x00013240
+
+fn_11_16180:
+	.text       start:0x00016180 end:0x000161AC
+
+fn_11_161AC:
+	.text       start:0x000161AC end:0x000161C8
+
+fn_11_161C8:
+	.text       start:0x000161C8 end:0x000161EC
+
+fn_11_16710:
+	.text       start:0x00016710 end:0x00016770
+
+fn_11_16770:
+	.text       start:0x00016770 end:0x00016794
+
+fn_11_1761C:
+	.text       start:0x0001761C end:0x00017720
+
+fn_11_17720:
+	.text       start:0x00017720 end:0x00017758
+
+fn_11_1905C:
+	.text       start:0x0001905C end:0x000190BC
+
+fn_11_1990C:
+	.text       start:0x0001990C end:0x0001995C
+
+fn_11_1995C:
+	.text       start:0x0001995C end:0x00019988
+
+fn_11_1A818:
+	.text       start:0x0001A818 end:0x0001A848
+
+fn_11_1A848:
+	.text       start:0x0001A848 end:0x0001A958
+
+fn_11_1AF50:
+	.text       start:0x0001AF50 end:0x0001B164
+
+fn_11_1CDE8:
+	.text       start:0x0001CDE8 end:0x0001CE48
+
+fn_11_1CE48:
+	.text       start:0x0001CE48 end:0x0001CE6C
+
+fn_11_1CE6C:
+	.text       start:0x0001CE6C end:0x0001CEF8
+
+fn_11_1E26C:
+	.text       start:0x0001E26C end:0x0001E2CC
+
+fn_11_1E470:
+	.text       start:0x0001E470 end:0x0001E494
+
+fn_11_1E9B0:
+	.text       start:0x0001E9B0 end:0x0001EA9C
+
+fn_11_1F5E0:
+	.text       start:0x0001F5E0 end:0x0001F640
+
+fn_11_1F640:
+	.text       start:0x0001F640 end:0x0001F6CC
+
+fn_11_1F6CC:
+	.text       start:0x0001F6CC end:0x0001F6F0
+
+fn_11_1FC00:
+	.text       start:0x0001FC00 end:0x0001FCEC
+
+fn_11_215BC:
+	.text       start:0x000215BC end:0x0002161C
+
+fn_11_217D0:
+	.text       start:0x000217D0 end:0x000217F4
+
+fn_11_244F0:
+	.text       start:0x000244F0 end:0x00024550
+
+fn_11_24550:
+	.text       start:0x00024550 end:0x00024574
+
+fn_11_24574:
+	.text       start:0x00024574 end:0x000245F0
+
+fn_11_26644:
+	.text       start:0x00026644 end:0x00026838
+
+fn_11_26838:
+	.text       start:0x00026838 end:0x00026898
+
+fn_11_26898:
+	.text       start:0x00026898 end:0x000268BC
+
+fn_11_29430:
+	.text       start:0x00029430 end:0x00029490
+
+fn_11_29490:
+	.text       start:0x00029490 end:0x000294B4
+
+fn_11_294B4:
+	.text       start:0x000294B4 end:0x00029540
+
+fn_11_2A590:
+	.text       start:0x0002A590 end:0x0002A788
+
+fn_11_2A788:
+	.text       start:0x0002A788 end:0x0002A7E8
+
+fn_11_2A7E8:
+	.text       start:0x0002A7E8 end:0x0002A80C
+
+fn_11_2B1DC:
+	.text       start:0x0002B1DC end:0x0002B2C8
+
+fn_11_2B2C8:
+	.text       start:0x0002B2C8 end:0x0002B370
+
+fn_11_2B370:
+	.text       start:0x0002B370 end:0x0002B458
+
+tu_11_2B5AC:
+	.text       start:0x0002B5AC end:0x0002B72C
+
+fn_11_2B72C:
+	.text       start:0x0002B72C end:0x0002B780
+
+fn_11_2BF18:
+	.text       start:0x0002BF18 end:0x0002BF4C
+
+fn_11_2C114:
+	.text       start:0x0002C114 end:0x0002C22C
+
+fn_11_2C22C:
+	.text       start:0x0002C22C end:0x0002C230
+
+fn_11_2C230:
+	.text       start:0x0002C230 end:0x0002C354
+
+fn_11_2C354:
+	.text       start:0x0002C354 end:0x0002C394
+
+fn_11_2DAC8:
+	.text       start:0x0002DAC8 end:0x0002DB08
+
+fn_11_30630:
+	.text       start:0x00030630 end:0x00030664
+
+fn_11_30664:
+	.text       start:0x00030664 end:0x000306D0
+
+fn_11_306D0:
+	.text       start:0x000306D0 end:0x00030704
+
+fn_11_33AC4:
+	.text       start:0x00033AC4 end:0x00033BE8
+
+fn_11_33BE8:
+	.text       start:0x00033BE8 end:0x00033C30
+
+fn_11_33C30:
+	.text       start:0x00033C30 end:0x00033D20
+
+fn_11_33D20:
+	.text       start:0x00033D20 end:0x00033E64
+
+fn_11_33E64:
+	.text       start:0x00033E64 end:0x00033EB8
+
+fn_11_33EB8:
+	.text       start:0x00033EB8 end:0x00033FCC
+
+fn_11_33FCC:
+	.text       start:0x00033FCC end:0x000340BC
+
+fn_11_340BC:
+	.text       start:0x000340BC end:0x000341F0
+
+fn_11_341F0:
+	.text       start:0x000341F0 end:0x000342D8
+
+fn_11_342D8:
+	.text       start:0x000342D8 end:0x0003438C
+
+fn_11_3438C:
+	.text       start:0x0003438C end:0x00034440
+
+fn_11_34440:
+	.text       start:0x00034440 end:0x00034498
+
+fn_11_346C0:
+	.text       start:0x000346C0 end:0x00034784
+
+fn_11_34918:
+	.text       start:0x00034918 end:0x0003499C
+
+fn_11_34BCC:
+	.text       start:0x00034BCC end:0x00034C24
+
+fn_11_34C24:
+	.text       start:0x00034C24 end:0x00034C88
+
+fn_11_34C88:
+	.text       start:0x00034C88 end:0x00034CD4
+
+fn_11_35280:
+	.text       start:0x00035280 end:0x000352E4
+
+fn_11_352E4:
+	.text       start:0x000352E4 end:0x00035370
+
+fn_11_35370:
+	.text       start:0x00035370 end:0x000353D4
+
+fn_11_353D4:
+	.text       start:0x000353D4 end:0x00035460
+
+fn_11_35460:
+	.text       start:0x00035460 end:0x00035478
+
+fn_11_35478:
+	.text       start:0x00035478 end:0x00035490
+
+fn_11_35490:
+	.text       start:0x00035490 end:0x00035530
+
+fn_11_35530:
+	.text       start:0x00035530 end:0x000355CC
+
+fn_11_35784:
+	.text       start:0x00035784 end:0x00035898
+
+fn_11_35DFC:
+	.text       start:0x00035DFC end:0x00035E6C
+
+fn_11_36FC8:
+	.text       start:0x00036FC8 end:0x00036FCC
+
+fn_11_37118:
+	.text       start:0x00037118 end:0x000371AC
+
+fn_11_371AC:
+	.text       start:0x000371AC end:0x000371F4
+
+fn_11_371F4:
+	.text       start:0x000371F4 end:0x00037268
+
+fn_11_37268:
+	.text       start:0x00037268 end:0x0003731C
+
+fn_11_3731C:
+	.text       start:0x0003731C end:0x000373D8
+
+fn_11_374E8:
+	.text       start:0x000374E8 end:0x0003755C
+
+fn_11_3755C:
+	.text       start:0x0003755C end:0x00037618
+
+fn_11_38B5C:
+	.text       start:0x00038B5C end:0x00038B9C
+
+fn_11_391B4:
+	.text       start:0x000391B4 end:0x000392BC
+	.rodata     start:0x00001528 end:0x00001530
+
+fn_11_392BC:
+	.text       start:0x000392BC end:0x000392C0
+
+fn_11_393E4:
+	.text       start:0x000393E4 end:0x00039460
+
+fn_11_39460:
+	.text       start:0x00039460 end:0x00039498
+
+fn_11_39498:
+	.text       start:0x00039498 end:0x00039508
+
+fn_11_39508:
+	.text       start:0x00039508 end:0x00039544
+
+fn_11_39D5C:
+	.text       start:0x00039D5C end:0x00039E18
+
+fn_11_3A0F0:
+	.text       start:0x0003A0F0 end:0x0003A150
+
+fn_11_3A2A8:
+	.text       start:0x0003A2A8 end:0x0003A300
+
+fn_11_3A300:
+	.text       start:0x0003A300 end:0x0003A398
+
+fn_11_3A530:
+	.text       start:0x0003A530 end:0x0003A658
+	.rodata     start:0x00001588 end:0x00001590
+
+fn_11_3A85C:
+	.text       start:0x0003A85C end:0x0003A8B0
+
+fn_11_3AA60:
+	.text       start:0x0003AA60 end:0x0003AB7C
+
+fn_11_3AD28:
+	.text       start:0x0003AD28 end:0x0003AE0C
+
+fn_11_3B23C:
+	.text       start:0x0003B23C end:0x0003B2EC
+
+fn_11_3B674:
+	.text       start:0x0003B674 end:0x0003B74C
+
+fn_11_3BF48:
+	.text       start:0x0003BF48 end:0x0003C04C
+
+fn_11_3C238:
+	.text       start:0x0003C238 end:0x0003C2AC
+
+fn_11_3C2AC:
+	.text       start:0x0003C2AC end:0x0003C2E4
+
+fn_11_3C2E4:
+	.text       start:0x0003C2E4 end:0x0003C324
+
+fn_11_3C324:
+	.text       start:0x0003C324 end:0x0003C3DC
+
+fn_11_3C3DC:
+	.text       start:0x0003C3DC end:0x0003C504
+
+fn_11_3C504:
+	.text       start:0x0003C504 end:0x0003C64C
+
+fn_11_3C7F8:
+	.text       start:0x0003C7F8 end:0x0003C89C
+
+fn_11_3C89C:
+	.text       start:0x0003C89C end:0x0003C948
+
+fn_11_3C948:
+	.text       start:0x0003C948 end:0x0003C9B4
+
+fn_11_3C9B4:
+	.text       start:0x0003C9B4 end:0x0003CB28
+	.data       start:0x000019D8 end:0x000019F4
+
+fn_11_3D840:
+	.text       start:0x0003D840 end:0x0003D880
+
+fn_11_3D880:
+	.text       start:0x0003D880 end:0x0003D8E0
+
+fn_11_3D8E0:
+	.text       start:0x0003D8E0 end:0x0003D8F8
+
+fn_11_3D8F8:
+	.text       start:0x0003D8F8 end:0x0003D9D8
+
+fn_11_3DC0C:
+	.text       start:0x0003DC0C end:0x0003DE30
+	.data       start:0x00001A10 end:0x00001A2C
+
+fn_11_3E3BC:
+	.text       start:0x0003E3BC end:0x0003E3D4
+
+fn_11_3E3D4:
+	.text       start:0x0003E3D4 end:0x0003E3F8
+
+fn_11_3E3F8:
+	.text       start:0x0003E3F8 end:0x0003E41C
+
+fn_11_3E41C:
+	.text       start:0x0003E41C end:0x0003E4E8
+
+fn_11_3E4E8:
+	.text       start:0x0003E4E8 end:0x0003E51C
+
+fn_11_3E51C:
+	.text       start:0x0003E51C end:0x0003E554
+
+fn_11_3E554:
+	.text       start:0x0003E554 end:0x0003E5E8
+
+fn_11_3E5E8:
+	.text       start:0x0003E5E8 end:0x0003E684
+
+fn_11_3E884:
+	.text       start:0x0003E884 end:0x0003E944
+
+fn_11_3FA40:
+	.text       start:0x0003FA40 end:0x0003FB1C
+
+fn_11_3FB1C:
+	.text       start:0x0003FB1C end:0x0003FC9C
+
+fn_11_3FC9C:
+	.text       start:0x0003FC9C end:0x0003FCA0
+
+fn_11_3FCA0:
+	.text       start:0x0003FCA0 end:0x0003FD20
+
+fn_11_3FD20:
+	.text       start:0x0003FD20 end:0x0003FDAC
+
+fn_11_3FDAC:
+	.text       start:0x0003FDAC end:0x0003FE38
+
+fn_11_3FE38:
+	.text       start:0x0003FE38 end:0x0003FED4
+
+fn_11_3FED4:
+	.text       start:0x0003FED4 end:0x0003FF50
+
+fn_11_40180:
+	.text       start:0x00040180 end:0x000401D8
+
+fn_11_401D8:
+	.text       start:0x000401D8 end:0x00040200
+
+fn_11_40200:
+	.text       start:0x00040200 end:0x00040250
+
+fn_11_40250:
+	.text       start:0x00040250 end:0x00040254
+
+fn_11_40254:
+	.text       start:0x00040254 end:0x00040258
+
+fn_11_408D8:
+	.text       start:0x000408D8 end:0x00040920
+
+fn_11_40920:
+	.text       start:0x00040920 end:0x000409F0
+
+fn_11_409F0:
+	.text       start:0x000409F0 end:0x00040A64
+
+fn_11_40A64:
+	.text       start:0x00040A64 end:0x00040A74
+
+fn_11_40A74:
+	.text       start:0x00040A74 end:0x00040A78
+
+fn_11_40A78:
+	.text       start:0x00040A78 end:0x00040A7C
+
+fn_11_40A7C:
+	.text       start:0x00040A7C end:0x00040AB4
+
+fn_11_40AB4:
+	.text       start:0x00040AB4 end:0x00040AD0
+
+fn_11_40AD0:
+	.text       start:0x00040AD0 end:0x00040B30
+
+fn_11_40B30:
+	.text       start:0x00040B30 end:0x00040B54
+
+fn_11_40B54:
+	.text       start:0x00040B54 end:0x00040B58
+
+fn_11_40B58:
+	.text       start:0x00040B58 end:0x00040B5C
+
+fn_11_40B5C:
+	.text       start:0x00040B5C end:0x00040C84
+
+fn_11_40C84:
+	.text       start:0x00040C84 end:0x00040CB8
+
+fn_11_40CB8:
+	.text       start:0x00040CB8 end:0x00040DB0
+
+fn_11_40DB0:
+	.text       start:0x00040DB0 end:0x00040DE4
+
+fn_11_41168:
+	.text       start:0x00041168 end:0x0004135C
+
+fn_11_4135C:
+	.text       start:0x0004135C end:0x000414C4
+
+fn_11_415E8:
+	.text       start:0x000415E8 end:0x000416B8
+
+fn_11_416B8:
+	.text       start:0x000416B8 end:0x000416FC
+
+fn_11_41D64:
+	.text       start:0x00041D64 end:0x00041E04
+
+fn_11_41E04:
+	.text       start:0x00041E04 end:0x00041ED4
+
+fn_11_41ED4:
+	.text       start:0x00041ED4 end:0x00041EFC
+
+fn_11_41F98:
+	.text       start:0x00041F98 end:0x00041FDC
+
+fn_11_420F8:
+	.text       start:0x000420F8 end:0x00042154
+
+fn_11_42154:
+	.text       start:0x00042154 end:0x00042174
+
+fn_11_4234C:
+	.text       start:0x0004234C end:0x00042350
+
+fn_11_4270C:
+	.text       start:0x0004270C end:0x00042710
+
+fn_11_42A0C:
+	.text       start:0x00042A0C end:0x00042A34
+
+fn_11_42C64:
+	.text       start:0x00042C64 end:0x00042CAC
+
+fn_11_42CAC:
+	.text       start:0x00042CAC end:0x00042CB0
+
+__destroy_global_chain:
+	.text       start:0x0004336C end:0x000433C4
+	.dtors      start:0x00000000 end:0x00000004
