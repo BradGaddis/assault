@@ -557,9 +557,13 @@ config.libs = [
             Object(Matching, "fn_11_14B8", source="GF7E01/m8/fn_11_14B8.c", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1720", source="GF7E01/m8/fn_11_1720.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1A48", source="GF7E01/m8/fn_11_1A48.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(Matching, "fn_11_1AD4", source="GF7E01/m8/fn_11_1AD4.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1BD4", source="GF7E01/m8/fn_11_1BD4.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(Matching, "fn_11_1C00", source="GF7E01/m8/fn_11_1C00.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1D0C", source="GF7E01/m8/fn_11_1D0C.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(Matching, "fn_11_1D38", source="GF7E01/m8/fn_11_1D38.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1E44", source="GF7E01/m8/fn_11_1E44.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(Matching, "fn_11_1E64", source="GF7E01/m8/fn_11_1E64.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_1F10", source="GF7E01/m8/fn_11_1F10.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_2244", source="GF7E01/m8/fn_11_2244.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_3F38", source="GF7E01/m8/fn_11_3F38.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
@@ -597,8 +601,7 @@ config.libs = [
             Object(Matching, "fn_11_A39C", source="GF7E01/m8/fn_11_A39C.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_A474", source="GF7E01/m8/fn_11_A474.c", mw_version="GC/1.3", extra_cflags=['-O1,p']),
             Object(Matching, "fn_11_A75C", source="GF7E01/m8/fn_11_A75C.c", mw_version="GC/1.3.2", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
-            Object(Matching, "fn_11_AFB8", source="GF7E01/m8/fn_11_AFB8.c", mw_version="GC/3.0a3", extra_cflags=['-O4,p', '-schedule', 'off']),
-            Object(Matching, "fn_11_AFE8", source="GF7E01/m8/fn_11_AFE8.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
+            Object(Matching, "fn_11_AFB8", source="GF7E01/m8/fn_11_AFB8.c", mw_version="GC/3.0a3", extra_cflags=['-O4,p', '-schedule', 'off']), Object(Matching, "fn_11_AFE8", source="GF7E01/m8/fn_11_AFE8.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_B0D0", source="GF7E01/m8/fn_11_B0D0.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata2', '0']),
             Object(Matching, "fn_11_B1DC", source="GF7E01/m8/fn_11_B1DC.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_B24C", source="GF7E01/m8/fn_11_B24C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
@@ -658,6 +661,7 @@ config.libs = [
             Object(Matching, "fn_11_1FC00", source="GF7E01/m8/fn_11_1FC00.c", mw_version="GC/1.3.2", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_215BC", source="GF7E01/m8/fn_11_215BC.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_217D0", source="GF7E01/m8/fn_11_217D0.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(NonMatching, "fn_11_21EA0", source="GF7E01/m8/fn_11_21EA0.c", mw_version="GC/2.6", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_244F0", source="GF7E01/m8/fn_11_244F0.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_24550", source="GF7E01/m8/fn_11_24550.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_24574", source="GF7E01/m8/fn_11_24574.c", mw_version="GC/1.3", extra_cflags=['-O2,p', '-sdata', '0', '-sdata2', '0']),
@@ -676,6 +680,7 @@ config.libs = [
             Object(Matching, "tu_11_2B5AC", source="GF7E01/m8/tu_11_2B5AC.c", mw_version="GC/1.3", extra_cflags=['-O3,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_2B72C", source="GF7E01/m8/fn_11_2B72C.c", mw_version="GC/2.0", extra_cflags=['-O3,p']),
             Object(Matching, "fn_11_2BF18", source="GF7E01/m8/fn_11_2BF18.c", mw_version="GC/1.0", extra_cflags=['-O4,p']),
+            Object(NonMatching, "fn_11_2BF4C", source="GF7E01/m8/fn_11_2BF4C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_2C114", source="GF7E01/m8/fn_11_2C114.c", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_2C22C", source="GF7E01/m8/fn_11_2C22C.c", mw_version="GC/1.0", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_2C230", source="GF7E01/m8/fn_11_2C230.c", mw_version="GC/1.3", extra_cflags=['-O4,s', '-sdata', '0', '-sdata2', '0', '-Cpp_exceptions', 'off']),
@@ -709,7 +714,10 @@ config.libs = [
             Object(Matching, "fn_11_35478", source="GF7E01/m8/fn_11_35478.c", mw_version="GC/3.0a3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_35490", source="GF7E01/m8/fn_11_35490.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0']),
             Object(Matching, "fn_11_35530", source="GF7E01/m8/fn_11_35530.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(NonMatching, "fn_11_355CC", source="GF7E01/m8/fn_11_355CC.c", mw_version="GC/1.3", extra_cflags=['-O2,p', '-sdata', '0', '-sdata2', '0']),
+            Object(NonMatching, "fn_11_3569C", source="GF7E01/m8/fn_11_3569C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_35784", source="GF7E01/m8/fn_11_35784.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
+            Object(NonMatching, "fn_11_35BA4", source="GF7E01/m8/fn_11_35BA4.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_35DFC", source="GF7E01/m8/fn_11_35DFC.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_36FC8", source="GF7E01/m8/fn_11_36FC8.c", mw_version="GC/1.0", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_37118", source="GF7E01/m8/fn_11_37118.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
@@ -717,9 +725,12 @@ config.libs = [
             Object(Matching, "fn_11_371F4", source="GF7E01/m8/fn_11_371F4.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_37268", source="GF7E01/m8/fn_11_37268.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_3731C", source="GF7E01/m8/fn_11_3731C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-opt', 'nocse', '-use_lmw_stmw', 'off']),
+            Object(Matching, "fn_11_373D8", source="GF7E01/m8/fn_11_373D8.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_374E8", source="GF7E01/m8/fn_11_374E8.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_3755C", source="GF7E01/m8/fn_11_3755C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-opt', 'nocse', '-sdata', '0', '-sdata2', '0']),
+            Object(Matching, "fn_11_37854", source="GF7E01/m8/fn_11_37854.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0']),
             Object(Matching, "fn_11_38B5C", source="GF7E01/m8/fn_11_38B5C.c", mw_version="GC/1.0", extra_cflags=['-O3,p']),
+            Object(Matching, "fn_11_38F14", source="GF7E01/m8/fn_11_38F14.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_391B4", source="GF7E01/m8/fn_11_391B4.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata2', '0']),
             Object(Matching, "fn_11_392BC", source="GF7E01/m8/fn_11_392BC.c", mw_version="GC/1.0", extra_cflags=['-O2,p']),
             Object(Matching, "fn_11_393E4", source="GF7E01/m8/fn_11_393E4.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
@@ -737,6 +748,7 @@ config.libs = [
             Object(Matching, "fn_11_3B23C", source="GF7E01/m8/fn_11_3B23C.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_3B674", source="GF7E01/m8/fn_11_3B674.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_3BF48", source="GF7E01/m8/fn_11_3BF48.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-opt', 'nopropagation']),
+            Object(NonMatching, "fn_11_3C04C", source="GF7E01/m8/fn_11_3C04C.c", mw_version="GC/1.3.2", extra_cflags=['-O4,p', '-use_lmw_stmw', 'off']),
             Object(Matching, "fn_11_3C238", source="GF7E01/m8/fn_11_3C238.c", mw_version="GC/1.3", extra_cflags=['-O2,p']),
             Object(Matching, "fn_11_3C2AC", source="GF7E01/m8/fn_11_3C2AC.c", mw_version="GC/1.0", extra_cflags=['-O3,p', '-sdata', '0']),
             Object(Matching, "fn_11_3C2E4", source="GF7E01/m8/fn_11_3C2E4.c", mw_version="GC/1.0"),
@@ -797,6 +809,7 @@ config.libs = [
             Object(Matching, "fn_11_41D64", source="GF7E01/m8/fn_11_41D64.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-opt', 'nocse']),
             Object(Matching, "fn_11_41E04", source="GF7E01/m8/fn_11_41E04.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0', '-opt', 'nopropagation']),
             Object(Matching, "fn_11_41ED4", source="GF7E01/m8/fn_11_41ED4.c", mw_version="GC/1.3", extra_cflags=['-O3,p']),
+            Object(Matching, "auto_00_00041EFC_text", source="GF7E01/m8/auto_00_00041EFC_text.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
             Object(Matching, "fn_11_41F98", source="GF7E01/m8/fn_11_41F98.c", mw_version="GC/1.3", extra_cflags=['-sdata', '0']),
             Object(Matching, "fn_11_420F8", source="GF7E01/m8/fn_11_420F8.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_42154", source="GF7E01/m8/fn_11_42154.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
@@ -806,6 +819,7 @@ config.libs = [
             Object(Matching, "fn_11_42C64", source="GF7E01/m8/fn_11_42C64.c", mw_version="GC/1.3", extra_cflags=['-O4,p']),
             Object(Matching, "fn_11_42CAC", source="GF7E01/m8/fn_11_42CAC.c", mw_version="GC/1.0", extra_cflags=['-O4,p']),
             Object(Matching, "__destroy_global_chain", source="GF7E01/m8/__destroy_global_chain.c", mw_version="GC/1.3", extra_cflags=['-O4,p', '-sdata', '0', '-sdata2', '0']),
+            Object(NonMatching, "fn_11_2D680", source="GF7E01/m8/fn_11_2D680.c", mw_version="GC/1.3", extra_cflags=["-O4,p", "-sdata", "0", "-sdata2", "0"]),
         ],
     ),
 ]
@@ -827,6 +841,108 @@ def link_order_callback(module_id: int, objects: List[str]) -> List[str]:
 
 # Uncomment to enable the link order callback.
 # config.link_order_callback = link_order_callback
+
+
+# A handful of carved m8 units get their rodata/data constants synthesized by
+# MWCC as local "@N" symbols. The rest of the module refers to those constants
+# by their extracted names, so rename (and globalize) them after compilation.
+m8_symbol_renames = {
+    "fn_11_14B8": ("@17", "lbl_11_rodata_390"),
+    "fn_11_7ED0": ("@8", "lbl_11_rodata_7F0"),
+    "fn_11_D784": ("@13", "lbl_11_rodata_A50"),
+    "fn_11_DE1C": ("@16", "lbl_11_rodata_A80"),
+    "fn_11_391B4": ("@13", "lbl_11_rodata_1528"),
+    "fn_11_3A530": ("@6", "lbl_11_rodata_1588"),
+    "fn_11_3C9B4": ("@18", "jumptable_11_data_19D8"),
+    "fn_11_3DC0C": ("@23", "jumptable_11_data_1A10"),
+    "auto_00_00041EFC_text": ("@6", "lbl_11_rodata_16A8"),
+}
+
+if m8_symbol_renames:
+    binutils_dir = config.binutils_path or (config.build_dir / "binutils")
+    objcopy_name = "powerpc-eabi-objcopy.exe" if is_windows() else "powerpc-eabi-objcopy"
+    objcopy = binutils_dir / objcopy_name
+    binutils_implicit = (
+        [] if config.binutils_path else [str(config.build_dir / "binutils")]
+    )
+
+    config.custom_build_rules = [
+        {
+            "name": "m8_rename_symbol",
+            # Preserve the object mtime: ninja's deps log records it for the
+            # compile edge, and changing it would make every compile re-run.
+            "command": (
+                f"cp -p $in $out.ref && "
+                f"{objcopy} --redefine-sym=$old=$new --globalize-symbol=$new $in && "
+                f"touch -r $out.ref $in && rm -f $out.ref && touch $out"
+            ),
+            "description": "RENAME $in",
+        },
+    ]
+    rename_dir = config.out_path() / "m8" / "rename"
+    config.custom_build_steps = {
+        "post-compile": [
+            {
+                "rule": "m8_rename_symbol",
+                "inputs": [str(config.out_path() / "src" / f"{name}.o")],
+                "outputs": [str(rename_dir / f"{name}.stamp")],
+                "implicit": [*binutils_implicit],
+                "variables": {"old": old, "new": new},
+            }
+            for name, (old, new) in m8_symbol_renames.items()
+        ],
+    }
+
+# These units have rodata constants that the compiler emits locally but the
+# original translation unit shared with the rest of the module. The fixer
+# compares relocations against the extracted object and either globalizes or
+# externalizes each synthesized "@N" symbol.
+m8_autofix_units = [
+    "fn_11_1AD4",
+    "fn_11_1C00",
+    "fn_11_1D38",
+    "fn_11_1E64",
+    "fn_11_373D8",
+    "fn_11_38F14",
+]
+
+if m8_autofix_units:
+    binutils_dir = config.binutils_path or (config.build_dir / "binutils")
+    objcopy_name = "powerpc-eabi-objcopy.exe" if is_windows() else "powerpc-eabi-objcopy"
+    objcopy = binutils_dir / objcopy_name
+    binutils_implicit = [] if config.binutils_path else [str(config.build_dir / "binutils")]
+    fix_rule = {
+        "name": "m8_fix_symbols",
+        # Preserve the object mtime so ninja does not re-run every compile.
+        "command": (
+            f"cp -p $in $out.ref && "
+            f"python3 tools/m8_fix_symbols.py $in $target {objcopy} && "
+            f"touch -r $out.ref $in && rm -f $out.ref && touch $out"
+        ),
+        "description": "FIX $in",
+    }
+    config.custom_build_rules = [*(config.custom_build_rules or []), fix_rule]
+    fix_dir = config.out_path() / "m8" / "fix"
+    steps = dict(config.custom_build_steps or {})
+    steps["post-compile"] = [
+        *steps.get("post-compile", []),
+        *[
+            {
+                "rule": "m8_fix_symbols",
+                "inputs": [str(config.out_path() / "src" / f"{name}.o")],
+                "outputs": [str(fix_dir / f"{name}.stamp")],
+                "implicit": [
+                    *binutils_implicit,
+                    str(config.out_path() / "m8" / "obj" / f"{name}.o"),
+                ],
+                "variables": {
+                    "target": str(config.out_path() / "m8" / "obj" / f"{name}.o"),
+                },
+            }
+            for name in m8_autofix_units
+        ],
+    ]
+    config.custom_build_steps = steps
 
 
 # Optional extra categories for progress tracking

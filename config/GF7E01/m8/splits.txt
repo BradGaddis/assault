@@ -42,6 +42,15 @@ fn_11_458:
 fn_11_4A0:
 	.text       start:0x000004A0 end:0x00000500
 
+fn_11_500:
+	.text       start:0x00000500 end:0x00000D50
+
+fn_11_D50:
+	.text       start:0x00000D50 end:0x000010F0
+
+fn_11_10F0:
+	.text       start:0x000010F0 end:0x000014B8
+
 fn_11_14B8:
 	.text       start:0x000014B8 end:0x00001720
 	.rodata     start:0x00000390 end:0x00000398
@@ -49,23 +58,53 @@ fn_11_14B8:
 fn_11_1720:
 	.text       start:0x00001720 end:0x000018A4
 
+fn_11_18A4:
+	.text       start:0x000018A4 end:0x00001A48
+
 fn_11_1A48:
 	.text       start:0x00001A48 end:0x00001AD4
+
+fn_11_1AD4:
+	.text       start:0x00001AD4 end:0x00001BD4
 
 fn_11_1BD4:
 	.text       start:0x00001BD4 end:0x00001C00
 
+fn_11_1C00:
+	.text       start:0x00001C00 end:0x00001D0C
+
 fn_11_1D0C:
 	.text       start:0x00001D0C end:0x00001D38
+
+fn_11_1D38:
+	.text       start:0x00001D38 end:0x00001E44
 
 fn_11_1E44:
 	.text       start:0x00001E44 end:0x00001E64
 
+fn_11_1E64:
+	.text       start:0x00001E64 end:0x00001F10
+
 fn_11_1F10:
 	.text       start:0x00001F10 end:0x00001F88
 
+fn_11_1F88:
+	.text       start:0x00001F88 end:0x00002244
+
 fn_11_2244:
 	.text       start:0x00002244 end:0x000022D0
+
+fn_11_22D0:
+	.text       start:0x000022D0 end:0x00002AC4
+
+fn_11_2AC4:
+	.text       start:0x00002AC4 end:0x00002D48
+
+fn_11_2D48:
+	.text       start:0x00002D48 end:0x00003B04
+
+fn_11_3B04:
+	.text       start:0x00003B04 end:0x00003F38
 
 fn_11_3F38:
 	.text       start:0x00003F38 end:0x00003F60
@@ -118,17 +157,50 @@ fn_11_41E4:
 fn_11_4210:
 	.text       start:0x00004210 end:0x0000426C
 
+fn_11_426C:
+	.text       start:0x0000426C end:0x00004534
+
+fn_11_4534:
+	.text       start:0x00004534 end:0x00004730
+
+fn_11_4730:
+	.text       start:0x00004730 end:0x000048D8
+
+fn_11_48D8:
+	.text       start:0x000048D8 end:0x00004A80
+
+fn_11_4A80:
+	.text       start:0x00004A80 end:0x00004C04
+
+fn_11_4C04:
+	.text       start:0x00004C04 end:0x00004DA0
+
 fn_11_4DA0:
 	.text       start:0x00004DA0 end:0x00004E58
+
+fn_11_4E58:
+	.text       start:0x00004E58 end:0x00004F94
+
+fn_11_4F94:
+	.text       start:0x00004F94 end:0x00005440
 
 fn_11_5440:
 	.text       start:0x00005440 end:0x000054B8
 
+fn_11_54B8:
+	.text       start:0x000054B8 end:0x00005960
+
 fn_11_5960:
 	.text       start:0x00005960 end:0x00005A14
 
+fn_11_5A14:
+	.text       start:0x00005A14 end:0x00005C1C
+
 fn_11_5C1C:
 	.text       start:0x00005C1C end:0x00005CDC
+
+fn_11_5CDC:
+	.text       start:0x00005CDC end:0x000060D8
 
 fn_11_60D8:
 	.text       start:0x000060D8 end:0x0000615C
@@ -136,11 +208,26 @@ fn_11_60D8:
 fn_11_615C:
 	.text       start:0x0000615C end:0x0000620C
 
+fn_11_620C:
+	.text       start:0x0000620C end:0x000066B4
+
+fn_11_66B4:
+	.text       start:0x000066B4 end:0x0000687C
+
 fn_11_687C:
 	.text       start:0x0000687C end:0x000069FC
 
 fn_11_69FC:
 	.text       start:0x000069FC end:0x00006A50
+
+fn_11_6A50:
+	.text       start:0x00006A50 end:0x000078E0
+
+fn_11_78E0:
+	.text       start:0x000078E0 end:0x00007C40
+
+fn_11_7C40:
+	.text       start:0x00007C40 end:0x00007ED0
 
 fn_11_7ED0:
 	.text       start:0x00007ED0 end:0x00008028
@@ -149,8 +236,23 @@ fn_11_7ED0:
 fn_11_8028:
 	.text       start:0x00008028 end:0x000080B4
 
+fn_11_80B4:
+	.text       start:0x000080B4 end:0x00008608
+
+fn_11_8608:
+	.text       start:0x00008608 end:0x00008868
+
+fn_11_8868:
+	.text       start:0x00008868 end:0x00008B44
+
+fn_11_8B44:
+	.text       start:0x00008B44 end:0x00008CDC
+
 fn_11_8CDC:
 	.text       start:0x00008CDC end:0x00008DC0
+
+fn_11_8DC0:
+	.text       start:0x00008DC0 end:0x00008FB0
 
 fn_11_8FB0:
 	.text       start:0x00008FB0 end:0x00009110
@@ -161,8 +263,20 @@ fn_11_9110:
 fn_11_9324:
 	.text       start:0x00009324 end:0x000093A8
 
+fn_11_93A8:
+	.text       start:0x000093A8 end:0x00009754
+
 fn_11_9754:
 	.text       start:0x00009754 end:0x000098AC
+
+fn_11_98AC:
+	.text       start:0x000098AC end:0x00009AB8
+
+fn_11_9AB8:
+	.text       start:0x00009AB8 end:0x0000A1C0
+
+fn_11_A1C0:
+	.text       start:0x0000A1C0 end:0x0000A39C
 
 fn_11_A39C:
 	.text       start:0x0000A39C end:0x0000A474
@@ -170,8 +284,17 @@ fn_11_A39C:
 fn_11_A474:
 	.text       start:0x0000A474 end:0x0000A4F8
 
+fn_11_A4F8:
+	.text       start:0x0000A4F8 end:0x0000A75C
+
 fn_11_A75C:
 	.text       start:0x0000A75C end:0x0000A8C4
+
+fn_11_A8C4:
+	.text       start:0x0000A8C4 end:0x0000ABDC
+
+fn_11_ABDC:
+	.text       start:0x0000ABDC end:0x0000AFB8
 
 fn_11_AFB8:
 	.text       start:0x0000AFB8 end:0x0000AFE8
@@ -188,8 +311,17 @@ fn_11_B1DC:
 fn_11_B24C:
 	.text       start:0x0000B24C end:0x0000B3CC
 
+fn_11_B3CC:
+	.text       start:0x0000B3CC end:0x0000B640
+
+fn_11_B640:
+	.text       start:0x0000B640 end:0x0000B9FC
+
 fn_11_B9FC:
 	.text       start:0x0000B9FC end:0x0000BA98
+
+fn_11_BA98:
+	.text       start:0x0000BA98 end:0x0000BD0C
 
 fn_11_BD0C:
 	.text       start:0x0000BD0C end:0x0000BE08
@@ -202,6 +334,9 @@ fn_11_BF4C:
 
 fn_11_C094:
 	.text       start:0x0000C094 end:0x0000C0E0
+
+fn_11_C0E0:
+	.text       start:0x0000C0E0 end:0x0000C6AC
 
 fn_11_C6AC:
 	.text       start:0x0000C6AC end:0x0000C7F8
@@ -224,11 +359,23 @@ fn_11_CA10:
 fn_11_CA5C:
 	.text       start:0x0000CA5C end:0x0000CAD4
 
+fn_11_CAD4:
+	.text       start:0x0000CAD4 end:0x0000CE14
+
+fn_11_CE14:
+	.text       start:0x0000CE14 end:0x0000D080
+
+fn_11_D080:
+	.text       start:0x0000D080 end:0x0000D238
+
 fn_11_D238:
 	.text       start:0x0000D238 end:0x0000D300
 
 fn_11_D300:
 	.text       start:0x0000D300 end:0x0000D3A8
+
+fn_11_D3A8:
+	.text       start:0x0000D3A8 end:0x0000D784
 
 fn_11_D784:
 	.text       start:0x0000D784 end:0x0000D90C
@@ -237,6 +384,9 @@ fn_11_D784:
 fn_11_D90C:
 	.text       start:0x0000D90C end:0x0000DA14
 
+fn_11_DA14:
+	.text       start:0x0000DA14 end:0x0000DE1C
+
 fn_11_DE1C:
 	.text       start:0x0000DE1C end:0x0000DFE8
 	.rodata     start:0x00000A80 end:0x00000A88
@@ -244,8 +394,32 @@ fn_11_DE1C:
 fn_11_DFE8:
 	.text       start:0x0000DFE8 end:0x0000E0EC
 
+fn_11_E0EC:
+	.text       start:0x0000E0EC end:0x0000E468
+
+fn_11_E468:
+	.text       start:0x0000E468 end:0x0000E708
+
 fn_11_E708:
 	.text       start:0x0000E708 end:0x0000E778
+
+fn_11_E778:
+	.text       start:0x0000E778 end:0x0000E978
+
+fn_11_E978:
+	.text       start:0x0000E978 end:0x0000EFDC
+
+fn_11_EFDC:
+	.text       start:0x0000EFDC end:0x0000F298
+
+fn_11_F298:
+	.text       start:0x0000F298 end:0x0000F504
+
+fn_11_F504:
+	.text       start:0x0000F504 end:0x0000F6D4
+
+fn_11_F6D4:
+	.text       start:0x0000F6D4 end:0x0000F824
 
 fn_11_F824:
 	.text       start:0x0000F824 end:0x0000F974
@@ -256,8 +430,17 @@ fn_11_F974:
 fn_11_FA80:
 	.text       start:0x0000FA80 end:0x0000FB70
 
+fn_11_FB70:
+	.text       start:0x0000FB70 end:0x00010644
+
 fn_11_10644:
 	.text       start:0x00010644 end:0x000107E8
+
+fn_11_107E8:
+	.text       start:0x000107E8 end:0x000109FC
+
+fn_11_109FC:
+	.text       start:0x000109FC end:0x00010CD4
 
 fn_11_10CD4:
 	.text       start:0x00010CD4 end:0x00010DE8
@@ -271,17 +454,35 @@ fn_11_10E98:
 fn_11_10FA8:
 	.text       start:0x00010FA8 end:0x00010FFC
 
+fn_11_10FFC:
+	.text       start:0x00010FFC end:0x0001147C
+
 fn_11_1147C:
 	.text       start:0x0001147C end:0x000115AC
 
 fn_11_115AC:
 	.text       start:0x000115AC end:0x00011630
 
+fn_11_11630:
+	.text       start:0x00011630 end:0x000118BC
+
+fn_11_118BC:
+	.text       start:0x000118BC end:0x00011AF0
+
+fn_11_11AF0:
+	.text       start:0x00011AF0 end:0x00012628
+
+fn_11_12628:
+	.text       start:0x00012628 end:0x00013070
+
 fn_11_13070:
 	.text       start:0x00013070 end:0x0001312C
 
 fn_11_1312C:
 	.text       start:0x0001312C end:0x00013240
+
+fn_11_13240:
+	.text       start:0x00013240 end:0x00016180
 
 fn_11_16180:
 	.text       start:0x00016180 end:0x000161AC
@@ -292,11 +493,23 @@ fn_11_161AC:
 fn_11_161C8:
 	.text       start:0x000161C8 end:0x000161EC
 
+fn_11_161EC:
+	.text       start:0x000161EC end:0x00016710
+
 fn_11_16710:
 	.text       start:0x00016710 end:0x00016770
 
 fn_11_16770:
 	.text       start:0x00016770 end:0x00016794
+
+fn_11_16794:
+	.text       start:0x00016794 end:0x000168E8
+
+fn_11_168E8:
+	.text       start:0x000168E8 end:0x0001734C
+
+fn_11_1734C:
+	.text       start:0x0001734C end:0x0001761C
 
 fn_11_1761C:
 	.text       start:0x0001761C end:0x00017720
@@ -304,8 +517,20 @@ fn_11_1761C:
 fn_11_17720:
 	.text       start:0x00017720 end:0x00017758
 
+fn_11_17758:
+	.text       start:0x00017758 end:0x000185F4
+
+fn_11_185F4:
+	.text       start:0x000185F4 end:0x00018D38
+
+fn_11_18D38:
+	.text       start:0x00018D38 end:0x0001905C
+
 fn_11_1905C:
 	.text       start:0x0001905C end:0x000190BC
+
+fn_11_190BC:
+	.text       start:0x000190BC end:0x0001990C
 
 fn_11_1990C:
 	.text       start:0x0001990C end:0x0001995C
@@ -313,14 +538,32 @@ fn_11_1990C:
 fn_11_1995C:
 	.text       start:0x0001995C end:0x00019988
 
+fn_11_19988:
+	.text       start:0x00019988 end:0x0001A580
+
+fn_11_1A580:
+	.text       start:0x0001A580 end:0x0001A818
+
 fn_11_1A818:
 	.text       start:0x0001A818 end:0x0001A848
 
 fn_11_1A848:
 	.text       start:0x0001A848 end:0x0001A958
 
+fn_11_1A958:
+	.text       start:0x0001A958 end:0x0001AF50
+
 fn_11_1AF50:
 	.text       start:0x0001AF50 end:0x0001B164
+
+fn_11_1B164:
+	.text       start:0x0001B164 end:0x0001B6D0
+
+fn_11_1B6D0:
+	.text       start:0x0001B6D0 end:0x0001CBB8
+
+fn_11_1CBB8:
+	.text       start:0x0001CBB8 end:0x0001CDE8
 
 fn_11_1CDE8:
 	.text       start:0x0001CDE8 end:0x0001CE48
@@ -331,14 +574,38 @@ fn_11_1CE48:
 fn_11_1CE6C:
 	.text       start:0x0001CE6C end:0x0001CEF8
 
+fn_11_1CEF8:
+	.text       start:0x0001CEF8 end:0x0001D5A8
+
+fn_11_1D5A8:
+	.text       start:0x0001D5A8 end:0x0001D6D0
+
+fn_11_1D6D0:
+	.text       start:0x0001D6D0 end:0x0001E01C
+
+fn_11_1E01C:
+	.text       start:0x0001E01C end:0x0001E26C
+
 fn_11_1E26C:
 	.text       start:0x0001E26C end:0x0001E2CC
+
+fn_11_1E2CC:
+	.text       start:0x0001E2CC end:0x0001E470
 
 fn_11_1E470:
 	.text       start:0x0001E470 end:0x0001E494
 
+fn_11_1E494:
+	.text       start:0x0001E494 end:0x0001E9B0
+
 fn_11_1E9B0:
 	.text       start:0x0001E9B0 end:0x0001EA9C
+
+fn_11_1EA9C:
+	.text       start:0x0001EA9C end:0x0001F390
+
+fn_11_1F390:
+	.text       start:0x0001F390 end:0x0001F5E0
 
 fn_11_1F5E0:
 	.text       start:0x0001F5E0 end:0x0001F640
@@ -349,14 +616,38 @@ fn_11_1F640:
 fn_11_1F6CC:
 	.text       start:0x0001F6CC end:0x0001F6F0
 
+fn_11_1F6F0:
+	.text       start:0x0001F6F0 end:0x0001FC00
+
 fn_11_1FC00:
 	.text       start:0x0001FC00 end:0x0001FCEC
+
+fn_11_1FCEC:
+	.text       start:0x0001FCEC end:0x00021364
+
+fn_11_21364:
+	.text       start:0x00021364 end:0x000215BC
 
 fn_11_215BC:
 	.text       start:0x000215BC end:0x0002161C
 
+fn_11_2161C:
+	.text       start:0x0002161C end:0x000217D0
+
 fn_11_217D0:
 	.text       start:0x000217D0 end:0x000217F4
+
+fn_11_217F4:
+	.text       start:0x000217F4 end:0x00021EA0
+
+fn_11_21EA0:
+	.text       start:0x00021EA0 end:0x00021FB0
+
+fn_11_21FB0:
+	.text       start:0x00021FB0 end:0x000242B0
+
+fn_11_242B0:
+	.text       start:0x000242B0 end:0x000244F0
 
 fn_11_244F0:
 	.text       start:0x000244F0 end:0x00024550
@@ -367,6 +658,15 @@ fn_11_24550:
 fn_11_24574:
 	.text       start:0x00024574 end:0x000245F0
 
+fn_11_245F0:
+	.text       start:0x000245F0 end:0x00024CD0
+
+fn_11_24CD0:
+	.text       start:0x00024CD0 end:0x00024EC4
+
+fn_11_24EC4:
+	.text       start:0x00024EC4 end:0x00026644
+
 fn_11_26644:
 	.text       start:0x00026644 end:0x00026838
 
@@ -375,6 +675,21 @@ fn_11_26838:
 
 fn_11_26898:
 	.text       start:0x00026898 end:0x000268BC
+
+fn_11_268BC:
+	.text       start:0x000268BC end:0x00026A44
+
+fn_11_26A44:
+	.text       start:0x00026A44 end:0x00027130
+
+fn_11_27130:
+	.text       start:0x00027130 end:0x00027304
+
+fn_11_27304:
+	.text       start:0x00027304 end:0x0002920C
+
+fn_11_2920C:
+	.text       start:0x0002920C end:0x00029430
 
 fn_11_29430:
 	.text       start:0x00029430 end:0x00029490
@@ -385,6 +700,15 @@ fn_11_29490:
 fn_11_294B4:
 	.text       start:0x000294B4 end:0x00029540
 
+fn_11_29540:
+	.text       start:0x00029540 end:0x00029BF0
+
+fn_11_29BF0:
+	.text       start:0x00029BF0 end:0x00029D40
+
+fn_11_29D40:
+	.text       start:0x00029D40 end:0x0002A590
+
 fn_11_2A590:
 	.text       start:0x0002A590 end:0x0002A788
 
@@ -393,6 +717,12 @@ fn_11_2A788:
 
 fn_11_2A7E8:
 	.text       start:0x0002A7E8 end:0x0002A80C
+
+fn_11_2A80C:
+	.text       start:0x0002A80C end:0x0002AA20
+
+fn_11_2AA20:
+	.text       start:0x0002AA20 end:0x0002B1DC
 
 fn_11_2B1DC:
 	.text       start:0x0002B1DC end:0x0002B2C8
@@ -403,14 +733,29 @@ fn_11_2B2C8:
 fn_11_2B370:
 	.text       start:0x0002B370 end:0x0002B458
 
+fn_11_2B458:
+	.text       start:0x0002B458 end:0x0002B5AC
+
 tu_11_2B5AC:
 	.text       start:0x0002B5AC end:0x0002B72C
 
 fn_11_2B72C:
 	.text       start:0x0002B72C end:0x0002B780
 
+fn_11_2B780:
+	.text       start:0x0002B780 end:0x0002B964
+
+fn_11_2B964:
+	.text       start:0x0002B964 end:0x0002BF18
+
 fn_11_2BF18:
 	.text       start:0x0002BF18 end:0x0002BF4C
+
+fn_11_2BF4C:
+	.text       start:0x0002BF4C end:0x0002BFF4
+
+fn_11_2BFF4:
+	.text       start:0x0002BFF4 end:0x0002C114
 
 fn_11_2C114:
 	.text       start:0x0002C114 end:0x0002C22C
@@ -424,8 +769,29 @@ fn_11_2C230:
 fn_11_2C354:
 	.text       start:0x0002C354 end:0x0002C394
 
+fn_11_2C394:
+	.text       start:0x0002C394 end:0x0002D52C
+
+fn_11_2D52C:
+	.text       start:0x0002D52C end:0x0002D680
+
+fn_11_2D680:
+	.text       start:0x0002D680 end:0x0002D798
+
+fn_11_2D798:
+	.text       start:0x0002D798 end:0x0002DAC8
+
 fn_11_2DAC8:
 	.text       start:0x0002DAC8 end:0x0002DB08
+
+fn_11_2DB08:
+	.text       start:0x0002DB08 end:0x0002FB50
+
+fn_11_2FB50:
+	.text       start:0x0002FB50 end:0x0002FD6C
+
+fn_11_2FD6C:
+	.text       start:0x0002FD6C end:0x00030630
 
 fn_11_30630:
 	.text       start:0x00030630 end:0x00030664
@@ -435,6 +801,33 @@ fn_11_30664:
 
 fn_11_306D0:
 	.text       start:0x000306D0 end:0x00030704
+
+fn_11_30704:
+	.text       start:0x00030704 end:0x00031198
+
+fn_11_31198:
+	.text       start:0x00031198 end:0x00031560
+
+fn_11_31560:
+	.text       start:0x00031560 end:0x00031B1C
+
+fn_11_31B1C:
+	.text       start:0x00031B1C end:0x00032010
+
+fn_11_32010:
+	.text       start:0x00032010 end:0x00032660
+
+fn_11_32660:
+	.text       start:0x00032660 end:0x00032938
+
+fn_11_32938:
+	.text       start:0x00032938 end:0x00033588
+
+fn_11_33588:
+	.text       start:0x00033588 end:0x00033854
+
+fn_11_33854:
+	.text       start:0x00033854 end:0x00033AC4
 
 fn_11_33AC4:
 	.text       start:0x00033AC4 end:0x00033BE8
@@ -472,11 +865,20 @@ fn_11_3438C:
 fn_11_34440:
 	.text       start:0x00034440 end:0x00034498
 
+fn_11_34498:
+	.text       start:0x00034498 end:0x000346C0
+
 fn_11_346C0:
 	.text       start:0x000346C0 end:0x00034784
 
+fn_11_34784:
+	.text       start:0x00034784 end:0x00034918
+
 fn_11_34918:
 	.text       start:0x00034918 end:0x0003499C
+
+fn_11_3499C:
+	.text       start:0x0003499C end:0x00034BCC
 
 fn_11_34BCC:
 	.text       start:0x00034BCC end:0x00034C24
@@ -486,6 +888,15 @@ fn_11_34C24:
 
 fn_11_34C88:
 	.text       start:0x00034C88 end:0x00034CD4
+
+fn_11_34CD4:
+	.text       start:0x00034CD4 end:0x00034FD4
+
+fn_11_34FD4:
+	.text       start:0x00034FD4 end:0x00035104
+
+fn_11_35104:
+	.text       start:0x00035104 end:0x00035280
 
 fn_11_35280:
 	.text       start:0x00035280 end:0x000352E4
@@ -511,14 +922,38 @@ fn_11_35490:
 fn_11_35530:
 	.text       start:0x00035530 end:0x000355CC
 
+fn_11_355CC:
+	.text       start:0x000355CC end:0x0003569C
+
+fn_11_3569C:
+	.text       start:0x0003569C end:0x00035784
+
 fn_11_35784:
 	.text       start:0x00035784 end:0x00035898
+
+fn_11_35898:
+	.text       start:0x00035898 end:0x00035BA4
+
+fn_11_35BA4:
+	.text       start:0x00035BA4 end:0x00035C78
+
+fn_11_35C78:
+	.text       start:0x00035C78 end:0x00035DFC
 
 fn_11_35DFC:
 	.text       start:0x00035DFC end:0x00035E6C
 
+fn_11_35E6C:
+	.text       start:0x00035E6C end:0x0003607C
+
+fn_11_3607C:
+	.text       start:0x0003607C end:0x00036FC8
+
 fn_11_36FC8:
 	.text       start:0x00036FC8 end:0x00036FCC
+
+fn_11_36FCC:
+	.text       start:0x00036FCC end:0x00037118
 
 fn_11_37118:
 	.text       start:0x00037118 end:0x000371AC
@@ -535,14 +970,50 @@ fn_11_37268:
 fn_11_3731C:
 	.text       start:0x0003731C end:0x000373D8
 
+fn_11_373D8:
+	.text       start:0x000373D8 end:0x000374E8
+
 fn_11_374E8:
 	.text       start:0x000374E8 end:0x0003755C
 
 fn_11_3755C:
 	.text       start:0x0003755C end:0x00037618
 
+fn_11_37618:
+	.text       start:0x00037618 end:0x00037854
+
+fn_11_37854:
+	.text       start:0x00037854 end:0x00037964
+
+fn_11_37964:
+	.text       start:0x00037964 end:0x00037C60
+
+fn_11_37C60:
+	.text       start:0x00037C60 end:0x00037DD0
+
+fn_11_37DD0:
+	.text       start:0x00037DD0 end:0x000381A0
+
+fn_11_381A0:
+	.text       start:0x000381A0 end:0x0003846C
+
+fn_11_3846C:
+	.text       start:0x0003846C end:0x00038B5C
+
 fn_11_38B5C:
 	.text       start:0x00038B5C end:0x00038B9C
+
+fn_11_38B9C:
+	.text       start:0x00038B9C end:0x00038D38
+
+fn_11_38D38:
+	.text       start:0x00038D38 end:0x00038F14
+
+fn_11_38F14:
+	.text       start:0x00038F14 end:0x0003901C
+
+fn_11_3901C:
+	.text       start:0x0003901C end:0x000391B4
 
 fn_11_391B4:
 	.text       start:0x000391B4 end:0x000392BC
@@ -550,6 +1021,9 @@ fn_11_391B4:
 
 fn_11_392BC:
 	.text       start:0x000392BC end:0x000392C0
+
+fn_11_392C0:
+	.text       start:0x000392C0 end:0x000393E4
 
 fn_11_393E4:
 	.text       start:0x000393E4 end:0x00039460
@@ -563,11 +1037,20 @@ fn_11_39498:
 fn_11_39508:
 	.text       start:0x00039508 end:0x00039544
 
+fn_11_39544:
+	.text       start:0x00039544 end:0x00039D5C
+
 fn_11_39D5C:
 	.text       start:0x00039D5C end:0x00039E18
 
+fn_11_39E18:
+	.text       start:0x00039E18 end:0x0003A0F0
+
 fn_11_3A0F0:
 	.text       start:0x0003A0F0 end:0x0003A150
+
+fn_11_3A150:
+	.text       start:0x0003A150 end:0x0003A2A8
 
 fn_11_3A2A8:
 	.text       start:0x0003A2A8 end:0x0003A300
@@ -575,27 +1058,60 @@ fn_11_3A2A8:
 fn_11_3A300:
 	.text       start:0x0003A300 end:0x0003A398
 
+fn_11_3A398:
+	.text       start:0x0003A398 end:0x0003A530
+
 fn_11_3A530:
 	.text       start:0x0003A530 end:0x0003A658
 	.rodata     start:0x00001588 end:0x00001590
 
+fn_11_3A658:
+	.text       start:0x0003A658 end:0x0003A85C
+
 fn_11_3A85C:
 	.text       start:0x0003A85C end:0x0003A8B0
+
+fn_11_3A8B0:
+	.text       start:0x0003A8B0 end:0x0003AA60
 
 fn_11_3AA60:
 	.text       start:0x0003AA60 end:0x0003AB7C
 
+fn_11_3AB7C:
+	.text       start:0x0003AB7C end:0x0003AD28
+
 fn_11_3AD28:
 	.text       start:0x0003AD28 end:0x0003AE0C
+
+fn_11_3AE0C:
+	.text       start:0x0003AE0C end:0x0003B23C
 
 fn_11_3B23C:
 	.text       start:0x0003B23C end:0x0003B2EC
 
+fn_11_3B2EC:
+	.text       start:0x0003B2EC end:0x0003B674
+
 fn_11_3B674:
 	.text       start:0x0003B674 end:0x0003B74C
 
+fn_11_3B74C:
+	.text       start:0x0003B74C end:0x0003BB18
+
+fn_11_3BB18:
+	.text       start:0x0003BB18 end:0x0003BD3C
+
+fn_11_3BD3C:
+	.text       start:0x0003BD3C end:0x0003BF48
+
 fn_11_3BF48:
 	.text       start:0x0003BF48 end:0x0003C04C
+
+fn_11_3C04C:
+	.text       start:0x0003C04C end:0x0003C120
+
+fn_11_3C120:
+	.text       start:0x0003C120 end:0x0003C238
 
 fn_11_3C238:
 	.text       start:0x0003C238 end:0x0003C2AC
@@ -615,6 +1131,9 @@ fn_11_3C3DC:
 fn_11_3C504:
 	.text       start:0x0003C504 end:0x0003C64C
 
+fn_11_3C64C:
+	.text       start:0x0003C64C end:0x0003C7F8
+
 fn_11_3C7F8:
 	.text       start:0x0003C7F8 end:0x0003C89C
 
@@ -628,6 +1147,15 @@ fn_11_3C9B4:
 	.text       start:0x0003C9B4 end:0x0003CB28
 	.data       start:0x000019D8 end:0x000019F4
 
+fn_11_3CB28:
+	.text       start:0x0003CB28 end:0x0003D478
+
+fn_11_3D478:
+	.text       start:0x0003D478 end:0x0003D610
+
+fn_11_3D610:
+	.text       start:0x0003D610 end:0x0003D840
+
 fn_11_3D840:
 	.text       start:0x0003D840 end:0x0003D880
 
@@ -640,9 +1168,18 @@ fn_11_3D8E0:
 fn_11_3D8F8:
 	.text       start:0x0003D8F8 end:0x0003D9D8
 
+fn_11_3D9D8:
+	.text       start:0x0003D9D8 end:0x0003DC0C
+
 fn_11_3DC0C:
 	.text       start:0x0003DC0C end:0x0003DE30
 	.data       start:0x00001A10 end:0x00001A2C
+
+fn_11_3DE30:
+	.text       start:0x0003DE30 end:0x0003E04C
+
+fn_11_3E04C:
+	.text       start:0x0003E04C end:0x0003E3BC
 
 fn_11_3E3BC:
 	.text       start:0x0003E3BC end:0x0003E3D4
@@ -668,8 +1205,23 @@ fn_11_3E554:
 fn_11_3E5E8:
 	.text       start:0x0003E5E8 end:0x0003E684
 
+fn_11_3E684:
+	.text       start:0x0003E684 end:0x0003E884
+
 fn_11_3E884:
 	.text       start:0x0003E884 end:0x0003E944
+
+fn_11_3E944:
+	.text       start:0x0003E944 end:0x0003EDB4
+
+fn_11_3EDB4:
+	.text       start:0x0003EDB4 end:0x0003F3F4
+
+fn_11_3F3F4:
+	.text       start:0x0003F3F4 end:0x0003F5FC
+
+fn_11_3F5FC:
+	.text       start:0x0003F5FC end:0x0003FA40
 
 fn_11_3FA40:
 	.text       start:0x0003FA40 end:0x0003FB1C
@@ -695,6 +1247,9 @@ fn_11_3FE38:
 fn_11_3FED4:
 	.text       start:0x0003FED4 end:0x0003FF50
 
+fn_11_3FF50:
+	.text       start:0x0003FF50 end:0x00040180
+
 fn_11_40180:
 	.text       start:0x00040180 end:0x000401D8
 
@@ -709,6 +1264,9 @@ fn_11_40250:
 
 fn_11_40254:
 	.text       start:0x00040254 end:0x00040258
+
+fn_11_40258:
+	.text       start:0x00040258 end:0x000408D8
 
 fn_11_408D8:
 	.text       start:0x000408D8 end:0x00040920
@@ -758,17 +1316,32 @@ fn_11_40CB8:
 fn_11_40DB0:
 	.text       start:0x00040DB0 end:0x00040DE4
 
+fn_11_40DE4:
+	.text       start:0x00040DE4 end:0x00041168
+
 fn_11_41168:
 	.text       start:0x00041168 end:0x0004135C
 
 fn_11_4135C:
 	.text       start:0x0004135C end:0x000414C4
 
+fn_11_414C4:
+	.text       start:0x000414C4 end:0x000415E8
+
 fn_11_415E8:
 	.text       start:0x000415E8 end:0x000416B8
 
 fn_11_416B8:
 	.text       start:0x000416B8 end:0x000416FC
+
+fn_11_416FC:
+	.text       start:0x000416FC end:0x000418AC
+
+fn_11_418AC:
+	.text       start:0x000418AC end:0x00041ADC
+
+fn_11_41ADC:
+	.text       start:0x00041ADC end:0x00041D64
 
 fn_11_41D64:
 	.text       start:0x00041D64 end:0x00041E04
@@ -779,8 +1352,15 @@ fn_11_41E04:
 fn_11_41ED4:
 	.text       start:0x00041ED4 end:0x00041EFC
 
+auto_00_00041EFC_text:
+	.text       start:0x00041EFC end:0x00041F98
+	.rodata     start:0x000016A8 end:0x000016B0
+
 fn_11_41F98:
 	.text       start:0x00041F98 end:0x00041FDC
+
+fn_11_41FDC:
+	.text       start:0x00041FDC end:0x000420F8
 
 fn_11_420F8:
 	.text       start:0x000420F8 end:0x00042154
@@ -788,20 +1368,38 @@ fn_11_420F8:
 fn_11_42154:
 	.text       start:0x00042154 end:0x00042174
 
+fn_11_42174:
+	.text       start:0x00042174 end:0x0004234C
+
 fn_11_4234C:
 	.text       start:0x0004234C end:0x00042350
+
+fn_11_42350:
+	.text       start:0x00042350 end:0x0004270C
 
 fn_11_4270C:
 	.text       start:0x0004270C end:0x00042710
 
+fn_11_42710:
+	.text       start:0x00042710 end:0x00042A0C
+
 fn_11_42A0C:
 	.text       start:0x00042A0C end:0x00042A34
+
+fn_11_42A34:
+	.text       start:0x00042A34 end:0x00042C64
 
 fn_11_42C64:
 	.text       start:0x00042C64 end:0x00042CAC
 
 fn_11_42CAC:
 	.text       start:0x00042CAC end:0x00042CB0
+
+fn_11_42CB0:
+	.text       start:0x00042CB0 end:0x00043248
+
+fn_11_43248:
+	.text       start:0x00043248 end:0x0004336C
 
 __destroy_global_chain:
 	.text       start:0x0004336C end:0x000433C4
