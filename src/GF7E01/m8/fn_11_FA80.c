@@ -1,0 +1,41 @@
+#include "types.h"
+
+extern const f32 lbl_11_rodata_AD8[];
+extern const f32 lbl_11_rodata_ADC[];
+extern const f32 lbl_11_rodata_AE0[];
+extern const f32 lbl_80385B08[];
+extern void fn_11_3C120(u8 *, u32);
+extern void fn_8001F770(u8 *);
+extern f32 fn_11_3E4E8(f32);
+extern u8 *fn_8001DBB8(s32);
+extern void fn_11_3C2E4(s16);
+extern void fn_80020FD4(u8 *, s32, void *, void *);
+extern void fn_11_FB70(u8 *);
+extern void fn_11_3B674(u8 *, u32);
+
+void fn_11_FA80(u8 *self) {
+    u16 d;
+    u8 *p;
+
+    fn_11_3C120(self, *(u32 *)(self + 0x100));
+    fn_8001F770(self);
+    *(f32 *)(self + 0x104) = fn_11_3E4E8(*(f32 *)(self + 0x104));
+    d = *(u16 *)(self + 0xE2);
+    if (d != 0) {
+        if (*(f32 *)(self + 0x11C) < lbl_11_rodata_AD8[0]) {
+            p = fn_8001DBB8(0);
+            if (p != 0 && *(s8 *)(p + 0x3A0) == 0)
+                *(u32 *)(self + 0x180) = 1;
+            else
+                fn_11_3C2E4(*(s16 *)(self + 0xF4));
+            *(f32 *)(self + 0x104) = lbl_11_rodata_ADC[0];
+        } else {
+            *(s16 *)(self + 0xDE) = *(s16 *)(self + 0xDE) - d;
+            *(f32 *)(self + 0x104) = lbl_11_rodata_AE0[0];
+            fn_80020FD4(self, 6, self + 0x1B0, self + 0x1DC);
+        }
+        *(u16 *)(self + 0xE2) = 0;
+    }
+    fn_11_FB70(self);
+    fn_11_3B674(self, *(u32 *)(self + 0x100));
+}

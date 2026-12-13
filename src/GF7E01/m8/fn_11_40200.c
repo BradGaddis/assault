@@ -1,0 +1,15 @@
+#include "types.h"
+extern const f32 lbl_11_rodata_165C;
+extern const f32 lbl_11_rodata_166C;
+extern const f32 lbl_80385B08;
+void fn_11_40200(u8 *obj) {
+    if (lbl_11_rodata_165C == *(f32 *)(obj + 0x1D8)) {
+        return;
+    }
+    *(f32 *)(obj + 0x1D8) = lbl_11_rodata_166C * lbl_80385B08 + *(f32 *)(obj + 0x1D8);
+    if (!(*(f32 *)(obj + 0x1D8) >= lbl_11_rodata_165C)) {
+        return;
+    }
+    *(f32 *)(obj + 0x1D8) = lbl_11_rodata_165C;
+    *(u32 *)(obj + 0x110) &= 0xFFFFFFFB;
+}
