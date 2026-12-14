@@ -1,69 +1,153 @@
-#include "types.h"
+#include "dolphin/types.h"
+#include "m8/m8_tables.h"
 
-extern u8 fn_11_10E98[];
-extern u8 fn_11_115AC[];
-extern u8 fn_11_16710[];
-extern u8 fn_11_1720[];
-extern u8 fn_11_1905C[];
-extern u8 fn_11_1CDE8[];
-extern u8 fn_11_1E26C[];
-extern u8 fn_11_1F5E0[];
-extern u8 fn_11_215BC[];
-extern u8 fn_11_2244[];
-extern u8 fn_11_244F0[];
-extern u8 fn_11_26838[];
-extern u8 fn_11_29430[];
-extern u8 fn_11_2A788[];
+extern u8 SpawnFallingObject[];
+extern u8 SpawnObjectD[];
+extern u8 SpawnPickup[];
+extern u8 SpawnScenarioPropSet4[];
+extern u8 SpawnObjectF[];
+extern u8 SpawnObjectG[];
+extern u8 SpawnObjectH[];
+extern u8 SpawnObjectI[];
+extern u8 SpawnObjectJ[];
+extern u8 SpawnScenarioObjectWithPos[];
+extern u8 SpawnObjectK[];
+extern u8 SpawnBossSlot[];
+extern u8 SpawnObjectL[];
+extern u8 SpawnObjectM[];
 extern u8 fn_11_2B458[];
-extern u8 fn_11_2B5AC[];
-extern u8 fn_11_2B66C[];
-extern u8 fn_11_30630[];
-extern u8 fn_11_3F38[];
-extern u8 fn_11_3F60[];
-extern u8 fn_11_3F88[];
-extern u8 fn_11_3FB0[];
-extern u8 fn_11_3FD8[];
-extern u8 fn_11_4000[];
-extern u8 fn_11_40C4[];
-extern u8 fn_11_40E8[];
-extern u8 fn_11_410C[];
-extern u8 fn_11_4130[];
-extern u8 fn_11_4154[];
-extern u8 fn_11_4178[];
-extern u8 fn_11_419C[];
-extern u8 fn_11_41C0[];
-extern u8 fn_11_4730[];
-extern u8 fn_11_48D8[];
-extern u8 fn_11_4A80[];
-extern u8 fn_11_4C04[];
+extern u8 SpawnSfxObjectA[];
+extern u8 SpawnSfxObjectB[];
+extern u8 SpawnM4Boss[];
+extern u8 SpawnFromTable_4AC[];
+extern u8 SpawnFromTable_4A0[];
+extern u8 SpawnFromTable_494[];
+extern u8 SpawnFromTable_488[];
+extern u8 SpawnFromTable_47C[];
+extern u8 SpawnFromTable_470[];
+extern u8 DispatchSlot13[];
+extern u8 DispatchSlot12[];
+extern u8 DispatchSlot5[];
+extern u8 DispatchSlot4[];
+extern u8 DispatchSlot3[];
+extern u8 DispatchSlot2[];
+extern u8 DispatchSlot1[];
+extern u8 DispatchSlot0[];
+extern u8 SpawnMissionEffect14[];
+extern u8 SpawnMissionEffect13[];
+extern u8 SpawnMissionEffect0E[];
+extern u8 SpawnMissionEffect0D[];
 extern u8 fn_11_5A14[];
-extern u8 fn_11_60D8[];
-extern u8 fn_11_687C[];
-extern u8 fn_11_7ED0[];
+extern u8 SpawnSfxEmitter[];
+extern u8 SpawnEnemyFromParam[];
+extern u8 SpawnEnemyA[];
 extern u8 fn_11_8B44[];
 extern u8 fn_11_8DC0[];
-extern u8 fn_11_9324[];
-extern u8 fn_11_A474[];
-extern u8 fn_11_BE08[];
-extern u8 fn_11_C8CC[];
+extern u8 SpawnEnemyB[];
+extern u8 SpawnEnemyC[];
+extern u8 SpawnProjectileEnemy[];
+extern u8 SpawnColorProjectile[];
 extern u8 fn_11_D080[];
-extern u8 fn_11_D784[];
-extern u8 fn_11_DE1C[];
-extern u8 fn_11_F824[];
+extern u8 SpawnBarrageEmitter[];
+extern u8 SpawnRingEmitter[];
+extern u8 SpawnSpecialAttack[];
 
 __declspec(section ".rodata") u8 lbl_11_rodata_0[40] = { 0x0A, 0x45, 0x72, 0x72, 0x6F, 0x72, 0x3A, 0x20, 0x41, 0x20, 0x63, 0x61, 0x6C, 0x6C, 0x65, 0x64, 0x20, 0x61, 0x6E, 0x20, 0x75, 0x6E, 0x6C, 0x69, 0x6E, 0x6B, 0x65, 0x64, 0x20, 0x66, 0x75, 0x6E, 0x63, 0x74, 0x69, 0x6F, 0x6E, 0x2E, 0x0A, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_28[37] = { 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x3A, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x42, 0x61, 0x63, 0x6B, 0x20, 0x43, 0x68, 0x61, 0x69, 0x6E, 0x20, 0x20, 0x20, 0x20, 0x4C, 0x52, 0x20, 0x53, 0x61, 0x76, 0x65, 0x0A, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_50[28] = { 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x3A, 0x20, 0x20, 0x20, 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x20, 0x20, 0x20, 0x20, 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x0A, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_6C[2] = { 0x0A, 0x00 };
-#pragma pack(1)
-typedef struct { u8 b0[4]; u8* p1; u8 b2[4]; u8* p3; u8 b4[4]; u8* p5; u8 b6[4]; u8* p7; u8 b8[4]; u8* p9; u8 b10[4]; u8* p11; u8 b12[4]; u8* p13; u8 b14[4]; u8* p15; u8 b16[4]; u8* p17; u8 b18[4]; u8* p19; u8 b20[4]; u8* p21; u8 b22[4]; u8* p23; u8 b24[4]; u8* p25; u8 b26[4]; u8* p27; u8 b28[4]; u8* p29; u8 b30[4]; u8* p31; u8 b32[4]; u8* p33; u8 b34[4]; u8* p35; u8 b36[4]; u8* p37; u8 b38[4]; u8* p39; u8 b40[4]; u8* p41; u8 b42[4]; u8* p43; u8 b44[4]; u8* p45; u8 b46[4]; u8* p47; u8 b48[4]; u8* p49; u8 b50[4]; u8* p51; u8 b52[4]; u8* p53; u8 b54[4]; u8* p55; u8 b56[4]; u8* p57; u8 b58[4]; u8* p59; u8 b60[4]; u8* p61; u8 b62[4]; u8* p63; u8 b64[4]; u8* p65; u8 b66[4]; u8* p67; u8 b68[4]; u8* p69; u8 b70[4]; u8* p71; u8 b72[4]; u8* p73; u8 b74[4]; u8* p75; u8 b76[4]; u8* p77; u8 b78[4]; u8* p79; u8 b80[4]; u8* p81; u8 b82[4]; u8* p83; u8 b84[4]; u8* p85; u8 b86[4]; u8* p87; u8 b88[4]; u8* p89; u8 b90[4]; u8* p91; u8 b92[4]; u8* p93; u8 b94[4]; u8* p95; u8 b96[4]; u8* p97; u8 b98[4]; u8* p99; u8 b100[4]; u8* p101; u8 b102[4]; u8* p103; u8 b104[4]; u8* p105; u8 b106[4]; u8* p107; u8 b108[4]; u8* p109; u8 b110[4]; u8* p111; u8 b112[4]; u8* p113; u8 b114[4]; u8* p115; u8 b116[4]; u8* p117; u8 b118[4]; u8* p119; u8 b120[4]; u8* p121; u8 b122[4]; u8* p123; u8 b124[4]; u8* p125; u8 b126[4]; u8* p127; u8 b128[4]; u8* p129; u8 b130[4]; u8* p131; u8 b132[4]; u8* p133; } T_lbl_11_rodata_70;
-__declspec(section ".rodata") T_lbl_11_rodata_70 lbl_11_rodata_70 = { { 0x00, 0x01, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x02, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x03, 0x00, 0x00 }, (u8*) fn_11_3FD8 + 0x0, { 0x00, 0x04, 0x00, 0x00 }, (u8*) fn_11_3FB0 + 0x0, { 0x00, 0x09, 0x00, 0x00 }, (u8*) fn_11_D080 + 0x0, { 0x00, 0x0B, 0x00, 0x00 }, (u8*) fn_11_10E98 + 0x0, { 0x00, 0x0C, 0x00, 0x00 }, (u8*) fn_11_10E98 + 0x0, { 0x00, 0x0D, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x0E, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x0F, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x10, 0x00, 0x00 }, (u8*) fn_11_2B458 + 0x0, { 0x00, 0x15, 0x00, 0x00 }, (u8*) fn_11_3F88 + 0x0, { 0x00, 0x16, 0x00, 0x00 }, (u8*) fn_11_3F60 + 0x0, { 0x00, 0x1A, 0x00, 0x00 }, (u8*) fn_11_1720 + 0x0, { 0x00, 0x1B, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x1C, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x1F, 0x00, 0x00 }, (u8*) fn_11_60D8 + 0x0, { 0x00, 0x27, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x28, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x29, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x32, 0x00, 0x00 }, (u8*) fn_11_BE08 + 0x0, { 0x00, 0x37, 0x00, 0x00 }, (u8*) fn_11_BE08 + 0x0, { 0x00, 0x3C, 0x00, 0x00 }, (u8*) fn_11_BE08 + 0x0, { 0x00, 0x35, 0x00, 0x00 }, (u8*) fn_11_F824 + 0x0, { 0x00, 0x36, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x38, 0x00, 0x00 }, (u8*) fn_11_C8CC + 0x0, { 0x00, 0x43, 0x00, 0x00 }, (u8*) fn_11_5A14 + 0x0, { 0x00, 0x45, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x46, 0x00, 0x00 }, (u8*) fn_11_687C + 0x0, { 0x00, 0x47, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x48, 0x00, 0x00 }, (u8*) fn_11_3F38 + 0x0, { 0x00, 0x4B, 0x00, 0x00 }, (u8*) fn_11_D784 + 0x0, { 0x00, 0x56, 0x00, 0x00 }, (u8*) fn_11_DE1C + 0x0, { 0x00, 0x57, 0x00, 0x00 }, (u8*) fn_11_DE1C + 0x0, { 0x00, 0x59, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x5A, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x5B, 0x00, 0x00 }, (u8*) fn_11_4000 + 0x0, { 0x00, 0x5C, 0x00, 0x00 }, (u8*) fn_11_3F38 + 0x0, { 0x01, 0x01, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x6D, 0x00, 0x00 }, (u8*) fn_11_7ED0 + 0x0, { 0x00, 0x6F, 0x00, 0x00 }, (u8*) fn_11_8B44 + 0x0, { 0x00, 0x70, 0x00, 0x00 }, (u8*) fn_11_8DC0 + 0x0, { 0x00, 0x71, 0x00, 0x00 }, (u8*) fn_11_9324 + 0x0, { 0x00, 0x72, 0x00, 0x00 }, (u8*) fn_11_A474 + 0x0, { 0x00, 0x21, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x22, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x2A, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x2B, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x2C, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x2D, 0x00, 0x00 }, (u8*) fn_11_16710 + 0x0, { 0x00, 0x42, 0x00, 0x00 }, (u8*) fn_11_244F0 + 0x0, { 0x01, 0x05, 0x00, 0x00 }, (u8*) fn_11_26838 + 0x0, { 0x01, 0x07, 0x00, 0x00 }, (u8*) fn_11_29430 + 0x0, { 0x00, 0x23, 0x00, 0x00 }, (u8*) fn_11_1905C + 0x0, { 0x00, 0x30, 0x00, 0x00 }, (u8*) fn_11_1F5E0 + 0x0, { 0x00, 0x33, 0x00, 0x00 }, (u8*) fn_11_215BC + 0x0, { 0x00, 0x39, 0x00, 0x00 }, (u8*) fn_11_1E26C + 0x0, { 0x00, 0x3A, 0x00, 0x00 }, (u8*) fn_11_1E26C + 0x0, { 0x00, 0x3B, 0x00, 0x00 }, (u8*) fn_11_1E26C + 0x0, { 0x00, 0x3D, 0x00, 0x00 }, (u8*) fn_11_2A788 + 0x0, { 0x00, 0x41, 0x00, 0x00 }, (u8*) fn_11_1CDE8 + 0x0, { 0x00, 0xE1, 0x00, 0x00 }, (u8*) fn_11_2244 + 0x0, { 0x00, 0x06, 0x00, 0x00 }, (u8*) fn_11_115AC + 0x0, { 0x00, 0x07, 0x00, 0x00 }, (u8*) fn_11_115AC + 0x0, { 0x00, 0x08, 0x00, 0x00 }, (u8*) fn_11_115AC + 0x0, { 0x01, 0x04, 0x00, 0x00 }, (u8*) fn_11_115AC + 0x0, { 0x00, 0x34, 0x00, 0x00 }, (u8*) fn_11_30630 + 0x0 };
-#pragma pack()
-#pragma pack(1)
-typedef struct { u8 b0[4]; u8* p1; u8 b2[4]; u8* p3; u8 b4[4]; u8* p5; u8 b6[4]; u8* p7; u8 b8[4]; u8* p9; u8 b10[4]; u8* p11; u8 b12[4]; u8* p13; u8 b14[4]; u8* p15; u8 b16[4]; u8* p17; u8 b18[4]; u8* p19; u8 b20[4]; u8* p21; u8 b22[4]; u8* p23; u8 b24[4]; u8* p25; u8 b26[4]; u8* p27; u8 b28[4]; u8* p29; u8 b30[4]; u8* p31; u8 b32[4]; u8* p33; u8 b34[4]; u8* p35; u8 b36[4]; u8* p37; u8 b38[4]; u8* p39; } T_lbl_11_rodata_288;
-__declspec(section ".rodata") T_lbl_11_rodata_288 lbl_11_rodata_288 = { { 0x00, 0x01, 0x00, 0x00 }, (u8*) fn_11_41C0 + 0x0, { 0x00, 0x02, 0x00, 0x00 }, (u8*) fn_11_419C + 0x0, { 0x00, 0x03, 0x00, 0x00 }, (u8*) fn_11_4178 + 0x0, { 0x00, 0x04, 0x00, 0x00 }, (u8*) fn_11_4154 + 0x0, { 0x00, 0x05, 0x00, 0x00 }, (u8*) fn_11_4130 + 0x0, { 0x00, 0x06, 0x00, 0x00 }, (u8*) fn_11_410C + 0x0, { 0x00, 0x07, 0x00, 0x00 }, (u8*) fn_11_4154 + 0x0, { 0x00, 0x08, 0x00, 0x00 }, (u8*) fn_11_4130 + 0x0, { 0x00, 0x09, 0x00, 0x00 }, (u8*) fn_11_410C + 0x0, { 0x00, 0x0A, 0x00, 0x00 }, (u8*) fn_11_4154 + 0x0, { 0x00, 0x0B, 0x00, 0x00 }, (u8*) fn_11_4130 + 0x0, { 0x00, 0x0C, 0x00, 0x00 }, (u8*) fn_11_410C + 0x0, { 0x00, 0x0D, 0x00, 0x00 }, (u8*) fn_11_4C04 + 0x0, { 0x00, 0x0E, 0x00, 0x00 }, (u8*) fn_11_4A80 + 0x0, { 0x00, 0x13, 0x00, 0x00 }, (u8*) fn_11_48D8 + 0x0, { 0x00, 0x14, 0x00, 0x00 }, (u8*) fn_11_4730 + 0x0, { 0x00, 0x0F, 0x00, 0x00 }, (u8*) fn_11_40E8 + 0x0, { 0x00, 0x10, 0x00, 0x00 }, (u8*) fn_11_40C4 + 0x0, { 0x00, 0x11, 0x00, 0x00 }, (u8*) fn_11_2B66C + 0x0, { 0x00, 0x12, 0x00, 0x00 }, (u8*) fn_11_2B5AC + 0x0 };
-#pragma pack()
-__declspec(section ".rodata") u8* lbl_11_rodata_328[8] = {(u8*) 0x01010101, (u8*) 0x01000000, (u8*) 0x01010100, (u8*) 0x01010101, (u8*) 0x01010101, (u8*) 0x01010101, (u8*) 0x01010101, (u8*) 0x01010101};
+__declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MISSION_OBJECT_SPAWN_TABLE_COUNT] = {
+    { 0x0001, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0002, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0003, 0x0000, (u8*) SpawnFromTable_47C },
+    { 0x0004, 0x0000, (u8*) SpawnFromTable_488 },
+    { 0x0009, 0x0000, (u8*) fn_11_D080 },
+    { 0x000B, 0x0000, (u8*) SpawnFallingObject },
+    { 0x000C, 0x0000, (u8*) SpawnFallingObject },
+    { 0x000D, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x000E, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x000F, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x0010, 0x0000, (u8*) fn_11_2B458 },
+    { 0x0015, 0x0000, (u8*) SpawnFromTable_494 },
+    { 0x0016, 0x0000, (u8*) SpawnFromTable_4A0 },
+    { 0x001A, 0x0000, (u8*) SpawnScenarioPropSet4 },
+    { 0x001B, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x001C, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x001F, 0x0000, (u8*) SpawnSfxEmitter },
+    { 0x0027, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0028, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0029, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0032, 0x0000, (u8*) SpawnProjectileEnemy },
+    { 0x0037, 0x0000, (u8*) SpawnProjectileEnemy },
+    { 0x003C, 0x0000, (u8*) SpawnProjectileEnemy },
+    { 0x0035, 0x0000, (u8*) SpawnSpecialAttack },
+    { 0x0036, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0038, 0x0000, (u8*) SpawnColorProjectile },
+    { 0x0043, 0x0000, (u8*) fn_11_5A14 },
+    { 0x0045, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0046, 0x0000, (u8*) SpawnEnemyFromParam },
+    { 0x0047, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0048, 0x0000, (u8*) SpawnFromTable_4AC },
+    { 0x004B, 0x0000, (u8*) SpawnBarrageEmitter },
+    { 0x0056, 0x0000, (u8*) SpawnRingEmitter },
+    { 0x0057, 0x0000, (u8*) SpawnRingEmitter },
+    { 0x0059, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x005A, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x005B, 0x0000, (u8*) SpawnFromTable_470 },
+    { 0x005C, 0x0000, (u8*) SpawnFromTable_4AC },
+    { 0x0101, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x006D, 0x0000, (u8*) SpawnEnemyA },
+    { 0x006F, 0x0000, (u8*) fn_11_8B44 },
+    { 0x0070, 0x0000, (u8*) fn_11_8DC0 },
+    { 0x0071, 0x0000, (u8*) SpawnEnemyB },
+    { 0x0072, 0x0000, (u8*) SpawnEnemyC },
+    { 0x0021, 0x0000, (u8*) SpawnPickup },
+    { 0x0022, 0x0000, (u8*) SpawnPickup },
+    { 0x002A, 0x0000, (u8*) SpawnPickup },
+    { 0x002B, 0x0000, (u8*) SpawnPickup },
+    { 0x002C, 0x0000, (u8*) SpawnPickup },
+    { 0x002D, 0x0000, (u8*) SpawnPickup },
+    { 0x0042, 0x0000, (u8*) SpawnObjectK },
+    { 0x0105, 0x0000, (u8*) SpawnBossSlot },
+    { 0x0107, 0x0000, (u8*) SpawnObjectL },
+    { 0x0023, 0x0000, (u8*) SpawnObjectF },
+    { 0x0030, 0x0000, (u8*) SpawnObjectI },
+    { 0x0033, 0x0000, (u8*) SpawnObjectJ },
+    { 0x0039, 0x0000, (u8*) SpawnObjectH },
+    { 0x003A, 0x0000, (u8*) SpawnObjectH },
+    { 0x003B, 0x0000, (u8*) SpawnObjectH },
+    { 0x003D, 0x0000, (u8*) SpawnObjectM },
+    { 0x0041, 0x0000, (u8*) SpawnObjectG },
+    { 0x00E1, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0006, 0x0000, (u8*) SpawnObjectD },
+    { 0x0007, 0x0000, (u8*) SpawnObjectD },
+    { 0x0008, 0x0000, (u8*) SpawnObjectD },
+    { 0x0104, 0x0000, (u8*) SpawnObjectD },
+    { 0x0034, 0x0000, (u8*) SpawnM4Boss },
+};
+__declspec(section ".rodata") MissionSpawnTableEntry MissionEffectSpawnTable[MISSION_EFFECT_SPAWN_TABLE_COUNT] = {
+    { 0x0001, 0x0000, (u8*) DispatchSlot0 },
+    { 0x0002, 0x0000, (u8*) DispatchSlot1 },
+    { 0x0003, 0x0000, (u8*) DispatchSlot2 },
+    { 0x0004, 0x0000, (u8*) DispatchSlot3 },
+    { 0x0005, 0x0000, (u8*) DispatchSlot4 },
+    { 0x0006, 0x0000, (u8*) DispatchSlot5 },
+    { 0x0007, 0x0000, (u8*) DispatchSlot3 },
+    { 0x0008, 0x0000, (u8*) DispatchSlot4 },
+    { 0x0009, 0x0000, (u8*) DispatchSlot5 },
+    { 0x000A, 0x0000, (u8*) DispatchSlot3 },
+    { 0x000B, 0x0000, (u8*) DispatchSlot4 },
+    { 0x000C, 0x0000, (u8*) DispatchSlot5 },
+    { 0x000D, 0x0000, (u8*) SpawnMissionEffect0D },
+    { 0x000E, 0x0000, (u8*) SpawnMissionEffect0E },
+    { 0x0013, 0x0000, (u8*) SpawnMissionEffect13 },
+    { 0x0014, 0x0000, (u8*) SpawnMissionEffect14 },
+    { 0x000F, 0x0000, (u8*) DispatchSlot12 },
+    { 0x0010, 0x0000, (u8*) DispatchSlot13 },
+    { 0x0011, 0x0000, (u8*) SpawnSfxObjectB },
+    { 0x0012, 0x0000, (u8*) SpawnSfxObjectA },
+};
+__declspec(section ".rodata") u32 ScenarioDespawnFlags[8] = { 0x01010101, 0x01000000, 0x01010100, 0x01010101, 0x01010101, 0x01010101, 0x01010101, 0x01010101 };
 __declspec(section ".rodata") u8 lbl_11_rodata_348[4] = { 0x00, 0x00, 0x00, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_34C[4] = { 0x48, 0xAF, 0xC8, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_350[4] = { 0x3F, 0x80, 0x00, 0x00 };

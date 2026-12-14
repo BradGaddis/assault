@@ -1,4 +1,5 @@
-#include "types.h"
+#include "dolphin/types.h"
+#include "main/game_object.h"
 typedef struct {
     u8 pad0[0x20];
     void *unk20;
@@ -14,8 +15,6 @@ typedef struct {
     void *unk54;
 } Obj;
 extern u8 *lbl_80386450;
-extern u8 lbl_802B2900;
-extern void *fn_8003D1D4(void *, u32, s32, u32);
 extern void fn_80020288(void *, s32);
 extern void fn_11_3901C(void);
 void *fn_11_38F14(void *arg0, u8 *arg1, f32 *arg2) {
@@ -23,7 +22,7 @@ void *fn_11_38F14(void *arg0, u8 *arg1, f32 *arg2) {
     g = lbl_80386450;
     if (g == 0) return 0;
     if (*(u32 *) (g + 0x10C) == 0) return 0;
-    o = fn_8003D1D4(&lbl_802B2900, *(u32 *) (g + 0x10C), -1, 0x60);
+    o = (Obj *)CreateObject(ObjectArena, *(u32 *) (g + 0x10C), -1, 0x60);
     if (o == 0) goto done;
     {
         u8 *pa = arg1; void *qa = arg0; f32 *va = arg2;

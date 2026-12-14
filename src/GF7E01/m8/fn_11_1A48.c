@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dolphin/types.h"
 
 extern s32 fn_800203E4(s32 a);
 extern f32 lbl_11_rodata_3AC[];

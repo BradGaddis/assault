@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dolphin/types.h"
 
 extern void OSReport(const char *fmt, ...);
 extern u8 *OSGetStackPointer(void);

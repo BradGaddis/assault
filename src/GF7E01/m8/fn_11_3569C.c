@@ -1,10 +1,10 @@
-#include "types.h"
+#include "dolphin/types.h"
 typedef struct { s16 unk0; u8 pad2[4]; u8 unk6; u8 pad7[3]; s8 unkA; u8 unkB; } Sub;
 typedef struct { Sub sub[4]; } Chunk;
 typedef struct { u32 id; u32 unk4; Chunk *chunks; u32 unkC; u32 unk10; u32 unk14; } Elem;
 extern Elem *lbl_80386450;
 void fn_11_3569C(u32 id) {
-    Elem *e; s32 i, j; Chunk *p;
+    Elem *e; s32 i; s16 j; Chunk *p;
     if (lbl_80386450 == 0) return;
     e = lbl_80386450;
     if (e == 0) return;

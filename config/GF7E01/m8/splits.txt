@@ -15,89 +15,90 @@ _epilog:
 _prolog:
 	.text       start:0x00000104 end:0x00000160
 
-fn_11_160:
+RegisterMissionObjectTables:
 	.text       start:0x00000160 end:0x00000208
 
-fn_11_208:
+UnregisterMissionObjectTables:
 	.text       start:0x00000208 end:0x0000027C
 
-fn_11_27C:
+TryDespawnScenarioObject:
 	.text       start:0x0000027C end:0x00000334
 
-fn_11_334:
+ResetMissionVar184:
 	.text       start:0x00000334 end:0x00000348
 
-fn_11_348:
+ResetMissionVar17C:
 	.text       start:0x00000348 end:0x0000035C
 
-fn_11_35C:
+ResetMissionVar188:
 	.text       start:0x0000035C end:0x00000370
 
-fn_11_370:
+InitScenarioManager:
 	.text       start:0x00000370 end:0x00000458
 
-fn_11_458:
+ScenarioManagerDestroy:
 	.text       start:0x00000458 end:0x000004A0
 
-fn_11_4A0:
+ScenarioManagerDraw:
 	.text       start:0x000004A0 end:0x00000500
 
-fn_11_500:
+UpdateScenarioManager:
 	.text       start:0x00000500 end:0x00000D50
+	.data       start:0x00000000 end:0x00000028
 
-fn_11_D50:
+StartMissionStage:
 	.text       start:0x00000D50 end:0x000010F0
 
 fn_11_10F0:
 	.text       start:0x000010F0 end:0x000014B8
 
-fn_11_14B8:
+SpawnMissionActor:
 	.text       start:0x000014B8 end:0x00001720
 	.rodata     start:0x00000390 end:0x00000398
 
-fn_11_1720:
+SpawnScenarioPropSet4:
 	.text       start:0x00001720 end:0x000018A4
 
-fn_11_18A4:
+SpawnMissionActorTimed:
 	.text       start:0x000018A4 end:0x00001A48
 
 fn_11_1A48:
 	.text       start:0x00001A48 end:0x00001AD4
 
-fn_11_1AD4:
+SetRandomSpawnPositionB:
 	.text       start:0x00001AD4 end:0x00001BD4
 
 fn_11_1BD4:
 	.text       start:0x00001BD4 end:0x00001C00
 
-fn_11_1C00:
+SetRandomSpawnPositionC:
 	.text       start:0x00001C00 end:0x00001D0C
 
 fn_11_1D0C:
 	.text       start:0x00001D0C end:0x00001D38
 
-fn_11_1D38:
+SetRandomSpawnPositionD:
 	.text       start:0x00001D38 end:0x00001E44
 
 fn_11_1E44:
 	.text       start:0x00001E44 end:0x00001E64
 
-fn_11_1E64:
+SetRandomSpawnPositionE:
 	.text       start:0x00001E64 end:0x00001F10
 
-fn_11_1F10:
+SetRandomSpawnPosition:
 	.text       start:0x00001F10 end:0x00001F88
 
-fn_11_1F88:
+UpdateMissionActor:
 	.text       start:0x00001F88 end:0x00002244
 
-fn_11_2244:
+SpawnScenarioObjectWithPos:
 	.text       start:0x00002244 end:0x000022D0
 
-fn_11_22D0:
+UpdateScenarioObjectWithPos:
 	.text       start:0x000022D0 end:0x00002AC4
 
-fn_11_2AC4:
+InitScenarioObjectWithPos:
 	.text       start:0x00002AC4 end:0x00002D48
 
 fn_11_2D48:
@@ -106,55 +107,55 @@ fn_11_2D48:
 fn_11_3B04:
 	.text       start:0x00003B04 end:0x00003F38
 
-fn_11_3F38:
+SpawnFromTable_4AC:
 	.text       start:0x00003F38 end:0x00003F60
 
-fn_11_3F60:
+SpawnFromTable_4A0:
 	.text       start:0x00003F60 end:0x00003F88
 
-fn_11_3F88:
+SpawnFromTable_494:
 	.text       start:0x00003F88 end:0x00003FB0
 
-fn_11_3FB0:
+SpawnFromTable_488:
 	.text       start:0x00003FB0 end:0x00003FD8
 
-fn_11_3FD8:
+SpawnFromTable_47C:
 	.text       start:0x00003FD8 end:0x00004000
 
-fn_11_4000:
+SpawnFromTable_470:
 	.text       start:0x00004000 end:0x00004028
 
 fn_11_4028:
 	.text       start:0x00004028 end:0x000040C4
 
-fn_11_40C4:
+DispatchSlot13:
 	.text       start:0x000040C4 end:0x000040E8
 
-fn_11_40E8:
+DispatchSlot12:
 	.text       start:0x000040E8 end:0x0000410C
 
-fn_11_410C:
+DispatchSlot5:
 	.text       start:0x0000410C end:0x00004130
 
-fn_11_4130:
+DispatchSlot4:
 	.text       start:0x00004130 end:0x00004154
 
-fn_11_4154:
+DispatchSlot3:
 	.text       start:0x00004154 end:0x00004178
 
-fn_11_4178:
+DispatchSlot2:
 	.text       start:0x00004178 end:0x0000419C
 
-fn_11_419C:
+DispatchSlot1:
 	.text       start:0x0000419C end:0x000041C0
 
-fn_11_41C0:
+DispatchSlot0:
 	.text       start:0x000041C0 end:0x000041E4
 
-fn_11_41E4:
+ReleaseSoundHandle:
 	.text       start:0x000041E4 end:0x00004210
 
-fn_11_4210:
+CountHitsOnEnemy:
 	.text       start:0x00004210 end:0x0000426C
 
 fn_11_426C:
@@ -163,49 +164,49 @@ fn_11_426C:
 fn_11_4534:
 	.text       start:0x00004534 end:0x00004730
 
-fn_11_4730:
+SpawnMissionEffect14:
 	.text       start:0x00004730 end:0x000048D8
 
-fn_11_48D8:
+SpawnMissionEffect13:
 	.text       start:0x000048D8 end:0x00004A80
 
-fn_11_4A80:
+SpawnMissionEffect0E:
 	.text       start:0x00004A80 end:0x00004C04
 
-fn_11_4C04:
+SpawnMissionEffect0D:
 	.text       start:0x00004C04 end:0x00004DA0
 
-fn_11_4DA0:
+AccumulateDamage:
 	.text       start:0x00004DA0 end:0x00004E58
 
-fn_11_4E58:
+DrawMissionEffect:
 	.text       start:0x00004E58 end:0x00004F94
 
-fn_11_4F94:
+UpdateMissionEffect:
 	.text       start:0x00004F94 end:0x00005440
 
-fn_11_5440:
+UpdateMissionEffectTransform:
 	.text       start:0x00005440 end:0x000054B8
 
-fn_11_54B8:
+UpdateMissionSoundSeqA:
 	.text       start:0x000054B8 end:0x00005960
 
-fn_11_5960:
+PlayMissionSoundSeqA:
 	.text       start:0x00005960 end:0x00005A14
 
 fn_11_5A14:
 	.text       start:0x00005A14 end:0x00005C1C
 
-fn_11_5C1C:
+PlayMissionSoundSeqB:
 	.text       start:0x00005C1C end:0x00005CDC
 
 fn_11_5CDC:
 	.text       start:0x00005CDC end:0x000060D8
 
-fn_11_60D8:
+SpawnSfxEmitter:
 	.text       start:0x000060D8 end:0x0000615C
 
-fn_11_615C:
+UpdateSfxEmitter:
 	.text       start:0x0000615C end:0x0000620C
 
 fn_11_620C:
@@ -214,10 +215,10 @@ fn_11_620C:
 fn_11_66B4:
 	.text       start:0x000066B4 end:0x0000687C
 
-fn_11_687C:
+SpawnEnemyFromParam:
 	.text       start:0x0000687C end:0x000069FC
 
-fn_11_69FC:
+EnemyUpdateFromParam:
 	.text       start:0x000069FC end:0x00006A50
 
 fn_11_6A50:
@@ -226,14 +227,14 @@ fn_11_6A50:
 fn_11_78E0:
 	.text       start:0x000078E0 end:0x00007C40
 
-fn_11_7C40:
+EnemyFromParamDraw:
 	.text       start:0x00007C40 end:0x00007ED0
 
-fn_11_7ED0:
+SpawnEnemyA:
 	.text       start:0x00007ED0 end:0x00008028
 	.rodata     start:0x000007F0 end:0x000007F8
 
-fn_11_8028:
+EnemyUpdateA:
 	.text       start:0x00008028 end:0x000080B4
 
 fn_11_80B4:
@@ -242,31 +243,31 @@ fn_11_80B4:
 fn_11_8608:
 	.text       start:0x00008608 end:0x00008868
 
-fn_11_8868:
+EnemyDrawA:
 	.text       start:0x00008868 end:0x00008B44
 
 fn_11_8B44:
 	.text       start:0x00008B44 end:0x00008CDC
 
-fn_11_8CDC:
+EnemyDeathSequenceA:
 	.text       start:0x00008CDC end:0x00008DC0
 
 fn_11_8DC0:
 	.text       start:0x00008DC0 end:0x00008FB0
 
-fn_11_8FB0:
+EnemyUpdateCommonA:
 	.text       start:0x00008FB0 end:0x00009110
 
-fn_11_9110:
+EnemyStateMachineA:
 	.text       start:0x00009110 end:0x00009324
 
-fn_11_9324:
+SpawnEnemyB:
 	.text       start:0x00009324 end:0x000093A8
 
 fn_11_93A8:
 	.text       start:0x000093A8 end:0x00009754
 
-fn_11_9754:
+EnemyUpdateCommonB:
 	.text       start:0x00009754 end:0x000098AC
 
 fn_11_98AC:
@@ -278,16 +279,16 @@ fn_11_9AB8:
 fn_11_A1C0:
 	.text       start:0x0000A1C0 end:0x0000A39C
 
-fn_11_A39C:
+SyncEnemyToParent:
 	.text       start:0x0000A39C end:0x0000A474
 
-fn_11_A474:
+SpawnEnemyC:
 	.text       start:0x0000A474 end:0x0000A4F8
 
 fn_11_A4F8:
 	.text       start:0x0000A4F8 end:0x0000A75C
 
-fn_11_A75C:
+EnemyUpdateC:
 	.text       start:0x0000A75C end:0x0000A8C4
 
 fn_11_A8C4:
@@ -296,102 +297,93 @@ fn_11_A8C4:
 fn_11_ABDC:
 	.text       start:0x0000ABDC end:0x0000AFB8
 
-fn_11_AFB8:
+SwapBulletHandles:
 	.text       start:0x0000AFB8 end:0x0000AFE8
 
-fn_11_AFE8:
+CheckProjectileHit:
 	.text       start:0x0000AFE8 end:0x0000B0D0
 
-fn_11_B0D0:
+SetupProjectileTransform:
 	.text       start:0x0000B0D0 end:0x0000B1DC
 
-fn_11_B1DC:
+UpdateChargeTimer:
 	.text       start:0x0000B1DC end:0x0000B24C
 
-fn_11_B24C:
-	.text       start:0x0000B24C end:0x0000B3CC
+SpawnSubObjectFromEntry:
+	.text       start:0x0000B24C end:0x0000BA98
 
-fn_11_B3CC:
-	.text       start:0x0000B3CC end:0x0000B640
-
-fn_11_B640:
-	.text       start:0x0000B640 end:0x0000B9FC
-
-fn_11_B9FC:
-	.text       start:0x0000B9FC end:0x0000BA98
-
-fn_11_BA98:
+SpawnSummonedObject:
 	.text       start:0x0000BA98 end:0x0000BD0C
 
-fn_11_BD0C:
+CheckSummonedObjectState:
 	.text       start:0x0000BD0C end:0x0000BE08
 
-fn_11_BE08:
+SpawnProjectileEnemy:
 	.text       start:0x0000BE08 end:0x0000BF4C
 
-fn_11_BF4C:
+ProjectileContactCallback:
 	.text       start:0x0000BF4C end:0x0000C094
 
-fn_11_C094:
+ProjectileUpdate:
 	.text       start:0x0000C094 end:0x0000C0E0
 
-fn_11_C0E0:
+UpdateEnemyProjectile:
 	.text       start:0x0000C0E0 end:0x0000C6AC
 
-fn_11_C6AC:
+ProjectileDraw:
 	.text       start:0x0000C6AC end:0x0000C7F8
 
-fn_11_C7F8:
+SetDebugColorById:
 	.text       start:0x0000C7F8 end:0x0000C85C
 
-fn_11_C85C:
+ReleaseColorSlot:
 	.text       start:0x0000C85C end:0x0000C888
 
-fn_11_C888:
+AllocColorSlot:
 	.text       start:0x0000C888 end:0x0000C8CC
 
-fn_11_C8CC:
+SpawnColorProjectile:
 	.text       start:0x0000C8CC end:0x0000CA10
 
-fn_11_CA10:
+ColorProjectileUpdate:
 	.text       start:0x0000CA10 end:0x0000CA5C
 
-fn_11_CA5C:
+ColorProjectileDestroy:
 	.text       start:0x0000CA5C end:0x0000CAD4
 
-fn_11_CAD4:
+UpdateColorProjectile:
 	.text       start:0x0000CAD4 end:0x0000CE14
 
-fn_11_CE14:
+ColorProjectileDraw:
 	.text       start:0x0000CE14 end:0x0000D080
 
 fn_11_D080:
 	.text       start:0x0000D080 end:0x0000D238
 
-fn_11_D238:
+ProjectileTrailDraw:
 	.text       start:0x0000D238 end:0x0000D300
 
-fn_11_D300:
+DamageOverTimeTick:
 	.text       start:0x0000D300 end:0x0000D3A8
 
-fn_11_D3A8:
+DebugPrintDistance:
 	.text       start:0x0000D3A8 end:0x0000D784
 
-fn_11_D784:
+SpawnBarrageEmitter:
 	.text       start:0x0000D784 end:0x0000D90C
 	.rodata     start:0x00000A50 end:0x00000A58
 
-fn_11_D90C:
+BarrageUpdate:
 	.text       start:0x0000D90C end:0x0000DA14
 
 fn_11_DA14:
 	.text       start:0x0000DA14 end:0x0000DE1C
 
-fn_11_DE1C:
+SpawnRingEmitter:
 	.text       start:0x0000DE1C end:0x0000DFE8
 	.rodata     start:0x00000A80 end:0x00000A88
 
-fn_11_DFE8:
+RingUpdate:
 	.text       start:0x0000DFE8 end:0x0000E0EC
 
 fn_11_E0EC:
@@ -400,7 +392,7 @@ fn_11_E0EC:
 fn_11_E468:
 	.text       start:0x0000E468 end:0x0000E708
 
-fn_11_E708:
+SpawnRingSegment:
 	.text       start:0x0000E708 end:0x0000E778
 
 fn_11_E778:
@@ -421,52 +413,52 @@ fn_11_F504:
 fn_11_F6D4:
 	.text       start:0x0000F6D4 end:0x0000F824
 
-fn_11_F824:
+SpawnSpecialAttack:
 	.text       start:0x0000F824 end:0x0000F974
 
-fn_11_F974:
+CaptureAttackParams:
 	.text       start:0x0000F974 end:0x0000FA80
 
-fn_11_FA80:
+SpecialAttackUpdate:
 	.text       start:0x0000FA80 end:0x0000FB70
 
 fn_11_FB70:
 	.text       start:0x0000FB70 end:0x00010644
 
-fn_11_10644:
+SpecialAttackDraw:
 	.text       start:0x00010644 end:0x000107E8
 
 fn_11_107E8:
 	.text       start:0x000107E8 end:0x000109FC
 
-fn_11_109FC:
+InitFallingObjectChild:
 	.text       start:0x000109FC end:0x00010CD4
 
-fn_11_10CD4:
+FallingObjectTick:
 	.text       start:0x00010CD4 end:0x00010DE8
 
-fn_11_10DE8:
+FallingObjectDraw:
 	.text       start:0x00010DE8 end:0x00010E98
 
-fn_11_10E98:
+SpawnFallingObject:
 	.text       start:0x00010E98 end:0x00010FA8
 
-fn_11_10FA8:
+FallingObjectUpdate:
 	.text       start:0x00010FA8 end:0x00010FFC
 
 fn_11_10FFC:
 	.text       start:0x00010FFC end:0x0001147C
 
-fn_11_1147C:
+FallingObjectDrawAlt:
 	.text       start:0x0001147C end:0x000115AC
 
-fn_11_115AC:
+SpawnObjectD:
 	.text       start:0x000115AC end:0x00011630
 
-fn_11_11630:
+InitObjectD:
 	.text       start:0x00011630 end:0x000118BC
 
-fn_11_118BC:
+UpdateObjectD:
 	.text       start:0x000118BC end:0x00011AF0
 
 fn_11_11AF0:
@@ -475,46 +467,46 @@ fn_11_11AF0:
 fn_11_12628:
 	.text       start:0x00012628 end:0x00013070
 
-fn_11_13070:
+ObjectEDraw:
 	.text       start:0x00013070 end:0x0001312C
 
-fn_11_1312C:
+ObjectETick:
 	.text       start:0x0001312C end:0x00013240
 
 fn_11_13240:
 	.text       start:0x00013240 end:0x00016180
 
-fn_11_16180:
+IsHandleCacheValid:
 	.text       start:0x00016180 end:0x000161AC
 
-fn_11_161AC:
+CopyVec3:
 	.text       start:0x000161AC end:0x000161C8
 
-fn_11_161C8:
+SetHandle:
 	.text       start:0x000161C8 end:0x000161EC
 
-fn_11_161EC:
+InitPickupNode:
 	.text       start:0x000161EC end:0x00016710
 
-fn_11_16710:
+SpawnPickup:
 	.text       start:0x00016710 end:0x00016770
 
-fn_11_16770:
+FreePickupNode:
 	.text       start:0x00016770 end:0x00016794
 
-fn_11_16794:
+DrawPickupNode:
 	.text       start:0x00016794 end:0x000168E8
 
-fn_11_168E8:
+UpdatePickupNode:
 	.text       start:0x000168E8 end:0x0001734C
 
 fn_11_1734C:
 	.text       start:0x0001734C end:0x0001761C
 
-fn_11_1761C:
+TowardTarget:
 	.text       start:0x0001761C end:0x00017720
 
-fn_11_17720:
+EmitMoveSound:
 	.text       start:0x00017720 end:0x00017758
 
 fn_11_17758:
@@ -523,121 +515,121 @@ fn_11_17758:
 fn_11_185F4:
 	.text       start:0x000185F4 end:0x00018D38
 
-fn_11_18D38:
+InitObjectF:
 	.text       start:0x00018D38 end:0x0001905C
 
-fn_11_1905C:
+SpawnObjectF:
 	.text       start:0x0001905C end:0x000190BC
 
-fn_11_190BC:
+DrawObjectF:
 	.text       start:0x000190BC end:0x0001990C
 
-fn_11_1990C:
+FreeObjectFSounds:
 	.text       start:0x0001990C end:0x0001995C
 
-fn_11_1995C:
+FreeObjectFSound2:
 	.text       start:0x0001995C end:0x00019988
 
-fn_11_19988:
+UpdateObjectF:
 	.text       start:0x00019988 end:0x0001A580
 
 fn_11_1A580:
 	.text       start:0x0001A580 end:0x0001A818
 
-fn_11_1A818:
+RejectHitCallback:
 	.text       start:0x0001A818 end:0x0001A848
 
-fn_11_1A848:
+AbsorbHitCallback:
 	.text       start:0x0001A848 end:0x0001A958
 
-fn_11_1A958:
+SpawnBarrierEffect:
 	.text       start:0x0001A958 end:0x0001AF50
 
-fn_11_1AF50:
+DrawBarrierEffect:
 	.text       start:0x0001AF50 end:0x0001B164
 
-fn_11_1B164:
+UpdateBarrierEffect:
 	.text       start:0x0001B164 end:0x0001B6D0
 
 fn_11_1B6D0:
 	.text       start:0x0001B6D0 end:0x0001CBB8
 
-fn_11_1CBB8:
+InitObjectG:
 	.text       start:0x0001CBB8 end:0x0001CDE8
 
-fn_11_1CDE8:
+SpawnObjectG:
 	.text       start:0x0001CDE8 end:0x0001CE48
 
-fn_11_1CE48:
+FreeObjectG:
 	.text       start:0x0001CE48 end:0x0001CE6C
 
-fn_11_1CE6C:
+DrawObjectG:
 	.text       start:0x0001CE6C end:0x0001CEF8
 
 fn_11_1CEF8:
 	.text       start:0x0001CEF8 end:0x0001D5A8
 
-fn_11_1D5A8:
+DamageObjectG:
 	.text       start:0x0001D5A8 end:0x0001D6D0
 
 fn_11_1D6D0:
 	.text       start:0x0001D6D0 end:0x0001E01C
 
-fn_11_1E01C:
+InitObjectH:
 	.text       start:0x0001E01C end:0x0001E26C
 
-fn_11_1E26C:
+SpawnObjectH:
 	.text       start:0x0001E26C end:0x0001E2CC
 
-fn_11_1E2CC:
+DrawObjectH:
 	.text       start:0x0001E2CC end:0x0001E470
 
-fn_11_1E470:
+FreeObjectH:
 	.text       start:0x0001E470 end:0x0001E494
 
-fn_11_1E494:
+UpdateObjectH:
 	.text       start:0x0001E494 end:0x0001E9B0
 
-fn_11_1E9B0:
+AbsorbHitCallbackB:
 	.text       start:0x0001E9B0 end:0x0001EA9C
 
 fn_11_1EA9C:
 	.text       start:0x0001EA9C end:0x0001F390
 
-fn_11_1F390:
+InitObjectI:
 	.text       start:0x0001F390 end:0x0001F5E0
 
-fn_11_1F5E0:
+SpawnObjectI:
 	.text       start:0x0001F5E0 end:0x0001F640
 
-fn_11_1F640:
+DrawObjectI:
 	.text       start:0x0001F640 end:0x0001F6CC
 
-fn_11_1F6CC:
+FreeObjectI:
 	.text       start:0x0001F6CC end:0x0001F6F0
 
 fn_11_1F6F0:
 	.text       start:0x0001F6F0 end:0x0001FC00
 
-fn_11_1FC00:
+AbsorbHitCallbackC:
 	.text       start:0x0001FC00 end:0x0001FCEC
 
 fn_11_1FCEC:
 	.text       start:0x0001FCEC end:0x00021364
 
-fn_11_21364:
+InitObjectJ:
 	.text       start:0x00021364 end:0x000215BC
 
-fn_11_215BC:
+SpawnObjectJ:
 	.text       start:0x000215BC end:0x0002161C
 
-fn_11_2161C:
+DrawObjectJ:
 	.text       start:0x0002161C end:0x000217D0
 
-fn_11_217D0:
+FreeObjectJ:
 	.text       start:0x000217D0 end:0x000217F4
 
-fn_11_217F4:
+UpdateObjectJ:
 	.text       start:0x000217F4 end:0x00021EA0
 
 fn_11_21EA0:
@@ -646,40 +638,40 @@ fn_11_21EA0:
 fn_11_21FB0:
 	.text       start:0x00021FB0 end:0x000242B0
 
-fn_11_242B0:
+InitObjectK:
 	.text       start:0x000242B0 end:0x000244F0
 
-fn_11_244F0:
+SpawnObjectK:
 	.text       start:0x000244F0 end:0x00024550
 
-fn_11_24550:
+FreeObjectK:
 	.text       start:0x00024550 end:0x00024574
 
-fn_11_24574:
+DrawObjectK:
 	.text       start:0x00024574 end:0x000245F0
 
-fn_11_245F0:
+UpdateObjectK:
 	.text       start:0x000245F0 end:0x00024CD0
 
-fn_11_24CD0:
+DamageObjectK:
 	.text       start:0x00024CD0 end:0x00024EC4
 
 fn_11_24EC4:
 	.text       start:0x00024EC4 end:0x00026644
 
-fn_11_26644:
+InitBossSlot:
 	.text       start:0x00026644 end:0x00026838
 
-fn_11_26838:
+SpawnBossSlot:
 	.text       start:0x00026838 end:0x00026898
 
-fn_11_26898:
+FreeBossSlot:
 	.text       start:0x00026898 end:0x000268BC
 
-fn_11_268BC:
+DrawBossSlot:
 	.text       start:0x000268BC end:0x00026A44
 
-fn_11_26A44:
+UpdateBossSlot:
 	.text       start:0x00026A44 end:0x00027130
 
 fn_11_27130:
@@ -691,13 +683,13 @@ fn_11_27304:
 fn_11_2920C:
 	.text       start:0x0002920C end:0x00029430
 
-fn_11_29430:
+SpawnObjectL:
 	.text       start:0x00029430 end:0x00029490
 
-fn_11_29490:
+FreeObjectL:
 	.text       start:0x00029490 end:0x000294B4
 
-fn_11_294B4:
+DrawObjectL:
 	.text       start:0x000294B4 end:0x00029540
 
 fn_11_29540:
@@ -709,28 +701,28 @@ fn_11_29BF0:
 fn_11_29D40:
 	.text       start:0x00029D40 end:0x0002A590
 
-fn_11_2A590:
+InitObjectM:
 	.text       start:0x0002A590 end:0x0002A788
 
-fn_11_2A788:
+SpawnObjectM:
 	.text       start:0x0002A788 end:0x0002A7E8
 
-fn_11_2A7E8:
+FreeObjectM:
 	.text       start:0x0002A7E8 end:0x0002A80C
 
-fn_11_2A80C:
+DrawObjectM:
 	.text       start:0x0002A80C end:0x0002AA20
 
-fn_11_2AA20:
+UpdateObjectM:
 	.text       start:0x0002AA20 end:0x0002B1DC
 
-fn_11_2B1DC:
+AbsorbHitCallbackD:
 	.text       start:0x0002B1DC end:0x0002B2C8
 
-fn_11_2B2C8:
+CutsceneTimerTick:
 	.text       start:0x0002B2C8 end:0x0002B370
 
-fn_11_2B370:
+InitCutsceneObject:
 	.text       start:0x0002B370 end:0x0002B458
 
 fn_11_2B458:
@@ -739,7 +731,7 @@ fn_11_2B458:
 tu_11_2B5AC:
 	.text       start:0x0002B5AC end:0x0002B72C
 
-fn_11_2B72C:
+CountSfxHits:
 	.text       start:0x0002B72C end:0x0002B780
 
 fn_11_2B780:
@@ -748,25 +740,25 @@ fn_11_2B780:
 fn_11_2B964:
 	.text       start:0x0002B964 end:0x0002BF18
 
-fn_11_2BF18:
+IncrementSpawnCounter:
 	.text       start:0x0002BF18 end:0x0002BF4C
 
-fn_11_2BF4C:
+ShellDummyDraw:
 	.text       start:0x0002BF4C end:0x0002BFF4
 
 fn_11_2BFF4:
 	.text       start:0x0002BFF4 end:0x0002C114
 
-fn_11_2C114:
+BossDamageCallback:
 	.text       start:0x0002C114 end:0x0002C22C
 
-fn_11_2C22C:
+NoOpStub_2C22C:
 	.text       start:0x0002C22C end:0x0002C230
 
-fn_11_2C230:
+PlayBossAttackSfx:
 	.text       start:0x0002C230 end:0x0002C354
 
-fn_11_2C354:
+HideIfFlagSetA:
 	.text       start:0x0002C354 end:0x0002C394
 
 fn_11_2C394:
@@ -778,22 +770,22 @@ fn_11_2D52C:
 fn_11_2D680:
 	.text       start:0x0002D680 end:0x0002D798
 
-fn_11_2D798:
+M4BossDraw:
 	.text       start:0x0002D798 end:0x0002DAC8
 
-fn_11_2DAC8:
+HideIfFlagSetB:
 	.text       start:0x0002DAC8 end:0x0002DB08
 
 fn_11_2DB08:
 	.text       start:0x0002DB08 end:0x0002FB50
 
-fn_11_2FB50:
+M4BossChild:
 	.text       start:0x0002FB50 end:0x0002FD6C
 
-fn_11_2FD6C:
+M4Boss:
 	.text       start:0x0002FD6C end:0x00030630
 
-fn_11_30630:
+SpawnM4Boss:
 	.text       start:0x00030630 end:0x00030664
 
 fn_11_30664:
@@ -829,64 +821,64 @@ fn_11_33588:
 fn_11_33854:
 	.text       start:0x00033854 end:0x00033AC4
 
-fn_11_33AC4:
+UpdateTimedSpawn:
 	.text       start:0x00033AC4 end:0x00033BE8
 
-fn_11_33BE8:
+ReportHitToObject:
 	.text       start:0x00033BE8 end:0x00033C30
 
-fn_11_33C30:
+CheckSpawnCondition:
 	.text       start:0x00033C30 end:0x00033D20
 
-fn_11_33D20:
+SelectObjectPalette:
 	.text       start:0x00033D20 end:0x00033E64
 
-fn_11_33E64:
+GetObjectValueByKey:
 	.text       start:0x00033E64 end:0x00033EB8
 
-fn_11_33EB8:
+GetTableEntry16:
 	.text       start:0x00033EB8 end:0x00033FCC
 
-fn_11_33FCC:
+GetTableSubEntry:
 	.text       start:0x00033FCC end:0x000340BC
 
-fn_11_340BC:
+FindTableEntry:
 	.text       start:0x000340BC end:0x000341F0
 
-fn_11_341F0:
+GetTableSubEntryA:
 	.text       start:0x000341F0 end:0x000342D8
 
-fn_11_342D8:
+GetObjectValueByKeyA:
 	.text       start:0x000342D8 end:0x0003438C
 
-fn_11_3438C:
+FindObjectByKey:
 	.text       start:0x0003438C end:0x00034440
 
-fn_11_34440:
+GetObjectDataEntry:
 	.text       start:0x00034440 end:0x00034498
 
 fn_11_34498:
 	.text       start:0x00034498 end:0x000346C0
 
-fn_11_346C0:
+IsSpecialObjectId:
 	.text       start:0x000346C0 end:0x00034784
 
 fn_11_34784:
 	.text       start:0x00034784 end:0x00034918
 
-fn_11_34918:
+GetPlayerTransform:
 	.text       start:0x00034918 end:0x0003499C
 
 fn_11_3499C:
 	.text       start:0x0003499C end:0x00034BCC
 
-fn_11_34BCC:
+CheckProximityId:
 	.text       start:0x00034BCC end:0x00034C24
 
-fn_11_34C24:
+GetObjectStateValue:
 	.text       start:0x00034C24 end:0x00034C88
 
-fn_11_34C88:
+SetMasterVolume:
 	.text       start:0x00034C88 end:0x00034CD4
 
 fn_11_34CD4:
@@ -898,28 +890,28 @@ fn_11_34FD4:
 fn_11_35104:
 	.text       start:0x00035104 end:0x00035280
 
-fn_11_35280:
+GetTableValueByKey:
 	.text       start:0x00035280 end:0x000352E4
 
-fn_11_352E4:
+GetTableValueForObject:
 	.text       start:0x000352E4 end:0x00035370
 
-fn_11_35370:
+GetTableValueByKeyB:
 	.text       start:0x00035370 end:0x000353D4
 
-fn_11_353D4:
+GetTableValueForObjectB:
 	.text       start:0x000353D4 end:0x00035460
 
-fn_11_35460:
+GetTableSlotFieldA:
 	.text       start:0x00035460 end:0x00035478
 
-fn_11_35478:
+GetTableSlotFieldB:
 	.text       start:0x00035478 end:0x00035490
 
-fn_11_35490:
+SumTableEntryCounts:
 	.text       start:0x00035490 end:0x00035530
 
-fn_11_35530:
+SumTableEntryCosts:
 	.text       start:0x00035530 end:0x000355CC
 
 fn_11_355CC:
@@ -928,7 +920,7 @@ fn_11_355CC:
 fn_11_3569C:
 	.text       start:0x0003569C end:0x00035784
 
-fn_11_35784:
+AdjustObjectCounter:
 	.text       start:0x00035784 end:0x00035898
 
 fn_11_35898:
@@ -940,7 +932,7 @@ fn_11_35BA4:
 fn_11_35C78:
 	.text       start:0x00035C78 end:0x00035DFC
 
-fn_11_35DFC:
+SetPositionFromIndex:
 	.text       start:0x00035DFC end:0x00035E6C
 
 fn_11_35E6C:
@@ -949,34 +941,34 @@ fn_11_35E6C:
 fn_11_3607C:
 	.text       start:0x0003607C end:0x00036FC8
 
-fn_11_36FC8:
+NoOpStub_36FC8:
 	.text       start:0x00036FC8 end:0x00036FCC
 
-fn_11_36FCC:
+ObjectDeathEffectDraw:
 	.text       start:0x00036FCC end:0x00037118
 
-fn_11_37118:
+EffectUpdateDispatch:
 	.text       start:0x00037118 end:0x000371AC
 
-fn_11_371AC:
+FreeEffectObject:
 	.text       start:0x000371AC end:0x000371F4
 
-fn_11_371F4:
+FadeStateA:
 	.text       start:0x000371F4 end:0x00037268
 
-fn_11_37268:
+FadeStateB:
 	.text       start:0x00037268 end:0x0003731C
 
-fn_11_3731C:
+FadeStateC:
 	.text       start:0x0003731C end:0x000373D8
 
 fn_11_373D8:
 	.text       start:0x000373D8 end:0x000374E8
 
-fn_11_374E8:
+FadeStateA_2:
 	.text       start:0x000374E8 end:0x0003755C
 
-fn_11_3755C:
+FadeStateD:
 	.text       start:0x0003755C end:0x00037618
 
 fn_11_37618:
@@ -1000,7 +992,7 @@ fn_11_381A0:
 fn_11_3846C:
 	.text       start:0x0003846C end:0x00038B5C
 
-fn_11_38B5C:
+MeasureSplineLength:
 	.text       start:0x00038B5C end:0x00038B9C
 
 fn_11_38B9C:
@@ -1015,84 +1007,84 @@ fn_11_38F14:
 fn_11_3901C:
 	.text       start:0x0003901C end:0x000391B4
 
-fn_11_391B4:
+SpawnTimedSfxObject:
 	.text       start:0x000391B4 end:0x000392BC
 	.rodata     start:0x00001528 end:0x00001530
 
-fn_11_392BC:
+NoOpStub_392BC:
 	.text       start:0x000392BC end:0x000392C0
 
 fn_11_392C0:
 	.text       start:0x000392C0 end:0x000393E4
 
-fn_11_393E4:
+SpawnGlobalEffect:
 	.text       start:0x000393E4 end:0x00039460
 
-fn_11_39460:
+GlobalEffectDispatch:
 	.text       start:0x00039460 end:0x00039498
 
-fn_11_39498:
+DespawnOnStageFlag:
 	.text       start:0x00039498 end:0x00039508
 
-fn_11_39508:
+DespawnIfBossActive:
 	.text       start:0x00039508 end:0x00039544
 
 fn_11_39544:
 	.text       start:0x00039544 end:0x00039D5C
 
-fn_11_39D5C:
+ResetBattleState:
 	.text       start:0x00039D5C end:0x00039E18
 
 fn_11_39E18:
 	.text       start:0x00039E18 end:0x0003A0F0
 
-fn_11_3A0F0:
+ComputeAngleBetween:
 	.text       start:0x0003A0F0 end:0x0003A150
 
 fn_11_3A150:
 	.text       start:0x0003A150 end:0x0003A2A8
 
-fn_11_3A2A8:
+SetDrawColorFromEntry:
 	.text       start:0x0003A2A8 end:0x0003A300
 
-fn_11_3A300:
+InterpolateTransform:
 	.text       start:0x0003A300 end:0x0003A398
 
 fn_11_3A398:
 	.text       start:0x0003A398 end:0x0003A530
 
-fn_11_3A530:
+JitterPosition:
 	.text       start:0x0003A530 end:0x0003A658
 	.rodata     start:0x00001588 end:0x00001590
 
 fn_11_3A658:
 	.text       start:0x0003A658 end:0x0003A85C
 
-fn_11_3A85C:
+CountActiveEntries:
 	.text       start:0x0003A85C end:0x0003A8B0
 
 fn_11_3A8B0:
 	.text       start:0x0003A8B0 end:0x0003AA60
 
-fn_11_3AA60:
+SelectEntryByIndex:
 	.text       start:0x0003AA60 end:0x0003AB7C
 
-fn_11_3AB7C:
+SpawnEntrySubObjects:
 	.text       start:0x0003AB7C end:0x0003AD28
 
-fn_11_3AD28:
+SpawnHitSpark:
 	.text       start:0x0003AD28 end:0x0003AE0C
 
 fn_11_3AE0C:
 	.text       start:0x0003AE0C end:0x0003B23C
 
-fn_11_3B23C:
+PlayHitSoundById:
 	.text       start:0x0003B23C end:0x0003B2EC
 
 fn_11_3B2EC:
 	.text       start:0x0003B2EC end:0x0003B674
 
-fn_11_3B674:
+KillCheckAndDespawn:
 	.text       start:0x0003B674 end:0x0003B74C
 
 fn_11_3B74C:
@@ -1104,46 +1096,46 @@ fn_11_3BB18:
 fn_11_3BD3C:
 	.text       start:0x0003BD3C end:0x0003BF48
 
-fn_11_3BF48:
+DamageAndKnockback:
 	.text       start:0x0003BF48 end:0x0003C04C
 
-fn_11_3C04C:
+UpdateObjectEffectAlt:
 	.text       start:0x0003C04C end:0x0003C120
 
-fn_11_3C120:
+UpdateObjectEffect:
 	.text       start:0x0003C120 end:0x0003C238
 
-fn_11_3C238:
+SetObjectIdFromParam:
 	.text       start:0x0003C238 end:0x0003C2AC
 
-fn_11_3C2AC:
+SetScreenShake:
 	.text       start:0x0003C2AC end:0x0003C2E4
 
-fn_11_3C2E4:
+CountMessageRepeat:
 	.text       start:0x0003C2E4 end:0x0003C324
 
-fn_11_3C324:
+CheckDistanceAndNotify:
 	.text       start:0x0003C324 end:0x0003C3DC
 
-fn_11_3C3DC:
+UpdateSpringMotion:
 	.text       start:0x0003C3DC end:0x0003C504
 
-fn_11_3C504:
+InitSpringMotion:
 	.text       start:0x0003C504 end:0x0003C64C
 
 fn_11_3C64C:
 	.text       start:0x0003C64C end:0x0003C7F8
 
-fn_11_3C7F8:
+SetRotationFromAngle:
 	.text       start:0x0003C7F8 end:0x0003C89C
 
-fn_11_3C89C:
+GetRotationFromAngle:
 	.text       start:0x0003C89C end:0x0003C948
 
-fn_11_3C948:
+GetAngleFromEntry:
 	.text       start:0x0003C948 end:0x0003C9B4
 
-fn_11_3C9B4:
+SamplePositionCurve:
 	.text       start:0x0003C9B4 end:0x0003CB28
 	.data       start:0x000019D8 end:0x000019F4
 
@@ -1153,62 +1145,62 @@ fn_11_3CB28:
 fn_11_3D478:
 	.text       start:0x0003D478 end:0x0003D610
 
-fn_11_3D610:
+GetEffectIdFromEntry:
 	.text       start:0x0003D610 end:0x0003D840
 
-fn_11_3D840:
+GetObjectNameId:
 	.text       start:0x0003D840 end:0x0003D880
 
-fn_11_3D880:
+GetObjectNameIdByPtr:
 	.text       start:0x0003D880 end:0x0003D8E0
 
-fn_11_3D8E0:
+GetObjectTypeId:
 	.text       start:0x0003D8E0 end:0x0003D8F8
 
-fn_11_3D8F8:
+InitEffectFromEntry:
 	.text       start:0x0003D8F8 end:0x0003D9D8
 
 fn_11_3D9D8:
 	.text       start:0x0003D9D8 end:0x0003DC0C
 
-fn_11_3DC0C:
+InitEffectFromEntryAlt:
 	.text       start:0x0003DC0C end:0x0003DE30
 	.data       start:0x00001A10 end:0x00001A2C
 
 fn_11_3DE30:
 	.text       start:0x0003DE30 end:0x0003E04C
 
-fn_11_3E04C:
+DrawModelInstance:
 	.text       start:0x0003E04C end:0x0003E3BC
 
-fn_11_3E3BC:
+FlagBattleEnd:
 	.text       start:0x0003E3BC end:0x0003E3D4
 
-fn_11_3E3D4:
+SetFadeValue:
 	.text       start:0x0003E3D4 end:0x0003E3F8
 
-fn_11_3E3F8:
+SetFadeValueAlt:
 	.text       start:0x0003E3F8 end:0x0003E41C
 
-fn_11_3E41C:
+SetGlobalLightColor:
 	.text       start:0x0003E41C end:0x0003E4E8
 
-fn_11_3E4E8:
+CountdownTimer:
 	.text       start:0x0003E4E8 end:0x0003E51C
 
-fn_11_3E51C:
+EndEffectRender:
 	.text       start:0x0003E51C end:0x0003E554
 
-fn_11_3E554:
+BeginEffectRender:
 	.text       start:0x0003E554 end:0x0003E5E8
 
-fn_11_3E5E8:
+InitEffectFromEntryB:
 	.text       start:0x0003E5E8 end:0x0003E684
 
 fn_11_3E684:
 	.text       start:0x0003E684 end:0x0003E884
 
-fn_11_3E884:
+FlushQueuedEffect:
 	.text       start:0x0003E884 end:0x0003E944
 
 fn_11_3E944:
@@ -1223,182 +1215,182 @@ fn_11_3F3F4:
 fn_11_3F5FC:
 	.text       start:0x0003F5FC end:0x0003FA40
 
-fn_11_3FA40:
+SpawnTableObject:
 	.text       start:0x0003FA40 end:0x0003FB1C
 
-fn_11_3FB1C:
+DamageKnockbackAlt:
 	.text       start:0x0003FB1C end:0x0003FC9C
 
-fn_11_3FC9C:
+NoOpStub_3FC9C:
 	.text       start:0x0003FC9C end:0x0003FCA0
 
-fn_11_3FCA0:
+SetEffectParams:
 	.text       start:0x0003FCA0 end:0x0003FD20
 
-fn_11_3FD20:
+EffectUpdateDispatchAlt:
 	.text       start:0x0003FD20 end:0x0003FDAC
 
-fn_11_3FDAC:
+DespawnAfterDelay:
 	.text       start:0x0003FDAC end:0x0003FE38
 
-fn_11_3FE38:
+FadeoutAfterDelay:
 	.text       start:0x0003FE38 end:0x0003FED4
 
-fn_11_3FED4:
+BeginFadeIn:
 	.text       start:0x0003FED4 end:0x0003FF50
 
 fn_11_3FF50:
 	.text       start:0x0003FF50 end:0x00040180
 
-fn_11_40180:
+ContinueFadeIn:
 	.text       start:0x00040180 end:0x000401D8
 
-fn_11_401D8:
+BeginFadeOut:
 	.text       start:0x000401D8 end:0x00040200
 
-fn_11_40200:
+ContinueFadeOut:
 	.text       start:0x00040200 end:0x00040250
 
-fn_11_40250:
+NoOpStub_40250:
 	.text       start:0x00040250 end:0x00040254
 
-fn_11_40254:
+NoOpStub_40254:
 	.text       start:0x00040254 end:0x00040258
 
 fn_11_40258:
 	.text       start:0x00040258 end:0x000408D8
 
-fn_11_408D8:
+InitProjectileState:
 	.text       start:0x000408D8 end:0x00040920
 
-fn_11_40920:
+PickWeightedEntry:
 	.text       start:0x00040920 end:0x000409F0
 
-fn_11_409F0:
+UpdateProjectileMovement:
 	.text       start:0x000409F0 end:0x00040A64
 
-fn_11_40A64:
+NextStateStep:
 	.text       start:0x00040A64 end:0x00040A74
 
-fn_11_40A74:
+NoOpStub_40A74:
 	.text       start:0x00040A74 end:0x00040A78
 
-fn_11_40A78:
+NoOpStub_40A78:
 	.text       start:0x00040A78 end:0x00040A7C
 
-fn_11_40A7C:
+AdvanceToNextEntry:
 	.text       start:0x00040A7C end:0x00040AB4
 
-fn_11_40AB4:
+AdvanceToNextEntryA:
 	.text       start:0x00040AB4 end:0x00040AD0
 
-fn_11_40AD0:
+DelayThenAdvance:
 	.text       start:0x00040AD0 end:0x00040B30
 
-fn_11_40B30:
+SetEntryDelay:
 	.text       start:0x00040B30 end:0x00040B54
 
-fn_11_40B54:
+NoOpStub_40B54:
 	.text       start:0x00040B54 end:0x00040B58
 
-fn_11_40B58:
+NoOpStub_40B58:
 	.text       start:0x00040B58 end:0x00040B5C
 
-fn_11_40B5C:
+MoveProjectileStep:
 	.text       start:0x00040B5C end:0x00040C84
 
-fn_11_40C84:
+InitDelayEntry:
 	.text       start:0x00040C84 end:0x00040CB8
 
-fn_11_40CB8:
+MoveProjectileStepAlt:
 	.text       start:0x00040CB8 end:0x00040DB0
 
-fn_11_40DB0:
+InitDelayEntryAlt:
 	.text       start:0x00040DB0 end:0x00040DE4
 
 fn_11_40DE4:
 	.text       start:0x00040DE4 end:0x00041168
 
-fn_11_41168:
+MoveAlongPath:
 	.text       start:0x00041168 end:0x0004135C
 
-fn_11_4135C:
+SetupPathMotion:
 	.text       start:0x0004135C end:0x000414C4
 
-fn_11_414C4:
+StartPathSegment:
 	.text       start:0x000414C4 end:0x000415E8
 
-fn_11_415E8:
+RotateTowardTarget:
 	.text       start:0x000415E8 end:0x000416B8
 
-fn_11_416B8:
+StepAngleToward:
 	.text       start:0x000416B8 end:0x000416FC
 
-fn_11_416FC:
+SolveBallisticVelocity:
 	.text       start:0x000416FC end:0x000418AC
 
-fn_11_418AC:
+GetVisibleTargetDistance:
 	.text       start:0x000418AC end:0x00041ADC
 
-fn_11_41ADC:
+ComputeDeathImpulse:
 	.text       start:0x00041ADC end:0x00041D64
 
-fn_11_41D64:
+CheckGroundHeight:
 	.text       start:0x00041D64 end:0x00041E04
 
-fn_11_41E04:
+GetObjectOffset:
 	.text       start:0x00041E04 end:0x00041ED4
 
-fn_11_41ED4:
+SetObjectParam:
 	.text       start:0x00041ED4 end:0x00041EFC
 
 auto_00_00041EFC_text:
 	.text       start:0x00041EFC end:0x00041F98
 	.rodata     start:0x000016A8 end:0x000016B0
 
-fn_11_41F98:
+IsInputDisabled:
 	.text       start:0x00041F98 end:0x00041FDC
 
-fn_11_41FDC:
+MakeRotationMatrixFromAxisAngle:
 	.text       start:0x00041FDC end:0x000420F8
 
-fn_11_420F8:
+ClampVectorLength:
 	.text       start:0x000420F8 end:0x00042154
 
-fn_11_42154:
+TriggerCameraShake:
 	.text       start:0x00042154 end:0x00042174
 
-fn_11_42174:
+SpawnBallisticProjectile:
 	.text       start:0x00042174 end:0x0004234C
 
-fn_11_4234C:
+NoOpStub_4234C:
 	.text       start:0x0004234C end:0x00042350
 
-fn_11_42350:
+BallisticProjectileTick:
 	.text       start:0x00042350 end:0x0004270C
 
-fn_11_4270C:
+NoOpStub_4270C:
 	.text       start:0x0004270C end:0x00042710
 
-fn_11_42710:
+SpawnHomingProjectileSpread:
 	.text       start:0x00042710 end:0x00042A0C
 
-fn_11_42A0C:
+StartEffectWithDefault:
 	.text       start:0x00042A0C end:0x00042A34
 
-fn_11_42A34:
+SpawnHomingProjectile:
 	.text       start:0x00042A34 end:0x00042C64
 
-fn_11_42C64:
+AbsorbProjectileHit:
 	.text       start:0x00042C64 end:0x00042CAC
 
-fn_11_42CAC:
+NoOpStub_42CAC:
 	.text       start:0x00042CAC end:0x00042CB0
 
-fn_11_42CB0:
+HomingProjectileTick:
 	.text       start:0x00042CB0 end:0x00043248
 
-fn_11_43248:
+SpawnDeathEffect:
 	.text       start:0x00043248 end:0x0004336C
 
 __destroy_global_chain:

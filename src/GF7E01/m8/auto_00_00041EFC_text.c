@@ -1,10 +1,9 @@
-#include "types.h"
+#include "dolphin/types.h"
 
-extern void memset(void *, int, u32);
 extern u8 *fn_8001F194(u32);
 extern const f32 lbl_11_rodata_16B0;
 
-void fn_11_41EFC(u8 *arg0, u16 arg1) {
+void InitAttackParams(u8 *arg0, u16 arg1) {
     u8 *p;
 
     memset(arg0, 0, 0x2C);

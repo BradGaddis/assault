@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dolphin/types.h"
 
 extern f32 lbl_11_rodata_3D8[];
 extern const f32 lbl_11_rodata_3DC[];

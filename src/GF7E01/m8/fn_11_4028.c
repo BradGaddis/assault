@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dolphin/types.h"
 
 typedef struct {
     u8 pad0[0x220];
