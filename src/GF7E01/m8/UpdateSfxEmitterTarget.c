@@ -23,7 +23,7 @@ extern f32 lbl_11_rodata_788;
 extern f32 lbl_11_rodata_78C;
 extern f32 lbl_11_rodata_790;
 extern f32 FrameDeltaTime;
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 
 #define F32(o) (*(f32 *)(arg0 + (o)))
 #define U32(o) (*(u32 *)(arg0 + (o)))
@@ -70,16 +70,16 @@ block_6:
     M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     goto block_33;
 block_7:
-    if (M2C_FIELD(ScenarioState, void **, 0x188) != NULL) {
+    if (M2C_FIELD(SceneState, void **, 0x188) != NULL) {
         goto block_9;
     }
     var_r28 = NULL;
     goto block_18;
 block_9:
     var_r28 = NULL;
-    temp_r29 = M2C_FIELD(M2C_FIELD(ScenarioState, void **, 0x188), u16 *, 8);
+    temp_r29 = M2C_FIELD(M2C_FIELD(SceneState, void **, 0x188), u16 *, 8);
     var_r30 = 0;
-    var_r27 = (u8 *) M2C_FIELD(M2C_FIELD(ScenarioState, void **, 0x188), void **, 0x18);
+    var_r27 = (u8 *) M2C_FIELD(M2C_FIELD(SceneState, void **, 0x188), void **, 0x18);
     var_f31 = lbl_11_rodata_778;
     goto loop_17;
 block_10:

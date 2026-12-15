@@ -4,7 +4,7 @@ extern f32 lbl_11_rodata_1378[1];
 extern f32 lbl_11_rodata_1388;
 extern f32 lbl_11_rodata_13B8;
 extern f32 lbl_11_rodata_13BC;
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 
 f32 fn_80070A88(s32, void *, f32);
 void fn_80162610(s32);
@@ -19,7 +19,7 @@ void PlayBossAttackSfx(u8 *arg0) {
     s16 sp8[3];
     f32 var_f31;
 
-    if (*(u16 *) (ScenarioState + 0x14A) & 0x100) {
+    if (*(u16 *) (SceneState + 0x14A) & 0x100) {
         return;
     }
     if (*(s16 *) (arg0 + 0x176) == 7) {

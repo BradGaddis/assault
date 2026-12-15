@@ -1,12 +1,12 @@
 .include "macros.inc"
-.file "UpdateScenarioObjectWithPos"
+.file "UpdateSceneObjectWithPos"
 
 # 0x000022D0..0x00002AC4 | size: 0x7F4
 .text
 .balign 4
 
 # .text:0x0 | 0x22D0 | size: 0x7F4
-.fn UpdateScenarioObjectWithPos, global
+.fn UpdateSceneObjectWithPos, global
 /* 000022D0 000023A4  54 2B 07 3E */	clrlwi r11, r1, 28
 /* 000022D4 000023A8  7C 2C 0B 78 */	mr r12, r1
 /* 000022D8 000023AC  21 6B FF 20 */	subfic r11, r11, -0xe0
@@ -35,8 +35,8 @@
 /* 00002330 00002404  38 03 00 01 */	addi r0, r3, 0x1
 /* 00002334 00002408  90 1F 00 34 */	stw r0, 0x34(r31)
 .L_00002338:
-/* 00002338 0000240C  3C 60 00 00 */	lis r3, ScenarioState@ha
-/* 0000233C 00002410  38 63 00 00 */	addi r3, r3, ScenarioState@l
+/* 00002338 0000240C  3C 60 00 00 */	lis r3, SceneState@ha
+/* 0000233C 00002410  38 63 00 00 */	addi r3, r3, SceneState@l
 /* 00002340 00002414  80 83 01 88 */	lwz r4, 0x188(r3)
 /* 00002344 00002418  28 04 00 00 */	cmplwi r4, 0x0
 /* 00002348 0000241C  40 82 00 0C */	bne .L_00002354
@@ -439,7 +439,7 @@
 /* 00002904 000029D8  A8 9F 00 F4 */	lha r4, 0xf4(r31)
 /* 00002908 000029DC  38 DF 00 90 */	addi r6, r31, 0x90
 /* 0000290C 000029E0  38 E0 00 00 */	li r7, 0x0
-/* 00002910 000029E4  48 03 37 6D */	bl SpawnScenarioChildObject
+/* 00002910 000029E4  48 03 37 6D */	bl SpawnSceneChildObject
 /* 00002914 000029E8  80 9F 01 84 */	lwz r4, 0x184(r31)
 /* 00002918 000029EC  7F E3 FB 78 */	mr r3, r31
 /* 0000291C 000029F0  48 03 8E 31 */	bl SpawnImpactEffect
@@ -479,8 +479,8 @@
 /* 0000299C 00002A70  4B FF D6 65 */	bl fn_8003CFD0
 /* 000029A0 00002A74  48 00 01 04 */	b .L_00002AA4
 .L_000029A4:
-/* 000029A4 00002A78  3C 60 00 00 */	lis r3, ScenarioState@ha
-/* 000029A8 00002A7C  38 63 00 00 */	addi r3, r3, ScenarioState@l
+/* 000029A4 00002A78  3C 60 00 00 */	lis r3, SceneState@ha
+/* 000029A8 00002A7C  38 63 00 00 */	addi r3, r3, SceneState@l
 /* 000029AC 00002A80  88 03 01 40 */	lbz r0, 0x140(r3)
 /* 000029B0 00002A84  28 00 00 07 */	cmplwi r0, 0x7
 /* 000029B4 00002A88  40 82 00 78 */	bne .L_00002A2C
@@ -504,7 +504,7 @@
 /* 000029FC 00002AD0  A8 9F 00 F4 */	lha r4, 0xf4(r31)
 /* 00002A00 00002AD4  38 DF 00 90 */	addi r6, r31, 0x90
 /* 00002A04 00002AD8  38 E0 00 00 */	li r7, 0x0
-/* 00002A08 00002ADC  48 03 36 75 */	bl SpawnScenarioChildObject
+/* 00002A08 00002ADC  48 03 36 75 */	bl SpawnSceneChildObject
 /* 00002A0C 00002AE0  80 9F 01 84 */	lwz r4, 0x184(r31)
 /* 00002A10 00002AE4  7F E3 FB 78 */	mr r3, r31
 /* 00002A14 00002AE8  48 03 91 05 */	bl SpawnImpactEffectB
@@ -555,4 +555,4 @@
 /* 00002AB8 00002B8C  7C 08 03 A6 */	mtlr r0
 /* 00002ABC 00002B90  7D 41 53 78 */	mr r1, r10
 /* 00002AC0 00002B94  4E 80 00 20 */	blr
-.endfn UpdateScenarioObjectWithPos
+.endfn UpdateSceneObjectWithPos

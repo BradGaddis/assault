@@ -4,7 +4,7 @@
 extern const f32 lbl_11_rodata_1658[];
 extern const f32 FrameDeltaTime[];
 extern u8 *lbl_80386450[];
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 
 extern void fn_80126DCC(s32);
 extern u8 *fn_80126798(s32);
@@ -151,7 +151,7 @@ void UpdateTerminalObject(u8 *self) {
                     a += 1;
                 }
             }
-            if (*(u8 *)(ScenarioState + 0x13c) != 0x19) {
+            if (*(u8 *)(SceneState + 0x13c) != 0x19) {
                 fn_80126DCC(a);
             } else {
                 fn_80126DCC(b);

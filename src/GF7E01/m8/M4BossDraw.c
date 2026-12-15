@@ -9,7 +9,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_1388;
 __declspec(section ".data") extern f32 lbl_11_rodata_13B8;
 __declspec(section ".data") extern f32 lbl_11_rodata_13BC;
 __declspec(section ".data") extern f32 lbl_11_rodata_1408;
-extern u8 ScenarioState;
+extern u8 SceneState;
 
 typedef struct {
     s32 a;
@@ -52,7 +52,7 @@ void M4BossDraw(u8 *arg0) {
     v10.a = M2C_FIELD(&lbl_11_rodata_1350, s32 *, 0);
     v10.b = M2C_FIELD(&lbl_11_rodata_1350, s32 *, 4);
     v10.c = M2C_FIELD(&lbl_11_rodata_1350, s32 *, 8);
-    if (!(M2C_FIELD(&ScenarioState, u16 *, 0x14A) & 0x100)) {
+    if (!(M2C_FIELD(&SceneState, u16 *, 0x14A) & 0x100)) {
         fn_80162610(1);
         f31 = fn_80070A88(0x166F, arg0 + 0x130, lbl_11_rodata_1408);
         if (f31 > lbl_11_rodata_1388) {

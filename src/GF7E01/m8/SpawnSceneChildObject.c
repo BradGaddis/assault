@@ -3,7 +3,7 @@
 #include "main/game_object.h"
 
 extern s32 IsSpecialObjectId();                               /* extern */
-extern M2C_UNK SpawnScenarioPropChildren();               /* extern */
+extern M2C_UNK SpawnScenePropChildren();               /* extern */
 extern s16 GetObjectNameId();                      /* extern */
 extern s32 SpawnTableObject();                          /* extern */
 extern void NoOpStub_36FC8();
@@ -18,7 +18,7 @@ extern M2C_UNK lbl_80223460;
 extern M2C_UNK lbl_802A2B50;
 extern u8 *lbl_80386450;
 
-void SpawnScenarioChildObject(s32 arg0, s16 arg1, void *arg2, void *arg3, s32 arg4) {
+void SpawnSceneChildObject(s32 arg0, s16 arg1, void *arg2, void *arg3, s32 arg4) {
     s16 temp_r0;
     s16 temp_r0_2;
     s16 temp_r3_2;
@@ -301,10 +301,10 @@ block_52:
         goto block_54;
     }
     M2C_FIELD(temp_r3, f32 *, 0x120) = (f32) lbl_11_rodata_14B4;
-    SpawnScenarioPropChildren(temp_r3, 7, &lbl_11_rodata_14B4);
+    SpawnScenePropChildren(temp_r3, 7, &lbl_11_rodata_14B4);
     return;
 block_54:
-    SpawnScenarioPropChildren(temp_r3, 5);
+    SpawnScenePropChildren(temp_r3, 5);
     return;
 block_55:
     if (temp_r4_2 <= 0) {
@@ -358,10 +358,10 @@ block_61:
         goto block_63;
     }
     M2C_FIELD(temp_r3, f32 *, 0x120) = (f32) lbl_11_rodata_14B4;
-    SpawnScenarioPropChildren(temp_r3, 3, &lbl_11_rodata_14B4);
+    SpawnScenePropChildren(temp_r3, 3, &lbl_11_rodata_14B4);
     return;
 block_63:
-    SpawnScenarioPropChildren(temp_r3, 1);
+    SpawnScenePropChildren(temp_r3, 1);
     return;
 block_64:
     if (temp_r4_2 >= 0) {
@@ -475,7 +475,7 @@ block_77:
 block_82:
     M2C_FIELD(temp_r3, s16 *, 0x126) = var_r3_5;
 block_83:
-    SpawnScenarioPropChildren(temp_r3, -M2C_FIELD(temp_r3, s16 *, 0x104));
+    SpawnScenePropChildren(temp_r3, -M2C_FIELD(temp_r3, s16 *, 0x104));
     return;
 block_84:
     var_r5_5 = var_base + 0x1E8;
@@ -522,7 +522,7 @@ block_84:
     }
 block_89:
     M2C_FIELD(temp_r3, s16 *, 0x126) = var_r3_6;
-    SpawnScenarioPropChildren(temp_r3, 0xB);
+    SpawnScenePropChildren(temp_r3, 0xB);
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_90:
@@ -571,11 +571,11 @@ block_90:
     }
 block_95:
     M2C_FIELD(temp_r3, s16 *, 0x126) = var_r3_7;
-    SpawnScenarioPropChildren(temp_r3, 9);
+    SpawnScenePropChildren(temp_r3, 9);
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_96:
-    SpawnScenarioPropChildren(temp_r3, 5);
+    SpawnScenePropChildren(temp_r3, 5);
     var_r5_7 = var_base + 0x68;
     var_r4_7 = (unsigned char *)(temp_r3 + 0x144);
     var_r3_8 = 0;
@@ -623,7 +623,7 @@ block_101:
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_102:
-    SpawnScenarioPropChildren(temp_r3, 5);
+    SpawnScenePropChildren(temp_r3, 5);
     var_r5_8 = var_base + 0x548;
     var_r4_8 = (unsigned char *)(temp_r3 + 0x144);
     var_r3_9 = 0;
@@ -762,15 +762,15 @@ block_114:
     }
 block_119:
     M2C_FIELD(temp_r3, s16 *, 0x126) = var_r3_11;
-    SpawnScenarioPropChildren(temp_r3, 3);
+    SpawnScenePropChildren(temp_r3, 3);
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_120:
-    SpawnScenarioPropChildren(temp_r3, 0xD);
+    SpawnScenePropChildren(temp_r3, 0xD);
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_121:
-    SpawnScenarioPropChildren(temp_r3, 3);
+    SpawnScenePropChildren(temp_r3, 3);
     if (arg4 != 0) {
         goto block_123;
     }
@@ -784,7 +784,7 @@ block_123:
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0;
     return;
 block_124:
-    SpawnScenarioPropChildren(temp_r3, 7);
+    SpawnScenePropChildren(temp_r3, 7);
     if (arg4 != 0) {
         goto block_126;
     }
@@ -812,7 +812,7 @@ block_129:
     M2C_FIELD(temp_r3, s32 *, 0x128) = 0;
     return;
 block_130:
-    SpawnScenarioPropChildren(temp_r3, 4);
+    SpawnScenePropChildren(temp_r3, 4);
     M2C_FIELD(temp_r3, f32 *, 0x10C) = (f32) lbl_11_rodata_14BC;
     M2C_FIELD(temp_r3, s16 *, 0x100) = 0xA;
     M2C_FIELD(temp_r3, s32 *, 0x128) = 4;

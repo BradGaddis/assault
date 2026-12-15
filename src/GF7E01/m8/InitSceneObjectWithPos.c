@@ -3,7 +3,7 @@
 
 extern M2C_UNK fn_8002010C();
 extern M2C_UNK fn_8001F4C0();
-extern M2C_UNK UpdateScenarioObjectWithPos();
+extern M2C_UNK UpdateSceneObjectWithPos();
 extern M2C_UNK fn_80020BC4();
 extern M2C_UNK GetObjectNameIdByPtr();
 extern M2C_UNK GetObjectParamFloat();
@@ -19,7 +19,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_464;
 __declspec(section ".data") extern const f32 lbl_11_rodata_468;
 extern f32 FrameDeltaTime;
 
-asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
+asm void InitSceneObjectWithPos(u8 *arg0, u8 *arg1)
 {
     nofralloc
     stwu r1, -0x20(r1)
@@ -37,9 +37,9 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
     stb r0, 0xac(r31)
     li r4, 0x96
     bl fn_8001F4C0
-    lis r3, UpdateScenarioObjectWithPos@ha
+    lis r3, UpdateSceneObjectWithPos@ha
     lis r4, lbl_11_rodata_460@ha
-    addi r0, r3, UpdateScenarioObjectWithPos@l
+    addi r0, r3, UpdateSceneObjectWithPos@l
     lfs f1, lbl_11_rodata_460@l(r4)
     stw r0, 0x20(r31)
     lis r3, lbl_11_rodata_444@ha

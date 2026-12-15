@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern u64 SpawnScenarioChildObject(); /* extern */
+extern u64 SpawnSceneChildObject(); /* extern */
 extern M2C_UNK UpdateObjectEffect();                   /* extern */
 extern M2C_UNK DrawEffectSlotActor();                         /* extern */
 extern M2C_UNK UpdateEffectSlotTransform();                         /* extern */
@@ -180,7 +180,7 @@ block_37:
     }
 block_40:
     fn_800D335C((u32) &arg_sp10, 0U, 0U, 0x225U, (u32) (self + 0x80), 0U, 0U, 1U, lbl_11_rodata_AB8);
-    var_r4 = (u32) SpawnScenarioChildObject(M2C_FIELD(temp_r31, s32 *, 0x10), M2C_FIELD(temp_r31, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
+    var_r4 = (u32) SpawnSceneChildObject(M2C_FIELD(temp_r31, s32 *, 0x10), M2C_FIELD(temp_r31, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
 block_41:
     if ((s16) M2C_FIELD(self, s16 *, 0xF4) != 0x4B) {
         goto block_43;

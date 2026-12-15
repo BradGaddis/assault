@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK SpawnScenarioChildObject(); /* extern */
+extern M2C_UNK SpawnSceneChildObject(); /* extern */
 extern f32 GetObjectParamFloat();               /* extern */
 extern M2C_UNK SpawnImpactEffect();                 /* extern */
 extern M2C_UNK SpawnImpactEffectB();                 /* extern */
@@ -23,7 +23,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_444;
 __declspec(section ".data") extern f32 lbl_11_rodata_448;
 __declspec(section ".data") extern f32 lbl_11_rodata_44C;
 __declspec(section ".data") extern f32 lbl_11_rodata_450;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern f32 FrameDeltaTime;
 
 extern f32 fn_80061F84();
@@ -89,16 +89,16 @@ block_6:
     SetRotationFromAngle(M2C_FIELD(self, f32 **, 0x184), self + 0x120);
     M2C_FIELD(self, s32 *, 0x34) = (s32) (M2C_FIELD(self, s32 *, 0x34) + 1);
 block_7:
-    if ((void *) M2C_FIELD(&ScenarioState, void **, 0x188) != NULL) {
+    if ((void *) M2C_FIELD(&SceneState, void **, 0x188) != NULL) {
         goto block_9;
     }
     var_r28 = NULL;
     goto block_18;
 block_9:
     var_r28 = NULL;
-    temp_r29 = M2C_FIELD(M2C_FIELD(&ScenarioState, void **, 0x188), u16 *, 8);
+    temp_r29 = M2C_FIELD(M2C_FIELD(&SceneState, void **, 0x188), u16 *, 8);
     var_r30 = 0;
-    var_r27 = M2C_FIELD(M2C_FIELD(&ScenarioState, void **, 0x188), u32 **, 0x18);
+    var_r27 = M2C_FIELD(M2C_FIELD(&SceneState, void **, 0x188), u32 **, 0x18);
     var_f31 = lbl_11_rodata_420;
     goto loop_17;
 block_10:
@@ -306,7 +306,7 @@ block_68:
     if (M2C_FIELD(self, s16 *, 0xDE) > 0) {
         goto block_71;
     }
-    SpawnScenarioChildObject(M2C_FIELD(self, void **, 0x10), M2C_FIELD(self, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
+    SpawnSceneChildObject(M2C_FIELD(self, void **, 0x10), M2C_FIELD(self, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
     SpawnImpactEffect(self, M2C_FIELD(self, f32 **, 0x184));
     fn_8003CFD0((u32) ObjectArena, (u32) self);
     return;
@@ -322,14 +322,14 @@ block_72:
     fn_8003CFD0((u32) ObjectArena, (u32) self);
     return;
 block_74:
-    if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x140) != 7) {
+    if ((u8) M2C_FIELD(&SceneState, u8 *, 0x140) != 7) {
         goto block_77;
     }
     __m2c_bw2 = (fn_80061F84((u32) (self + 0x80), (u32) (self + 0x140), (u32) &arg_sp60, (u32) self, 0x20U, lbl_11_rodata_448, lbl_11_rodata_448));
     if (!((*( f32 *)(void *)&__m2c_bw2) >= lbl_11_rodata_424)) {
         goto block_77;
     }
-    SpawnScenarioChildObject(M2C_FIELD(self, void **, 0x10), M2C_FIELD(self, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
+    SpawnSceneChildObject(M2C_FIELD(self, void **, 0x10), M2C_FIELD(self, s16 *, 0xF4), self + 0x80, self + 0x90, 0);
     SpawnImpactEffectB(self, M2C_FIELD(self, f32 **, 0x184));
     fn_8003CFD0((u32) ObjectArena, (u32) self);
     return;

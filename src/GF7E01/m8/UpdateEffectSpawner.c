@@ -7,7 +7,7 @@ extern M2C_UNK DispatchObjectSpawnRequest(); /* extern */
 extern s32 UpdateSpawnConditionObject();                            /* extern */
 __declspec(section ".data") extern const f32 lbl_11_rodata_164C;
 __declspec(section ".data") extern f32 lbl_11_rodata_1650;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern M2C_UNK BattleState;
 extern f32 FrameDeltaTime;
 extern u8 *lbl_80386450;
@@ -86,7 +86,7 @@ block_12:
     goto block_22;
 block_14:
     temp_r31_2 = M2C_FIELD(arg0, void **, 0x50);
-    if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x13C) != 8) {
+    if ((u8) M2C_FIELD(&SceneState, u8 *, 0x13C) != 8) {
         goto block_21;
     }
     if ((u32) M2C_FIELD(temp_r3_2, u32 *, 0x100) != 0U) {
@@ -131,7 +131,7 @@ block_28:
     if ((s32) M2C_FIELD(arg0, s32 *, 0x7C) != 1) {
         goto block_35;
     }
-    lvl = M2C_FIELD(&ScenarioState, u8 *, 0x142);
+    lvl = M2C_FIELD(&SceneState, u8 *, 0x142);
     if (lvl < 4U) {
         goto block_94;
     }
@@ -172,7 +172,7 @@ block_38:
         goto block_52;
     }
 block_40:
-    lvl = M2C_FIELD(&ScenarioState, u8 *, 0x142);
+    lvl = M2C_FIELD(&SceneState, u8 *, 0x142);
     if (lvl > 3U) {
         goto block_43;
     }
@@ -213,7 +213,7 @@ block_51:
     fn_8003CFD0(ObjectArena, arg0);
     return;
 block_52:
-    lvl = M2C_FIELD(&ScenarioState, u8 *, 0x142);
+    lvl = M2C_FIELD(&SceneState, u8 *, 0x142);
     if (lvl > 3U) {
         goto block_55;
     }

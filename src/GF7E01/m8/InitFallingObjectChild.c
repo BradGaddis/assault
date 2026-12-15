@@ -14,7 +14,7 @@ extern void *fn_8001F194(u16);
 extern void fn_800D12C0(void *, u16, void *, void *, s32);
 extern void fn_800D335C(void *, s32, s32, u32, void *, s32, s32, s32, f32);
 extern void fn_8001FDE0(void *);
-extern void SpawnScenarioChildObject(s32, s16, void *, void *, s32);
+extern void SpawnSceneChildObject(s32, s16, void *, void *, s32);
 extern void *lbl_80386450;
 extern f32 lbl_11_rodata_B40[];
 extern f32 lbl_11_rodata_B50[];
@@ -76,7 +76,7 @@ void InitFallingObjectChild(u8 *a) {
         return;
     }
     if (*(s16 *)(a + 0xDE) <= 0) {
-        SpawnScenarioChildObject(*(s32 *)(a + 0x10), *(s16 *)(a + 0xF4), a + 0x80, a + 0x90, 0);
+        SpawnSceneChildObject(*(s32 *)(a + 0x10), *(s16 *)(a + 0xF4), a + 0x80, a + 0x90, 0);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
     }

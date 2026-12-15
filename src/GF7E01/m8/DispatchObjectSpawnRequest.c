@@ -14,7 +14,7 @@ s32 fn_8005520C(f32, s32, s32, s32, s32, s32, s32);
 void *fn_8002075C(s32, s32, void *);
 s32 fn_80110754(s32);
 
-extern u8 ScenarioState;
+extern u8 SceneState;
 extern u8 lbl_80385C90;
 extern u32 lbl_80386450;
 extern f32 lbl_11_rodata_1648;
@@ -43,7 +43,7 @@ s32 DispatchObjectSpawnRequest(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, f32 *arg4
         }
         if ((res = (u32) SpawnStageWeaponObject(arg4, arg5, arg3)) != 0) {
             ((s16 *) ((u8 *) lbl_80386450 + 0xE8))[arg3] += 1;
-            if (*(u8 *) (&ScenarioState + 0x13C) == 0x14 && res != 0 && *(u8 *) ((u8 *) (u32) res + 4) == 6) {
+            if (*(u8 *) (&SceneState + 0x13C) == 0x14 && res != 0 && *(u8 *) ((u8 *) (u32) res + 4) == 6) {
                 fn_800463B4();
             }
         }

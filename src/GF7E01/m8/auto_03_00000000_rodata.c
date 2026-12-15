@@ -4,13 +4,13 @@
 extern u8 SpawnFallingObject[];
 extern u8 SpawnObjectD[];
 extern u8 SpawnPickup[];
-extern u8 SpawnScenarioPropSet4[];
+extern u8 SpawnScenePropSet4[];
 extern u8 SpawnObjectF[];
 extern u8 SpawnObjectG[];
 extern u8 SpawnObjectH[];
 extern u8 SpawnObjectI[];
 extern u8 SpawnObjectJ[];
-extern u8 SpawnScenarioObjectWithPos[];
+extern u8 SpawnSceneObjectWithPos[];
 extern u8 SpawnObjectK[];
 extern u8 SpawnBossSlot[];
 extern u8 SpawnObjectL[];
@@ -57,8 +57,8 @@ __declspec(section ".rodata") u8 lbl_11_rodata_28[37] = { 0x41, 0x64, 0x64, 0x72
 __declspec(section ".rodata") u8 lbl_11_rodata_50[28] = { 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x3A, 0x20, 0x20, 0x20, 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x20, 0x20, 0x20, 0x20, 0x30, 0x78, 0x25, 0x30, 0x38, 0x78, 0x0A, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_6C[2] = { 0x0A, 0x00 };
 __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MISSION_OBJECT_SPAWN_TABLE_COUNT] = {
-    { 0x0001, 0x0000, (u8*) SpawnScenarioObjectWithPos },
-    { 0x0002, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0001, 0x0000, (u8*) SpawnSceneObjectWithPos },
+    { 0x0002, 0x0000, (u8*) SpawnSceneObjectWithPos },
     { 0x0003, 0x0000, (u8*) SpawnFromTable_47C },
     { 0x0004, 0x0000, (u8*) SpawnFromTable_488 },
     { 0x0009, 0x0000, (u8*) SpawnDamageOverTimeProjectile },
@@ -70,9 +70,9 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x0010, 0x0000, (u8*) SpawnGlobalEffectFromCurve },
     { 0x0015, 0x0000, (u8*) SpawnFromTable_494 },
     { 0x0016, 0x0000, (u8*) SpawnFromTable_4A0 },
-    { 0x001A, 0x0000, (u8*) SpawnScenarioPropSet4 },
-    { 0x001B, 0x0000, (u8*) SpawnScenarioObjectWithPos },
-    { 0x001C, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x001A, 0x0000, (u8*) SpawnScenePropSet4 },
+    { 0x001B, 0x0000, (u8*) SpawnSceneObjectWithPos },
+    { 0x001C, 0x0000, (u8*) SpawnSceneObjectWithPos },
     { 0x001F, 0x0000, (u8*) SpawnSfxEmitter },
     { 0x0027, 0x0000, (u8*) SpawnEnemyFromParam },
     { 0x0028, 0x0000, (u8*) SpawnEnemyFromParam },
@@ -86,7 +86,7 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x0043, 0x0000, (u8*) SpawnMissionSoundSeqObject },
     { 0x0045, 0x0000, (u8*) SpawnEnemyFromParam },
     { 0x0046, 0x0000, (u8*) SpawnEnemyFromParam },
-    { 0x0047, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0047, 0x0000, (u8*) SpawnSceneObjectWithPos },
     { 0x0048, 0x0000, (u8*) SpawnFromTable_4AC },
     { 0x004B, 0x0000, (u8*) SpawnBarrageEmitter },
     { 0x0056, 0x0000, (u8*) SpawnRingEmitter },
@@ -95,7 +95,7 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x005A, 0x0000, (u8*) SpawnFromTable_470 },
     { 0x005B, 0x0000, (u8*) SpawnFromTable_470 },
     { 0x005C, 0x0000, (u8*) SpawnFromTable_4AC },
-    { 0x0101, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x0101, 0x0000, (u8*) SpawnSceneObjectWithPos },
     { 0x006D, 0x0000, (u8*) SpawnEnemyA },
     { 0x006F, 0x0000, (u8*) SpawnEnemyDeathSequence },
     { 0x0070, 0x0000, (u8*) SpawnChargingEnemyA },
@@ -118,7 +118,7 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x003B, 0x0000, (u8*) SpawnObjectH },
     { 0x003D, 0x0000, (u8*) SpawnObjectM },
     { 0x0041, 0x0000, (u8*) SpawnObjectG },
-    { 0x00E1, 0x0000, (u8*) SpawnScenarioObjectWithPos },
+    { 0x00E1, 0x0000, (u8*) SpawnSceneObjectWithPos },
     { 0x0006, 0x0000, (u8*) SpawnObjectD },
     { 0x0007, 0x0000, (u8*) SpawnObjectD },
     { 0x0008, 0x0000, (u8*) SpawnObjectD },
@@ -147,7 +147,7 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionEffectSpawnTable[MIS
     { 0x0011, 0x0000, (u8*) SpawnSfxObjectB },
     { 0x0012, 0x0000, (u8*) SpawnSfxObjectA },
 };
-__declspec(section ".rodata") u32 ScenarioDespawnFlags[8] = { 0x01010101, 0x01000000, 0x01010100, 0x01010101, 0x01010101, 0x01010101, 0x01010101, 0x01010101 };
+__declspec(section ".rodata") u32 SceneDespawnFlags[8] = { 0x01010101, 0x01000000, 0x01010100, 0x01010101, 0x01010101, 0x01010101, 0x01010101, 0x01010101 };
 __declspec(section ".rodata") u8 ZeroFloat[4] = { 0x00, 0x00, 0x00, 0x00 };
 __declspec(section ".rodata") u8 MaxStageTime[4] = { 0x48, 0xAF, 0xC8, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_350[4] = { 0x3F, 0x80, 0x00, 0x00 };

@@ -1,6 +1,6 @@
 #include "dolphin/types.h"
 #include "main/game_object.h"
-#include "m8/m8_scenario.h"
+#include "m8/m8_scene.h"
 
 extern void ClearM4BossNodes(void);
 extern void SetupM4BossGroup(u8, void *, void *, u8 **);
@@ -23,10 +23,10 @@ s32 ResetSpawnNodeTable(s32 arg) {
     if (lbl_80386450 == NULL) {
         return -1;
     }
-    if (ScenarioState[0x13D] != 0) {
+    if (SceneState[0x13D] != 0) {
         return -1;
     }
-    if (ScenarioState[0x13F] != 0) {
+    if (SceneState[0x13F] != 0) {
         return -1;
     }
     v = *(u32 *)(lbl_80386450 + 0x10C);
@@ -106,15 +106,15 @@ s32 ResetSpawnNodeTable(s32 arg) {
     }
     *(s16 *)(lbl_80386450 + 0x128) = 0;
     *(s16 *)(lbl_80386450 + 0x12A) = 0;
-    if (*(u32 *)(ScenarioState + 0x184) != 0) {
-        RemoveObjectChildren(ObjectArena, *(u32 *)(ScenarioState + 0x184));
+    if (*(u32 *)(SceneState + 0x184) != 0) {
+        RemoveObjectChildren(ObjectArena, *(u32 *)(SceneState + 0x184));
     }
     *(s16 *)(lbl_80386450 + 0xE8) = 0;
     *(s16 *)(lbl_80386450 + 0xEA) = 0;
     *(s16 *)(lbl_80386450 + 0xEC) = 0;
     *(s16 *)(lbl_80386450 + 0xEE) = 0;
-    if (*(u32 *)(ScenarioState + 0x18C) != 0) {
-        RemoveObjectChildren(ObjectArena, *(u32 *)(ScenarioState + 0x18C));
+    if (*(u32 *)(SceneState + 0x18C) != 0) {
+        RemoveObjectChildren(ObjectArena, *(u32 *)(SceneState + 0x18C));
     }
     *(s32 *)(v + 0x34) = 9;
     mode = (u8)((lbl_80386450[0xC4] & 0xF0) + 1);

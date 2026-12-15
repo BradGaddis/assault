@@ -41,7 +41,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_13F8;
 __declspec(section ".data") extern f32 lbl_11_rodata_13FC;
 __declspec(section ".data") extern f32 lbl_11_rodata_1400;
 extern M2C_UNK lbl_8029B2F0;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern s32 lbl_80385AFC;
 extern f32 lbl_80385B00;
 extern s32 lbl_80385B04;
@@ -138,7 +138,7 @@ void UpdateM4BossChild(u8 *arg0) {
     u8 *sp38;
     temp_f31 = lbl_80385B00;
     temp_f29 = temp_f31 * temp_f31;
-    if (!(M2C_FIELD(&ScenarioState, u16 *, 0x14A) & 0x100)) {
+    if (!(M2C_FIELD(&SceneState, u16 *, 0x14A) & 0x100)) {
         temp_r26 = M2C_FIELD(arg0, void **, 0x10);
         var_r27 = arg0 + 0x100;
         var_r21 = var_r27;

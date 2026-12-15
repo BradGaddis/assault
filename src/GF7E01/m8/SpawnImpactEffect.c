@@ -10,7 +10,7 @@ extern M2C_UNK SpawnTimedSfxObject();              /* extern */
 extern M2C_UNK SpawnImpactEffectB();                              /* extern */
 extern s32 GetEffectIdFromEntry();                            /* extern */
 extern M2C_UNK SpawnQueuedEffect(); /* extern */
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern void *lbl_80386450;
 
 void SpawnImpactEffect(void *arg0, u8 *arg1) {
@@ -144,13 +144,13 @@ block_33:
     if ((void *) lbl_80386450 == NULL) {
         goto block_44;
     }
-    if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x13D) != 0) {
+    if ((u8) M2C_FIELD(&SceneState, u8 *, 0x13D) != 0) {
         goto block_44;
     }
-    if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x13F) != 0) {
+    if ((u8) M2C_FIELD(&SceneState, u8 *, 0x13F) != 0) {
         goto block_44;
     }
-    if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x13E) != 5) {
+    if ((u8) M2C_FIELD(&SceneState, u8 *, 0x13E) != 5) {
         goto block_44;
     }
     if ((M2C_FIELD(lbl_80386450, s32 *, 0x490) % 30) != 0) {

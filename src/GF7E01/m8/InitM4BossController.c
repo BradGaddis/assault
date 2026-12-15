@@ -47,7 +47,7 @@ struct Sys {
 };
 
 extern Gl *lbl_80386450;
-extern Sys ScenarioState;
+extern Sys SceneState;
 
 s32 InitM4BossController(s32 arg0) {
     s32 i;
@@ -119,13 +119,13 @@ s32 InitM4BossController(s32 arg0) {
         lbl_80386450->f_C8 = 1;
     }
     ResetM4BossGroup(lbl_80386450);
-    if (ScenarioState.f_141 == 0) {
+    if (SceneState.f_141 == 0) {
         lbl_80386450->f_C4 = 0x11;
         lbl_80386450->f_C5 = lbl_80386450->f_C4;
         lbl_80386450->f_C6 = lbl_80386450->f_C5;
-        ScenarioState.f_141 = (lbl_80386450->f_C4 >> 4) & 0xF;
+        SceneState.f_141 = (lbl_80386450->f_C4 >> 4) & 0xF;
     } else {
-        lbl_80386450->f_C4 = ((ScenarioState.f_141 << 4) & 0xF0) | 1;
+        lbl_80386450->f_C4 = ((SceneState.f_141 << 4) & 0xF0) | 1;
         lbl_80386450->f_C5 = lbl_80386450->f_C4;
         lbl_80386450->f_C6 = lbl_80386450->f_C5;
     }

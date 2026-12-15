@@ -18,7 +18,7 @@ typedef struct {
 
 extern s32 UpdateObjectLifeState(Obj *, u32);
 extern void SpawnImpactEffect(Obj *, u32);
-extern void SpawnScenarioChildObject(u32, s32, void *, void *, s32);
+extern void SpawnSceneChildObject(u32, s32, void *, void *, s32);
 
 s32 KillCheckAndDespawn(Obj *a, u32 b) {
     a->unke2 = 0;
@@ -29,7 +29,7 @@ s32 KillCheckAndDespawn(Obj *a, u32 b) {
         return -1;
     }
     if (a->unkde <= 0) {
-        SpawnScenarioChildObject(a->unk10, a->unkf4, a->unk80, a->unk90, 0);
+        SpawnSceneChildObject(a->unk10, a->unkf4, a->unk80, a->unk90, 0);
         SpawnImpactEffect(a, b);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);

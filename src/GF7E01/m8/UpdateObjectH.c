@@ -5,7 +5,7 @@
 typedef f32 A16[4] __attribute__((aligned(16)));
 typedef struct { u32 a; u32 b; u32 c; } W3;
 
-extern void SpawnScenarioChildObject(u32, s32, void *, void *, s32);
+extern void SpawnSceneChildObject(u32, s32, void *, void *, s32);
 extern void SpawnImpactEffect(void *, u32);
 extern s32 UpdateObjectLifeState(void *, u32);
 extern void UpdateSpringMotion(void *, void *);
@@ -159,7 +159,7 @@ void UpdateObjectH(u8 *arg0) {
         fn_80094654(arg0 + 0x18C, lbl_11_rodata_FD8);
     }
     if (M2C_FIELD(arg0, s16 *, 0xDE) <= 0) {
-        SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+        SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
         M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
         SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
         RemoveObjectChildren(ObjectArena, (s32) arg0);

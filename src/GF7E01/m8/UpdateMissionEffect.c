@@ -25,7 +25,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_6E0[];
 __declspec(section ".data") extern const f32 lbl_11_rodata_6E4[];
 __declspec(section ".data") extern const f32 lbl_11_rodata_6E8[];
 __declspec(section ".data") extern const f64 lbl_11_rodata_6F0[];
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern volatile s32 FrameRate;
 extern volatile f32 FrameDeltaTime;
 
@@ -277,9 +277,9 @@ asm void UpdateMissionEffect(u8 *arg0)
     mr r3, r31
     bl fn_8001F4C0
     li r0, 0x0
-    lis r3, ScenarioState@ha
+    lis r3, SceneState@ha
     sth r0, 0xe4(r31)
-    addi r3, r3, ScenarioState@l
+    addi r3, r3, SceneState@l
     lhz r0, 0x2(r30)
     stw r0, 0xa8(r31)
     lbz r0, 0x13e(r3)

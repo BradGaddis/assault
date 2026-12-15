@@ -58,7 +58,7 @@ extern void fn_800EFBD0(void *, s32, f32, f32);
 extern void fn_800EF1A0(void *, s32, void *, s32, s32, f32);
 extern void fn_800EF830(void *, s32, f32, f32);
 extern void fn_80067728(void);
-extern void SpawnScenarioChildObject(s32, s32, void *, void *, s32);
+extern void SpawnSceneChildObject(s32, s32, void *, void *, s32);
 extern void SpawnImpactEffect(void *, s32);
 extern s32 UpdateObjectLifeState(void *, s32);
 
@@ -177,7 +177,7 @@ void UpdateObjectM(u8 *arg0) {
     fn_80067728();
 
     if (*(s16 *) (arg0 + 0xDE) <= 0) {
-        SpawnScenarioChildObject(*(s32 *) (arg0 + 0x10), *(s16 *) (arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+        SpawnSceneChildObject(*(s32 *) (arg0 + 0x10), *(s16 *) (arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
         *(u16 *) (arg0 + 6) &= 0xFFFE;
         SpawnImpactEffect(arg0, *(s32 *) (arg0 + 0x128));
         RemoveObjectChildren(ObjectArena, arg0);

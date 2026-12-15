@@ -7,7 +7,7 @@ extern const f32 lbl_11_rodata_1320;
 extern const f32 lbl_11_rodata_1324;
 extern const f32 lbl_11_rodata_1328;
 extern u8 lbl_80223B40[];
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 
 extern void fn_8001F4C0(void *, u16);
 extern void fn_800D335C(void *, u32, u32, u32, void *, u32, u32, u32, f32);
@@ -40,7 +40,7 @@ void UpdateSfxObject(u8 *arg0) {
                 var_r3 = 0x18;
             }
             var_f1 = (f32) bp[var_r3 * 0xE + 4] / (f32) lbl_80223B40[0x146];
-            if (ScenarioState[0x13F] == 1) {
+            if (SceneState[0x13F] == 1) {
                 var_f1 *= lbl_11_rodata_1324;
             }
             fn_800D335C(sp8, 0, 0, 0x9E, arg0 + 0x80, 0, 0, 1, var_f1);

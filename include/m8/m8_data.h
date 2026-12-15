@@ -16,12 +16,12 @@
 extern const f32 lbl_11_rodata_FD4;
 extern const f32 lbl_11_rodata_FD8;
 
-/* m8 .rodata 0x348: 0.0f.  Used by UpdateScenarioManager when it zeroes the
+/* m8 .rodata 0x348: 0.0f.  Used by UpdateSceneManager when it zeroes the
  * stage elapsed timer and by StartMissionStage. */
 extern f32 ZeroFloat[];
 
 /* m8 .rodata 0x34C: 360000.0f, the upper clamp for the stage elapsed timer in
- * UpdateScenarioManager. */
+ * UpdateSceneManager. */
 extern f32 MaxStageTime[];
 
 /* Constant pool vector + scalars. */

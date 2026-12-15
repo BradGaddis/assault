@@ -15,7 +15,7 @@ extern void fn_8009145C(s32, void *, f32, f32, s32, s32);
 
 #define W(p, v) (*(u32 *) (p) = (u32) (v))
 
-void SpawnScenarioPropChildren(u8 *obj, u32 mode) {
+void SpawnScenePropChildren(u8 *obj, u32 mode) {
     f32 pos[3];
     u8 h[8];
     u8 b13a[8];

@@ -7,7 +7,7 @@ extern s32 CheckBoundsEntry();         /* extern */
 extern M2C_UNK AdjustObjectCounter(); /* extern */
 extern M2C_UNK SpawnHitSpark();                        /* extern */
 extern void UpdateTimedSpawn();
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern u32 *lbl_80386450;
 extern u8 lbl_80385C90;
 
@@ -175,12 +175,12 @@ block_36:
     if (M2C_FIELD(var_r31, s8 *, 0x10) <= 0) {
         goto block_40;
     }
-    if (M2C_FIELD(&ScenarioState, s8 *, 0x15) > M2C_FIELD(var_r31, s8 *, 0x10)) {
+    if (M2C_FIELD(&SceneState, s8 *, 0x15) > M2C_FIELD(var_r31, s8 *, 0x10)) {
         goto block_119;
     }
     goto block_41;
 block_40:
-    if (M2C_FIELD(&ScenarioState, s8 *, 0x15) < -(s32) M2C_FIELD(var_r31, s8 *, 0x10)) {
+    if (M2C_FIELD(&SceneState, s8 *, 0x15) < -(s32) M2C_FIELD(var_r31, s8 *, 0x10)) {
         goto block_119;
     }
 block_41:

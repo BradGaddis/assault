@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK SpawnScenarioChildObject();
+extern M2C_UNK SpawnSceneChildObject();
 extern M2C_UNK fn_8001FDE0();
 extern M2C_UNK fn_8001F770();
 extern M2C_UNK fn_800208FC();
@@ -168,7 +168,7 @@ asm void UpdateMissionActor(u8 *arg0)
     lha r4, 0xf4(r31)
     addi r6, r31, 0x90
     li r7, 0x0
-    bl SpawnScenarioChildObject
+    bl SpawnSceneChildObject
     lis r3, ObjectArena@ha
     mr r4, r31
     addi r3, r3, ObjectArena@l

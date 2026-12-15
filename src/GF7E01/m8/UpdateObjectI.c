@@ -36,7 +36,7 @@ extern void fn_800940CC(void *, void *);
 extern void fn_80094654(void *, f32);
 extern void SpawnDeathEffect(void *, void *, s32);
 extern void SpawnImpactEffect(void *, u32);
-extern void SpawnScenarioChildObject(u32, s16, void *, void *, s32);
+extern void SpawnSceneChildObject(u32, s16, void *, void *, s32);
 extern s32 UpdateObjectLifeState(void *, u32);
 
 void UpdateObjectI(u8 *p) {
@@ -131,7 +131,7 @@ void UpdateObjectI(u8 *p) {
         RemoveObjectChildren(ObjectArena, p);
         fn_8003CFD0(ObjectArena, p);
     } else if (*(s16 *)(p + 0xDE) <= 0) {
-        SpawnScenarioChildObject(*(u32 *)(p + 0x10), *(s16 *)(p + 0xF4), p + 0x80, p + 0x90, 0);
+        SpawnSceneChildObject(*(u32 *)(p + 0x10), *(s16 *)(p + 0xF4), p + 0x80, p + 0x90, 0);
         *(u16 *)(p + 0x6) = *(u16 *)(p + 0x6) & 0xFFFE;
         SpawnImpactEffect(p, *(u32 *)(p + 0x11C));
         RemoveObjectChildren(ObjectArena, p);

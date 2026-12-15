@@ -13,7 +13,7 @@ extern void SpawnMissionActorTimed(void);
         *(u32 *)(p + 0x20) = (u32)SpawnMissionActorTimed;                            \
     }
 
-void SpawnScenarioPropSet4(u32 a0) {
+void SpawnScenePropSet4(u32 a0) {
     u8* p;
     BLOCK(0)
     BLOCK(0x14)

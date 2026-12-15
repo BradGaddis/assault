@@ -21,7 +21,7 @@ RegisterMissionObjectTables:
 UnregisterMissionObjectTables:
 	.text       start:0x00000208 end:0x0000027C
 
-TryDespawnScenarioObject:
+TryDespawnSceneObject:
 	.text       start:0x0000027C end:0x00000334
 
 ResetMissionVar184:
@@ -33,16 +33,16 @@ ResetMissionVar17C:
 ResetMissionVar188:
 	.text       start:0x0000035C end:0x00000370
 
-InitScenarioManager:
+InitSceneManager:
 	.text       start:0x00000370 end:0x00000458
 
-ScenarioManagerDestroy:
+SceneManagerDestroy:
 	.text       start:0x00000458 end:0x000004A0
 
-ScenarioManagerDraw:
+SceneManagerDraw:
 	.text       start:0x000004A0 end:0x00000500
 
-UpdateScenarioManager:
+UpdateSceneManager:
 	.text       start:0x00000500 end:0x00000D50
 	.data       start:0x00000000 end:0x00000028
 
@@ -56,7 +56,7 @@ SpawnMissionActor:
 	.text       start:0x000014B8 end:0x00001720
 	.rodata     start:0x00000390 end:0x00000398
 
-SpawnScenarioPropSet4:
+SpawnScenePropSet4:
 	.text       start:0x00001720 end:0x000018A4
 
 SpawnMissionActorTimed:
@@ -92,16 +92,16 @@ SetRandomSpawnPosition:
 UpdateMissionActor:
 	.text       start:0x00001F88 end:0x00002244
 
-SpawnScenarioObjectWithPos:
+SpawnSceneObjectWithPos:
 	.text       start:0x00002244 end:0x000022D0
 
-UpdateScenarioObjectWithPos:
+UpdateSceneObjectWithPos:
 	.text       start:0x000022D0 end:0x00002AC4
 
-InitScenarioObjectWithPos:
+InitSceneObjectWithPos:
 	.text       start:0x00002AC4 end:0x00002D48
 
-UpdateScenarioSequence:
+UpdateSceneSequence:
 	.text       start:0x00002D48 end:0x00003B04
 
 SpawnObjectFromTableEntry:
@@ -938,7 +938,7 @@ SetPositionFromIndex:
 SpawnTimedEffectFromEntry:
 	.text       start:0x00035E6C end:0x0003607C
 
-SpawnScenarioChildObject:
+SpawnSceneChildObject:
 	.text       start:0x0003607C end:0x00036FC8
 
 NoOpStub_36FC8:
@@ -989,7 +989,7 @@ UpdateEffectEmitterC:
 SetupEffectFade:
 	.text       start:0x000381A0 end:0x0003846C
 
-SpawnScenarioPropChildren:
+SpawnScenePropChildren:
 	.text       start:0x0003846C end:0x00038B5C
 
 MeasureSplineLength:

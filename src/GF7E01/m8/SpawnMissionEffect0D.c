@@ -7,7 +7,7 @@ extern void DrawMissionEffect();
 extern void UpdateMissionEffect();
 extern void UpdateMissionEffectTransform();
 __declspec(section ".data") extern M2C_UNK lbl_11_rodata_640;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 
 u32 SpawnMissionEffect0D(s32 arg0, void **arg1) {
     u32 temp_r3;
@@ -26,7 +26,7 @@ u32 SpawnMissionEffect0D(s32 arg0, void **arg1) {
         fn_8001F4C0((void *) temp_r3, (s32) M2C_FIELD(&lbl_11_rodata_640, u16 *, 0));
         M2C_FIELD(temp_r3, s16 *, 0xE4) = 0;
         M2C_FIELD(temp_r3, s32 *, 0xA8) = (s32) M2C_FIELD(&lbl_11_rodata_640, u16 *, 2);
-        if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x13E) == 1) {
+        if ((u8) M2C_FIELD(&SceneState, u8 *, 0x13E) == 1) {
             if ((s16) M2C_FIELD(&lbl_11_rodata_640, s16 *, 4) == 0x94) {
                 M2C_FIELD(temp_r3, s32 *, 0xA8) = 0x59C;
             }

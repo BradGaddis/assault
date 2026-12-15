@@ -7,7 +7,7 @@ extern void UpdateMissionEffect();
 extern void UpdateMissionEffectTransform();
 extern u8 lbl_11_rodata_640[];
 extern f32 lbl_11_rodata_680[];
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 
 extern void fn_8002010C(void *, s32, s32);
 extern void fn_8001F4C0(void *, s32);
@@ -31,7 +31,7 @@ s32 SpawnMissionEffect0E(s32 arg0) {
             fn_8001F4C0(p, *(u16 *) e);
             *(s16 *) (p + 0xE4) = 0;
             *(s32 *) (p + 0xA8) = *(u16 *) (lbl_11_rodata_640 + 0x10);
-            if (*(u8 *) (ScenarioState + 0x13E) == 1 &&
+            if (*(u8 *) (SceneState + 0x13E) == 1 &&
                 *(s16 *) (lbl_11_rodata_640 + 0x12) == 0x94) {
                 *(s32 *) (p + 0xA8) = 0x59C;
             }

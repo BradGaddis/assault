@@ -1,7 +1,7 @@
 #include "dolphin/types.h"
 
 extern u8 BattleState[];
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 __declspec(section ".data") extern u8 *lbl_80386450;
 extern f32 FrameDeltaTime;
 extern const f32 lbl_11_rodata_1538;
@@ -64,7 +64,7 @@ void CleanupBattleObjects(u32 a0) {
         if (i == 1) {
             x = 0;
             y = 0;
-            t = GetObjectDataEntry((*(u8 *) (ScenarioState + 0x141) * 0x10) | 1, 0);
+            t = GetObjectDataEntry((*(u8 *) (SceneState + 0x141) * 0x10) | 1, 0);
             for (j = 0; j < 0x80; j++) {
                 if (*(u8 *) (t + j * 0x18 + 4) & 0x10) {
                     if (*(u8 *) (t + j * 0x18 + 4) & 8) {
@@ -175,7 +175,7 @@ void CleanupBattleObjects(u32 a0) {
     *(f32 *) (lbl_80386450 + 0x1D4) = *(f32 *) (p + 0x10C);
     fn_800FCC60(*(f32 *) (p + 0x10C));
     fn_80126DCC(*(s32 *) (p + 0x100));
-    if (*(s16 *) (ScenarioState + 0x18) > 0) {
+    if (*(s16 *) (SceneState + 0x18) > 0) {
         if (b[0] == 0) {
             *(s32 *) (p + 0x38) = *(s32 *) (p + 0x38) + 1;
             *(s32 *) (p + 0x38) = *(s32 *) (p + 0x38) + 1;

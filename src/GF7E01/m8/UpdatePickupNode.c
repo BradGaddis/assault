@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK SpawnScenarioChildObject();  /* extern */
+extern M2C_UNK SpawnSceneChildObject();  /* extern */
 extern f32 GetObjectParamFloat();                      /* extern */
 extern M2C_UNK SpawnImpactEffect();                   /* extern */
 extern s32 UpdateObjectLifeState();                       /* extern */
@@ -287,9 +287,9 @@ void UpdatePickupNode(u8 *arg0) {
                 M2C_FIELD(arg0, u16 *, 0x12E) = (u16) (temp_r3_2 | 4);
                 temp_r4 = M2C_FIELD(arg0, s16 *, 0xF4);
                 if (((temp_r4 == 0x2C) || (temp_r4 == 0x2D)) && (M2C_FIELD(arg0, u16 *, 0x12E) & 0x40)) {
-                    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 1);
+                    SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 1);
                 } else {
-                    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 0);
+                    SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 0);
                 }
                 M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
             }

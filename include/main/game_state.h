@@ -12,7 +12,7 @@
 /* FrameRate (DOL .sbss 0x80385AF4), frames per second.
  *
  * InitObjectSystem (called from main at 0x8000E0C0) sets it to 30 at boot and
- * InitScenarioManager sets it to 30 again.  It is a runtime global, not a
+ * InitSceneManager sets it to 30 again.  It is a runtime global, not a
  * constant: UpdateMissionEffect and UpdateMissionSoundSeqA read it every frame.
  * Timing code turns it into a per-frame fixed-point step by dividing 0x10000
  * (fn_11_5CDC, fn_11_FB70), 0x20000 (BallisticProjectileTick,
@@ -23,8 +23,8 @@ extern u32 FrameRate[];
  *
  * Recomputes as 1.0f / FrameRate (fn_8003AEB0 writes it that way; the default
  * 30 fps gives 0.016666668).  Every per-frame timer integration in m8 scales
- * its step by this value instead of assuming a fixed frame time: the scenario
- * stage clock/elapsed pair (UpdateMissionTimers, UpdateScenarioManager), the
+ * its step by this value instead of assuming a fixed frame time: the scene
+ * stage clock/elapsed pair (UpdateMissionTimers, UpdateSceneManager), the
  * countdown timers, projectile steps and effect fades.  The neighbouring
  * members of the same .sbss block are the fixed-point variants
  * (0x80385AFC = 0x3C00 / FrameRate, 0x80385B00 = 60 / FrameRate,
@@ -60,8 +60,8 @@ void SetGameOption(s32 id, s32 value);
  * Writes (flag == 1) into the enable byte (+0x02) of motor/rumble cue slot
  * `slot & 3` in MotorCueSlots (DOL .bss 0x802DD4C0, four 0xC-byte slots, one
  * per controller).  StartMotorCue and UpdateMotorCues skip disabled slots.
- * The only caller is InitScenarioManager, which enables slot 0 from
- * ScenarioState[SCENARIO_SLOT0_ENABLE_OFFSET]. */
+ * The only caller is InitSceneManager, which enables slot 0 from
+ * SceneState[SCENE_SLOT0_ENABLE_OFFSET]. */
 void SetMotorCueEnabled(s32 slot, u32 flag);
 
 #endif // MAIN_GAME_STATE_H

@@ -1,7 +1,7 @@
 #include "m8/m8_types.h"
 #include "main/game_object.h"
 
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 extern u8 lbl_11_bss_8[];
 extern void SamplePositionCurve(u32, Vec3 *);
 extern void fn_8002010C(void *, s32, s32);
@@ -15,7 +15,7 @@ extern void CaptureAttackParams(void);
 u32 SpawnSpecialAttack(u32 arg0, u32 arg1) {
     u32 p;
 
-    if (*(u8 *) (ScenarioState + 0x13E) != 4) {
+    if (*(u8 *) (SceneState + 0x13E) != 4) {
         return 0;
     }
     p = (u32) CreateObject(ObjectArena, arg0, -1, 0x400);

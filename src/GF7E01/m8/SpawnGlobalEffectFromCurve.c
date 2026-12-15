@@ -2,7 +2,7 @@
 #include "main/game_object.h"
 
 extern u8 lbl_11_bss_60[];
-extern u8 ScenarioState[];
+extern u8 SceneState[];
 extern const f32 lbl_11_rodata_1310[];
 extern u8 lbl_11_data_10C0[];
 extern void SamplePositionCurve(s32, f32 *);
@@ -28,7 +28,7 @@ u32 SpawnGlobalEffectFromCurve(u32 arg0, s32 arg1) {
     *(u32 *) (lbl_11_bss_60 + 0x18) = fn_80030E00(v[2]);
     *(f32 *) (lbl_11_bss_60 + 0x1C) = s;
     *(f32 *) (lbl_11_bss_60 + 0x20) = t;
-    if (*(u16 *) (ScenarioState + 0x148) == 0) {
+    if (*(u16 *) (SceneState + 0x148) == 0) {
         u32 q = fn_8001DBB8(0);
         if (q != 0) {
             u32 a[3];

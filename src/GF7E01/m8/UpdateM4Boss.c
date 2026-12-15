@@ -76,7 +76,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_1450;
 __declspec(section ".data") extern f32 lbl_11_rodata_1454;
 __declspec(section ".data") extern f32 lbl_11_rodata_1458;
 extern M2C_UNK lbl_8021D220;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern M2C_UNK lbl_802A65B0;
 extern f32 lbl_80385AF8;
 extern s32 lbl_80385AFC;
@@ -352,7 +352,7 @@ void UpdateM4Boss(u8 *arg0) {
     f32 t_sq1a, t_sq1b, t_sq2a, t_sq2b, t_sq3a, t_sq3b, t_sq3c, t_sq4a, t_sq4b, t_sq4c, t_sq5a, t_sq5b;
     u8 *var_r29_6;
 
-    if (M2C_FIELD(&ScenarioState, u16 *, 0x14A) & 0x100) {
+    if (M2C_FIELD(&SceneState, u16 *, 0x14A) & 0x100) {
         if (M2C_FIELD(arg0, s16 *, 0x172) == 7) {
             RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
             fn_8003CFD0((u32) ObjectArena, (u32) arg0);

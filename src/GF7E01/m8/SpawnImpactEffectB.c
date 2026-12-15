@@ -16,7 +16,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_1618;
 __declspec(section ".data") extern f32 lbl_11_rodata_161C;
 __declspec(section ".data") extern f32 lbl_11_rodata_1620;
 __declspec(section ".data") extern f32 lbl_11_rodata_1624;
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 
 void SpawnImpactEffectB(void *arg0, void *arg1) {
     u8 sp_frame[64] __attribute__((aligned(16)));
@@ -45,7 +45,7 @@ void SpawnImpactEffectB(void *arg0, void *arg1) {
         M2C_FIELD(arg1, u8 *, 1) = (u8) (M2C_FIELD(arg1, u8 *, 1) & 0xFE);
         M2C_FIELD(temp_r3, u8 *, 4) = (u8) (M2C_FIELD(temp_r3, u8 *, 4) & 0xFFFFFFFB);
         AdjustObjectCounter(M2C_FIELD(arg1, s16 *, 0xA), M2C_FIELD(arg1, u8 *, 0xE), 0, -1, 0);
-        if (((u8) M2C_FIELD(&ScenarioState, u8 *, 0x142) != 5) && ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x140) == 1) && ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x141) == 3) && ((u8) M2C_FIELD(arg0, u8 *, 4) == 4)) {
+        if (((u8) M2C_FIELD(&SceneState, u8 *, 0x142) != 5) && ((u8) M2C_FIELD(&SceneState, u8 *, 0x140) == 1) && ((u8) M2C_FIELD(&SceneState, u8 *, 0x141) == 3) && ((u8) M2C_FIELD(arg0, u8 *, 4) == 4)) {
             arg_sp40 = M2C_FIELD(arg0, f32 *, 0x80);
             temp_f2 = M2C_FIELD(arg0, f32 *, 0x84);
             arg_sp44 = temp_f2;

@@ -76,7 +76,7 @@ typedef struct RetObj {
     s16 xDE;
 } RetObj;
 
-extern UnkA ScenarioState;
+extern UnkA SceneState;
 extern UnkB *lbl_80386450;
 
 void UpdateM4BossController(Arg0 *arg0) {
@@ -113,7 +113,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         }
         break;
     case 1:
-        a = &ScenarioState;
+        a = &SceneState;
         if (a->x142 >= 3) {
             if (a->x13C == 0x1E) {
                 do {
@@ -138,7 +138,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         }
         break;
     case 2:
-        a = &ScenarioState;
+        a = &SceneState;
         if (a->x142 <= 5) {
             do {
                 sum = 0;
@@ -160,7 +160,7 @@ void UpdateM4BossController(Arg0 *arg0) {
                     case 1:
                     case 2:
                     default:
-                        a = &ScenarioState;
+                        a = &SceneState;
                         if (a->x13C == 8) {
                             fn_801048D4(0);
                         } else {
@@ -173,7 +173,7 @@ void UpdateM4BossController(Arg0 *arg0) {
                         fn_801048D4(0);
                         break;
                     case 5:
-                        a = &ScenarioState;
+                        a = &SceneState;
                         if (a->x140 == 3) {
                             fn_801048D4(1);
                         } else {
@@ -191,7 +191,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         }
         break;
     case 3:
-        a = &ScenarioState;
+        a = &SceneState;
         if (a->x142 == 5 && lbl_80386450 != NULL) {
             RetObj *r = (RetObj *)fn_8001DBB8(0);
             if (r != NULL && r->xDE > 0) {
@@ -212,7 +212,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         c4 = b->xC4;
         c6 = b->xC6;
         if ((s32)(c6 - c4) < 0x20) {
-            a = &ScenarioState;
+            a = &SceneState;
             if (a->x13C == 7) {
                 b = lbl_80386450;
                 if (b->xDC == 0 || (c4 & 0xF0) != (c6 & 0xF0)) {
@@ -234,7 +234,7 @@ void UpdateM4BossController(Arg0 *arg0) {
     case 5:
         b = lbl_80386450;
         if ((b->xC4 & 0xF0) != (b->xC6 & 0xF0)) {
-            a = &ScenarioState;
+            a = &SceneState;
             if (a->x142 >= 7) {
                 arg0->state = 6;
             }
@@ -247,7 +247,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         c4 = b->xC4 & 0xF0;
         c6 = b->xC6 & 0xF0;
         if (c4 != c6) {
-            a = &ScenarioState;
+            a = &SceneState;
             if (a->x140 != 8) {
                 if (a->x142 > 7) {
                     b = lbl_80386450;
@@ -314,7 +314,7 @@ void UpdateM4BossController(Arg0 *arg0) {
             }
         case7_done_scan:
             b = lbl_80386450;
-            if ((s32)(sum2 == 1) > 0 || ((UnkA*)&ScenarioState)->x142 == 5) {
+            if ((s32)(sum2 == 1) > 0 || ((UnkA*)&SceneState)->x142 == 5) {
                 b->xC5 = r9;
                 arg0->state = 8;
             }
@@ -325,7 +325,7 @@ void UpdateM4BossController(Arg0 *arg0) {
         }
         break;
     case 8:
-        a = &ScenarioState;
+        a = &SceneState;
         if (a->x142 <= 5 && a->x142 >= 3) {
             b = lbl_80386450;
             if ((b->xC4 & 0xF0) != (b->xC5 & 0xF0)) {
@@ -393,7 +393,7 @@ void UpdateM4BossController(Arg0 *arg0) {
                 } else {
                     switch (b->xD0) {
                     case 5:
-                        a = &ScenarioState;
+                        a = &SceneState;
                         if (a->x140 == 3) fn_801048D4(1);
                         else fn_801048D4(0);
                         break;
@@ -406,7 +406,7 @@ void UpdateM4BossController(Arg0 *arg0) {
                     case 3:
                     case 4:
                     default:
-                        a = &ScenarioState;
+                        a = &SceneState;
                         if (a->x13C == 8) fn_801048D4(0);
                         else fn_801048D4(1);
                         break;

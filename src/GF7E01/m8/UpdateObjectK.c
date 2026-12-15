@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK SpawnScenarioChildObject(); /* extern */
+extern M2C_UNK SpawnSceneChildObject(); /* extern */
 extern M2C_UNK GetObjectParamFloat();                  /* extern */
 extern M2C_UNK SpawnImpactEffect();                   /* extern */
 extern s32 UpdateObjectLifeState();                       /* extern */
@@ -252,10 +252,10 @@ block_35:
     if (!(M2C_FIELD(arg0, u16 *, 0x12E) & 0x40)) {
         goto block_38;
     }
-    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 1);
+    SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 1);
     goto block_39;
 block_38:
-    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+    SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
 block_39:
     M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
 block_40:

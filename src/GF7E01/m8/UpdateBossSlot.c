@@ -5,7 +5,7 @@
 extern f32 GetVisibleTargetDistance();
 extern f32 fn_8015EFD0();
 extern f32 fn_8015F068();
-extern s32 SpawnScenarioChildObject();
+extern s32 SpawnSceneChildObject();
 extern s32 UpdateObjectLifeState();
 extern s32 GetEffectIdFromEntry();
 extern u8 CheckGroundHeight();
@@ -224,7 +224,7 @@ void UpdateBossSlot(u8 *arg0) {
             temp_r3_4 = M2C_FIELD(arg0, u16 *, 0x12E);
             if (!(temp_r3_4 & 4)) {
                 M2C_FIELD(arg0, u16 *, 0x12E) = (u16) (temp_r3_4 | 4);
-                SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+                SpawnSceneChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
                 M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
             }
         }

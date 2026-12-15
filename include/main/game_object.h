@@ -64,7 +64,7 @@ void UnregisterMissionEffectSpawnFunction(u16 id);
  * fn_8003CE38(obj, enable, enable) so the whole object subtree follows.
  *
  * ResetPlayerObjects (0x80073C40) removes the children of both players, runs
- * fn_80071874 on them, reseeds GameSeedRand with (2, ScenarioState[0x13E])
+ * fn_80071874 on them, reseeds GameSeedRand with (2, SceneState[0x13E])
  * and clears lbl_80385E30.
  */
 void SetPlayerObjectActive(s32 mask);
@@ -79,7 +79,7 @@ void ResetPlayerObjects(void);
  * zeros.
  *
  * The body ignores the third argument, but both retail callers materialise a
- * value in r5 for it (StartMissionStage passes ScenarioState, the scenario
+ * value in r5 for it (StartMissionStage passes SceneState, the scene
  * manager BattleState), so the parameter stays in the prototype as an untyped
  * context pointer.
  */

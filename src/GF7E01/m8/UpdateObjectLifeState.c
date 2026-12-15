@@ -5,7 +5,7 @@ extern s32 GetTableEntry16();                      /* extern */
 extern M2C_UNK GetObjectDataEntry();
 extern M2C_UNK SetTableEntryFlags();                /* extern */
 extern s32 ComputeSpreadPosition();             /* extern */
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 extern u32 lbl_80386450;
 
 s32 UpdateObjectLifeState(u32 arg0, u8 * __restrict arg1) {
@@ -50,7 +50,7 @@ block_11:
     if (temp_r4 == 0) {
         goto block_14;
     }
-    if ((s32) M2C_FIELD(&ScenarioState, u8 *, 0x141) < temp_r4) {
+    if ((s32) M2C_FIELD(&SceneState, u8 *, 0x141) < temp_r4) {
         goto block_14;
     }
     return -1;

@@ -10,7 +10,7 @@ extern void fn_8001FDE0(void *);
 extern void fn_800D335C(void *, s32, s32, s32, void *, s32, s32, s32, f32);
 extern void SpawnImpactEffect(void *, s32);
 extern s32 UpdateObjectLifeState(void *, s32);
-extern void SpawnScenarioChildObject(s32, s16, void *, void *, s32);
+extern void SpawnSceneChildObject(s32, s16, void *, void *, s32);
 
 void EnemyUpdateC(u8 *arg0) {
     u8 stk8[0x10];
@@ -36,7 +36,7 @@ void EnemyUpdateC(u8 *arg0) {
         return;
     }
     if (*(s16 *)(arg0 + 0xDE) <= 0 && *(u16 *)(arg0 + 8) == 0) {
-        SpawnScenarioChildObject(*(s32 *)(arg0 + 0x10), *(s16 *)(arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+        SpawnSceneChildObject(*(s32 *)(arg0 + 0x10), *(s16 *)(arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
         RemoveObjectChildren(ObjectArena, arg0);
         fn_8003CFD0(ObjectArena, arg0);
     }

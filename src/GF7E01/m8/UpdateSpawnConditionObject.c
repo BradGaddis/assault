@@ -6,7 +6,7 @@ extern M2C_UNK ReportHitToObject();              /* extern */
 extern s32 CheckSpawnCondition();               /* extern */
 void *FindTableEntry(u8, s16, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK fn_80047C0C();                  /* extern */
-extern M2C_UNK ScenarioState;
+extern M2C_UNK SceneState;
 
 s32 UpdateSpawnConditionObject(u8 *arg0) {
     u8 sp_frame[20] __attribute__((aligned(16)));
@@ -45,7 +45,7 @@ s32 UpdateSpawnConditionObject(u8 *arg0) {
         temp_r30 = FindTableEntry(M2C_FIELD(temp_r6, u8 *, 0xE), M2C_FIELD(temp_r6, s16 *, 0xA), 0x45, 0);
         fn_80047C0C(temp_r29, &arg_sp10);
         if (arg_sp10 & 1) {
-            if ((u8) M2C_FIELD(&ScenarioState, u8 *, 0x142) == 5) {
+            if ((u8) M2C_FIELD(&SceneState, u8 *, 0x142) == 5) {
                 ReportHitToObject(M2C_FIELD(arg0, s32 *, 0x10), temp_r30, M2C_FIELD(arg0, s32 *, 0x40));
                 M2C_FIELD(arg0, u32 *, 0x34) = (u32) (M2C_FIELD(arg0, u32 *, 0x34) + 1);
             } else {

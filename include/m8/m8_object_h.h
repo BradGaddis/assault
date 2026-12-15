@@ -4,7 +4,7 @@
 #include <dolphin/types.h>
 
 /*
- * ObjectH - the m8 "object" family used by the scenario enemies.
+ * ObjectH - the m8 "object" family used by the scene enemies.
  *
  * It is a 0x400-byte arena block (SpawnObjectH:
  * CreateObject(ObjectArena, param, -1, 0x400)) whose first 0x400 bytes are
