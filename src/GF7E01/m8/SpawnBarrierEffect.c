@@ -17,7 +17,7 @@ extern M2C_UNK lbl_80230734;
 extern M2C_UNK lbl_80232E38;
 extern M2C_UNK lbl_802A2B50;
 extern s32 lbl_80385AFC;
-extern volatile f32 lbl_80385B08;
+extern volatile f32 FrameDeltaTime;
 
 void SpawnBarrierEffect(void *arg0) {
     u32 sp10;
@@ -92,16 +92,16 @@ void SpawnBarrierEffect(void *arg0) {
             phi_r27 = temp_r27;
         } while (temp_r27 < 6);
         fn_80015AB8(3);
-        M2C_FIELD(temp_r3, f32 *, 0x190) = (f32) (lbl_80385B08 * lbl_11_rodata_E98);
+        M2C_FIELD(temp_r3, f32 *, 0x190) = (f32) (FrameDeltaTime * lbl_11_rodata_E98);
         fn_80015AB8(3);
-        M2C_FIELD(temp_r3, f32 *, 0x198) = (f32) (lbl_80385B08 * lbl_11_rodata_E98);
-        M2C_FIELD(temp_r3, f32 *, 0x19C) = (f32) (lbl_80385B08 * (lbl_11_rodata_EA4 * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
-        M2C_FIELD(temp_r3, f32 *, 0x1A4) = (f32) (lbl_80385B08 * (lbl_11_rodata_EA4 * ((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
-        M2C_FIELD(temp_r3, f32 *, 0x1A8) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * -((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
-        M2C_FIELD(temp_r3, f32 *, 0x1B0) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
-        M2C_FIELD(temp_r3, f32 *, 0x1B4) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
-        M2C_FIELD(temp_r3, f32 *, 0x1B4) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * ((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
-        M2C_FIELD(temp_r3, f32 *, 0x1BC) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
-        M2C_FIELD(temp_r3, f32 *, 0x1BC) = (f32) (lbl_80385B08 * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
+        M2C_FIELD(temp_r3, f32 *, 0x198) = (f32) (FrameDeltaTime * lbl_11_rodata_E98);
+        M2C_FIELD(temp_r3, f32 *, 0x19C) = (f32) (FrameDeltaTime * (lbl_11_rodata_EA4 * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
+        M2C_FIELD(temp_r3, f32 *, 0x1A4) = (f32) (FrameDeltaTime * (lbl_11_rodata_EA4 * ((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
+        M2C_FIELD(temp_r3, f32 *, 0x1A8) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * -((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
+        M2C_FIELD(temp_r3, f32 *, 0x1B0) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
+        M2C_FIELD(temp_r3, f32 *, 0x1B4) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
+        M2C_FIELD(temp_r3, f32 *, 0x1B4) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * ((f32) fn_80015AB8(3) / lbl_11_rodata_E9C)));
+        M2C_FIELD(temp_r3, f32 *, 0x1BC) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
+        M2C_FIELD(temp_r3, f32 *, 0x1BC) = (f32) (FrameDeltaTime * (lbl_11_rodata_EAC * (((f32) fn_80015AB8(3) / lbl_11_rodata_E9C) - lbl_11_rodata_EB0)));
     }
 }

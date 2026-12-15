@@ -13,7 +13,7 @@ __declspec(section ".rodata") extern const f32 lbl_11_rodata_10E0;
 s16 GetObjectTypeId(s32);
 u32 GetTableValueForObjectB(s32);
 s32 GetTableValueForObject(s32);
-f32 fn_11_38D38(s32, s32);
+f32 GetObjectParamFloat(s32, s32);
 void SetObjectParam(void *, s32);
 void InitAttackParams(void *, s32);
 void fn_800950A4(void *, u32, u32, u8 *);
@@ -23,11 +23,11 @@ void fn_801278A0(u32);
 s32 GameRand16__Fi(s32);
 void SamplePositionCurve(s32, void *);
 void fn_8003D75C(void *);
-void fn_11_21EA0();
+void DamageObjectJ();
 void UpdateObjectJ();
 void FreeObjectJ();
 void DrawObjectJ();
-void fn_11_1FCEC();
+void UpdateObjectJTick();
 
 void InitObjectJ(u8 *self, s32 a) {
     u8 *p;
@@ -56,11 +56,11 @@ void InitObjectJ(u8 *self, s32 a) {
     *(s16 *)(self + 0x120) = 0x2CC;
     *(f32 *)(self + 0x12C) = lbl_11_rodata_1080;
     *(u16 *)(self + 0xC8) = *(u16 *)(self + 0xC8) | 0xC000;
-    *(void **)(self + 0xC4) = (void *)fn_11_21EA0;
+    *(void **)(self + 0xC4) = (void *)DamageObjectJ;
     SetObjectIdFromParam(self, *(s32 *)(self + 0x11C));
-    f = lbl_11_rodata_10A8 * fn_11_38D38(*(s32 *)(self + 0x11C), 0xC);
+    f = lbl_11_rodata_10A8 * GetObjectParamFloat(*(s32 *)(self + 0x11C), 0xC);
     *(s32 *)(self + 0x14C) = (s32)(f / lbl_11_rodata_10AC);
-    *(s32 *)(self + 0x150) = (s32)((lbl_11_rodata_10A8 * fn_11_38D38(*(s32 *)(self + 0x11C), 0xB)) / lbl_11_rodata_10AC);
+    *(s32 *)(self + 0x150) = (s32)((lbl_11_rodata_10A8 * GetObjectParamFloat(*(s32 *)(self + 0x11C), 0xB)) / lbl_11_rodata_10AC);
     *(f32 *)(self + 0x128) = lbl_11_rodata_109C;
     *(s16 *)(self + 0x122) = 0;
     *(f32 *)(self + 0x158) = lbl_11_rodata_109C;
@@ -68,7 +68,7 @@ void InitObjectJ(u8 *self, s32 a) {
     *(s32 *)(self + 0x178) = 0;
     *(f32 *)(self + 0x16C) = lbl_11_rodata_109C;
     *(f32 *)(self + 0x220) = lbl_11_rodata_109C;
-    *(f32 *)(self + 0x174) = lbl_11_rodata_10E0 * fn_11_38D38(*(s32 *)(self + 0x11C), 6);
+    *(f32 *)(self + 0x174) = lbl_11_rodata_10E0 * GetObjectParamFloat(*(s32 *)(self + 0x11C), 6);
     *(s16 *)(self + 0xE) = 0x330;
     *(void **)(self + 0x20) = (void *)UpdateObjectJ;
     *(void **)(self + 0x28) = (void *)FreeObjectJ;
@@ -76,7 +76,7 @@ void InitObjectJ(u8 *self, s32 a) {
     *(u16 *)(self + 6) = *(u16 *)(self + 6) | 1;
     *(u16 *)(self + 6) = *(u16 *)(self + 6) & ~2;
     *(s8 *)(self + 4) = 4;
-    fn_80127D0C(self + 0x100, self, fn_11_1FCEC);
+    fn_80127D0C(self + 0x100, self, UpdateObjectJTick);
     fn_801278A0(*(u32 *)(self + 0x100));
     *(s8 *)(self + 0xAC) = 2;
     *(s32 *)(self + 0x94) = GameRand16__Fi(3);

@@ -12,7 +12,7 @@ extern f32 lbl_11_rodata_169C;
 extern f32 lbl_11_rodata_16A0;
 extern f64 lbl_11_rodata_16A8;
 extern volatile s32 lbl_80385AFC;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 extern s32 fn_8001F194(u32, u32);
 extern s32 fn_8015E8A8(Vec3 *, u8 *, Vec3 *);
@@ -83,7 +83,7 @@ void ComputeDeathImpulse(u8 * __restrict arg0, u32 arg1, s32 * __restrict arg2, 
         }
     }
     fn_8015E8DC(arg1, &v, &lbl_11_rodata_16A0);
-    fn_8015E8DC(arg1, (Vec3 *)arg1, &lbl_80385B08);
+    fn_8015E8DC(arg1, (Vec3 *)arg1, &FrameDeltaTime);
     arg2[0] = (lbl_80385AFC * (s32)((fn_801F9500() & 0x7FF) - 0x400)) / 256;
     arg2[1] = (lbl_80385AFC * (s32)((fn_801F9500() & 0x7FF) - 0x400)) / 256;
     arg2[2] = (lbl_80385AFC * (s32)((fn_801F9500() & 0x7FF) - 0x400)) / 256;

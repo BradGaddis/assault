@@ -36,7 +36,7 @@ typedef struct {
 extern f32 lbl_11_rodata_1658[];
 extern f32 lbl_802A2B50[];
 extern u32 ComputeAngleBetween(void *a, void *b);
-extern f32 fn_11_38D38(u32 a, s32 b);
+extern f32 GetObjectParamFloat(u32 a, s32 b);
 extern void SetPositionFromIndex(u8 *a, s32 b);
 
 void SetupPathMotion(Obj *a) {
@@ -68,7 +68,7 @@ void SetupPathMotion(Obj *a) {
     a->unk1c8 = v.z;
     a->unk19c = ComputeAngleBetween(&v, (u8 *)a + 0x80);
     if (lbl_11_rodata_1658[0] == s2->unk4) {
-        f1 = fn_11_38D38(*(u32 *)((u8 *)a + 0x104), 5);
+        f1 = GetObjectParamFloat(*(u32 *)((u8 *)a + 0x104), 5);
     } else {
         f1 = s2->unk4;
     }

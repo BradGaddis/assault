@@ -3,8 +3,8 @@ extern void fn_8015E8A8(f32 *, f32 *, u8 *);
 extern f32 fn_8015ECE4(f32 *);
 extern void fn_8015E904(f32 *, f32 *);
 extern void fn_8015E8DC(f32 *, f32 *);
-extern f32 fn_11_38D38(u32, u32);
-extern f32 lbl_80385B08[];
+extern f32 GetObjectParamFloat(u32, u32);
+extern f32 FrameDeltaTime[];
 extern const f32 lbl_11_rodata_1658;
 
 void StartPathSegment(u8 *self) {
@@ -27,8 +27,8 @@ void StartPathSegment(u8 *self) {
     fn_8015E904(m, m);
     d = *(f32 *)(q + 4);
     if (lbl_11_rodata_1658 == d)
-        d = fn_11_38D38(*(u32 *)(self + 0x104), 5);
-    d = d * lbl_80385B08[0];
+        d = GetObjectParamFloat(*(u32 *)(self + 0x104), 5);
+    d = d * FrameDeltaTime[0];
     *(f32 *)(self + 0x184) = s / d;
 
     fn_8015E8DC(out, m);

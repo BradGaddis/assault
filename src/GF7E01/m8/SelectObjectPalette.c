@@ -1,7 +1,7 @@
 #include "dolphin/types.h"
 #include "m2c_macros.h"
 
-M2C_UNK fn_11_355CC(u8, void **);                   /* extern */
+M2C_UNK UpdateM4BossPaletteGroup(u8, void **);                   /* extern */
 s32 fn_8001CFEC();                                  /* extern */
 M2C_UNK fn_8001D1FC();                              /* extern */
 extern void *lbl_80386450;
@@ -56,6 +56,6 @@ found:
             return;
         }
         M2C_FIELD(lbl_80386450, u8 *, 0xC6) = (u8) (temp_r30 + 0x11);
-        fn_11_355CC(M2C_FIELD(lbl_80386450, u8 *, 0xC6), &lbl_80386450);
+        UpdateM4BossPaletteGroup(M2C_FIELD(lbl_80386450, u8 *, 0xC6), &lbl_80386450);
     }
 }

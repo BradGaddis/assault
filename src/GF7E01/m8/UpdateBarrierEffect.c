@@ -19,7 +19,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_F44[];
 __declspec(section ".data") extern f32 lbl_11_rodata_F48[];
 __declspec(section ".data") extern f32 lbl_11_rodata_F4C[];
 extern s32 lbl_80385AFC[];
-extern f32 lbl_80385B08[];
+extern f32 FrameDeltaTime[];
 
 extern void fn_80093B80(u8 *, u8 *, u8 *, f32, f32, f32);
 extern void fn_80094654(u8 *, f32);
@@ -55,7 +55,7 @@ void UpdateBarrierEffect(u8 *arg0) {
             *(f32 *)(p + 0x148) = *(f32 *)(p + 0x148) + *(f32 *)(p + 0x198);
             *(s32 *)(p + 0x1E0) = *(s32 *)(p + 0x1E0) + *(s32 *)(p + 0x230);
             *(s32 *)(p + 0x1E8) = *(s32 *)(p + 0x1E8) + *(s32 *)(p + 0x238);
-            f3 = lbl_80385B08[0];
+            f3 = FrameDeltaTime[0];
             f2 = *(f32 *)(p + 0x194);
             f0 = f1 * f3;
             f0 = f0 * f3;
@@ -100,7 +100,7 @@ void UpdateBarrierEffect(u8 *arg0) {
     fn_80015AB8((s32) &lbl_11_rodata_E98[0]);
     if (*(f32 *)(arg0 + 0x11C) < lbl_11_rodata_EB4[0]) {
         *(f32 *)(arg0 + 0x120) =
-            *(f32 *)(arg0 + 0x120) + lbl_80385B08[0];
+            *(f32 *)(arg0 + 0x120) + FrameDeltaTime[0];
         if (*(f32 *)(arg0 + 0x120) >= lbl_11_rodata_F34[0]) {
             r = (fn_80015AB8(0) % 100) + 1;
             SP(0x28, f32) = lbl_11_rodata_E98[0];
@@ -127,7 +127,7 @@ void UpdateBarrierEffect(u8 *arg0) {
 
     if (*(f32 *)(arg0 + 0x11C) < lbl_11_rodata_E90[0]) {
         *(f32 *)(arg0 + 0x124) =
-            *(f32 *)(arg0 + 0x124) + lbl_80385B08[0];
+            *(f32 *)(arg0 + 0x124) + FrameDeltaTime[0];
         if (*(f32 *)(arg0 + 0x124) >= lbl_11_rodata_ED8[0]) {
             fn_8009145C(0x39, arg0 + 0x80, 0, 0, lbl_11_rodata_EA4[0],
                         lbl_11_rodata_E98[0]);
@@ -135,7 +135,7 @@ void UpdateBarrierEffect(u8 *arg0) {
         }
     }
 
-    *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x11C) + lbl_80385B08[0];
+    *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x11C) + FrameDeltaTime[0];
     *(f32 *)(arg0 + 0x12C) = lbl_11_rodata_E90[0];
     t = *(f32 *)(arg0 + 0x11C);
     if (t > lbl_11_rodata_E90[0]) {

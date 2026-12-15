@@ -30,8 +30,8 @@ extern const f32 lbl_11_rodata_16F8;
 extern const f32 lbl_11_rodata_16FC;
 extern const f32 lbl_11_rodata_170C;
 extern const f32 lbl_11_rodata_1710;
-extern const f32 lbl_80385B08;
-extern s32 lbl_80385AF4;
+extern const f32 FrameDeltaTime;
+extern s32 FrameRate;
 
 typedef struct {
     u8 pad00[0x08];
@@ -64,7 +64,7 @@ void HomingProjectileTick(u8 *arg0) {
         return;
     }
     if (*(f32 *)(arg0 + 0x130) > lbl_11_rodata_16D0) {
-        *(f32 *)(arg0 + 0x130) = *(f32 *)(arg0 + 0x130) - lbl_80385B08;
+        *(f32 *)(arg0 + 0x130) = *(f32 *)(arg0 + 0x130) - FrameDeltaTime;
         if (!(*(f32 *)(arg0 + 0x130) <= lbl_11_rodata_16D0)) {
             return;
         }
@@ -82,7 +82,7 @@ void HomingProjectileTick(u8 *arg0) {
     } else if (f > lbl_11_rodata_170C) {
         f = lbl_11_rodata_170C;
     }
-    f31 = (*(f32 *)(q + 8) * lbl_80385B08) / f;
+    f31 = (*(f32 *)(q + 8) * FrameDeltaTime) / f;
     v20.x = *(f32 *)(p + 0x80);
     v20.y = *(f32 *)(p + 0x84);
     v20.z = *(f32 *)(p + 0x88);
@@ -94,7 +94,7 @@ void HomingProjectileTick(u8 *arg0) {
     fn_8015E904(arg0 + 0x110, arg0 + 0x110);
     {
         f32 r = (f32)(s16) * (s16 *)(q + 0) / lbl_11_rodata_1710;
-        f2 = r * lbl_80385B08 + lbl_11_rodata_16F4;
+        f2 = r * FrameDeltaTime + lbl_11_rodata_16F4;
     }
     r = fn_80061F84(arg0 + 0x80, arg0 + 0x110, &v5c, arg0, 0x30, lbl_11_rodata_16FC, f2);
     if (r >= lbl_11_rodata_16D0) {
@@ -120,8 +120,8 @@ void HomingProjectileTick(u8 *arg0) {
         return;
     }
     fn_800319F0(arg0 + 0x90, arg0 + 0x94, arg0 + 0x110);
-    *(s32 *)(arg0 + 0x98) = *(s32 *)(arg0 + 0x98) + (0x20000 / lbl_80385AF4);
-    f = ((f32)(s16) * (s16 *)(q + 0) / lbl_11_rodata_1710) * lbl_80385B08;
+    *(s32 *)(arg0 + 0x98) = *(s32 *)(arg0 + 0x98) + (0x20000 / FrameRate);
+    f = ((f32)(s16) * (s16 *)(q + 0) / lbl_11_rodata_1710) * FrameDeltaTime;
     fn_8015E8DC(&v20, arg0 + 0x110, f);
     fn_8015E874(arg0 + 0x80, arg0 + 0x80, &v20);
     fn_80066520(arg0 + 0x80, &v5c, 0, 0x20);
@@ -139,7 +139,7 @@ void HomingProjectileTick(u8 *arg0) {
         fn_8003CFD0(ObjectArena, arg0);
         return;
     }
-    *(f32 *)(arg0 + 0x12C) = *(f32 *)(arg0 + 0x12C) + lbl_80385B08;
+    *(f32 *)(arg0 + 0x12C) = *(f32 *)(arg0 + 0x12C) + FrameDeltaTime;
     f = *(f32 *)(arg0 + 0x12C);
     f2 = (f32)(s16) * (s16 *)(q + 2) / ((f32)(s16) * (s16 *)(q + 0) / lbl_11_rodata_1710);
     if (!(f >= f2)) {

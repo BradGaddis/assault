@@ -49,7 +49,7 @@ UpdateScenarioManager:
 StartMissionStage:
 	.text       start:0x00000D50 end:0x000010F0
 
-fn_11_10F0:
+UpdateMissionActorInstance:
 	.text       start:0x000010F0 end:0x000014B8
 
 SpawnMissionActor:
@@ -101,10 +101,10 @@ UpdateScenarioObjectWithPos:
 InitScenarioObjectWithPos:
 	.text       start:0x00002AC4 end:0x00002D48
 
-fn_11_2D48:
+UpdateScenarioSequence:
 	.text       start:0x00002D48 end:0x00003B04
 
-fn_11_3B04:
+SpawnObjectFromTableEntry:
 	.text       start:0x00003B04 end:0x00003F38
 
 SpawnFromTable_4AC:
@@ -158,10 +158,10 @@ ReleaseSoundHandle:
 CountHitsOnEnemy:
 	.text       start:0x00004210 end:0x0000426C
 
-fn_11_426C:
+UpdateSlotObject:
 	.text       start:0x0000426C end:0x00004534
 
-fn_11_4534:
+DispatchSlotObject:
 	.text       start:0x00004534 end:0x00004730
 
 SpawnMissionEffect14:
@@ -194,13 +194,13 @@ UpdateMissionSoundSeqA:
 PlayMissionSoundSeqA:
 	.text       start:0x00005960 end:0x00005A14
 
-fn_11_5A14:
+SpawnMissionSoundSeqObject:
 	.text       start:0x00005A14 end:0x00005C1C
 
 PlayMissionSoundSeqB:
 	.text       start:0x00005C1C end:0x00005CDC
 
-fn_11_5CDC:
+UpdateProximityAuraEffect:
 	.text       start:0x00005CDC end:0x000060D8
 
 SpawnSfxEmitter:
@@ -209,10 +209,10 @@ SpawnSfxEmitter:
 UpdateSfxEmitter:
 	.text       start:0x0000615C end:0x0000620C
 
-fn_11_620C:
+UpdateSfxEmitterTarget:
 	.text       start:0x0000620C end:0x000066B4
 
-fn_11_66B4:
+InitSfxEmitter:
 	.text       start:0x000066B4 end:0x0000687C
 
 SpawnEnemyFromParam:
@@ -221,10 +221,10 @@ SpawnEnemyFromParam:
 EnemyUpdateFromParam:
 	.text       start:0x000069FC end:0x00006A50
 
-fn_11_6A50:
+UpdateEnemyStrikeSequence:
 	.text       start:0x00006A50 end:0x000078E0
 
-fn_11_78E0:
+SetupEnemyStrikeTransform:
 	.text       start:0x000078E0 end:0x00007C40
 
 EnemyFromParamDraw:
@@ -237,22 +237,22 @@ SpawnEnemyA:
 EnemyUpdateA:
 	.text       start:0x00008028 end:0x000080B4
 
-fn_11_80B4:
+UpdateEnemyBehaviorA:
 	.text       start:0x000080B4 end:0x00008608
 
-fn_11_8608:
+SteerEnemyTowardsTarget:
 	.text       start:0x00008608 end:0x00008868
 
 EnemyDrawA:
 	.text       start:0x00008868 end:0x00008B44
 
-fn_11_8B44:
+SpawnEnemyDeathSequence:
 	.text       start:0x00008B44 end:0x00008CDC
 
 EnemyDeathSequenceA:
 	.text       start:0x00008CDC end:0x00008DC0
 
-fn_11_8DC0:
+SpawnChargingEnemyA:
 	.text       start:0x00008DC0 end:0x00008FB0
 
 EnemyUpdateCommonA:
@@ -264,19 +264,19 @@ EnemyStateMachineA:
 SpawnEnemyB:
 	.text       start:0x00009324 end:0x000093A8
 
-fn_11_93A8:
+SpawnChargingEnemyB:
 	.text       start:0x000093A8 end:0x00009754
 
 EnemyUpdateCommonB:
 	.text       start:0x00009754 end:0x000098AC
 
-fn_11_98AC:
+SpawnEnemyProjectileVolley:
 	.text       start:0x000098AC end:0x00009AB8
 
-fn_11_9AB8:
+UpdateEnemyCoreObject:
 	.text       start:0x00009AB8 end:0x0000A1C0
 
-fn_11_A1C0:
+UpdateOrbitingChild:
 	.text       start:0x0000A1C0 end:0x0000A39C
 
 SyncEnemyToParent:
@@ -285,16 +285,16 @@ SyncEnemyToParent:
 SpawnEnemyC:
 	.text       start:0x0000A474 end:0x0000A4F8
 
-fn_11_A4F8:
+InitEnemyC:
 	.text       start:0x0000A4F8 end:0x0000A75C
 
 EnemyUpdateC:
 	.text       start:0x0000A75C end:0x0000A8C4
 
-fn_11_A8C4:
+UpdateEnemyCAttack:
 	.text       start:0x0000A8C4 end:0x0000ABDC
 
-fn_11_ABDC:
+GetEnemyCSubObjectOffset:
 	.text       start:0x0000ABDC end:0x0000AFB8
 
 SwapBulletHandles:
@@ -357,7 +357,7 @@ UpdateColorProjectile:
 ColorProjectileDraw:
 	.text       start:0x0000CE14 end:0x0000D080
 
-fn_11_D080:
+SpawnDamageOverTimeProjectile:
 	.text       start:0x0000D080 end:0x0000D238
 
 ProjectileTrailDraw:
@@ -376,7 +376,7 @@ SpawnBarrageEmitter:
 BarrageUpdate:
 	.text       start:0x0000D90C end:0x0000DA14
 
-fn_11_DA14:
+UpdateBarrageEmitter:
 	.text       start:0x0000DA14 end:0x0000DE1C
 
 SpawnRingEmitter:
@@ -386,31 +386,31 @@ SpawnRingEmitter:
 RingUpdate:
 	.text       start:0x0000DFE8 end:0x0000E0EC
 
-fn_11_E0EC:
+UpdateRingEmitter:
 	.text       start:0x0000E0EC end:0x0000E468
 
-fn_11_E468:
+SelectRingSegmentTransform:
 	.text       start:0x0000E468 end:0x0000E708
 
 SpawnRingSegment:
 	.text       start:0x0000E708 end:0x0000E778
 
-fn_11_E778:
+InitRingSegment:
 	.text       start:0x0000E778 end:0x0000E978
 
-fn_11_E978:
+UpdateEffectSlotGroup:
 	.text       start:0x0000E978 end:0x0000EFDC
 
-fn_11_EFDC:
+DrawEffectSlotActor:
 	.text       start:0x0000EFDC end:0x0000F298
 
-fn_11_F298:
+UpdateEffectSlotTransform:
 	.text       start:0x0000F298 end:0x0000F504
 
-fn_11_F504:
+HandleSubObjectHit:
 	.text       start:0x0000F504 end:0x0000F6D4
 
-fn_11_F6D4:
+SetRingSegmentPosition:
 	.text       start:0x0000F6D4 end:0x0000F824
 
 SpawnSpecialAttack:
@@ -422,7 +422,7 @@ CaptureAttackParams:
 SpecialAttackUpdate:
 	.text       start:0x0000FA80 end:0x0000FB70
 
-fn_11_FB70:
+CheckSpecialAttackHits:
 	.text       start:0x0000FB70 end:0x00010644
 
 SpecialAttackDraw:
@@ -446,7 +446,7 @@ SpawnFallingObject:
 FallingObjectUpdate:
 	.text       start:0x00010FA8 end:0x00010FFC
 
-fn_11_10FFC:
+UpdateFallingObject:
 	.text       start:0x00010FFC end:0x0001147C
 
 FallingObjectDrawAlt:
@@ -461,10 +461,10 @@ InitObjectD:
 UpdateObjectD:
 	.text       start:0x000118BC end:0x00011AF0
 
-fn_11_11AF0:
+UpdateObjectDAttack:
 	.text       start:0x00011AF0 end:0x00012628
 
-fn_11_12628:
+UpdateObjectDState:
 	.text       start:0x00012628 end:0x00013070
 
 ObjectEDraw:
@@ -473,7 +473,7 @@ ObjectEDraw:
 ObjectETick:
 	.text       start:0x0001312C end:0x00013240
 
-fn_11_13240:
+UpdatePlayerAttack:
 	.text       start:0x00013240 end:0x00016180
 
 IsHandleCacheValid:
@@ -500,7 +500,7 @@ DrawPickupNode:
 UpdatePickupNode:
 	.text       start:0x000168E8 end:0x0001734C
 
-fn_11_1734C:
+ApplyEnemyDeathImpulse:
 	.text       start:0x0001734C end:0x0001761C
 
 TowardTarget:
@@ -509,10 +509,10 @@ TowardTarget:
 EmitMoveSound:
 	.text       start:0x00017720 end:0x00017758
 
-fn_11_17758:
+UpdatePlayerMovement:
 	.text       start:0x00017758 end:0x000185F4
 
-fn_11_185F4:
+MovePlayerObject:
 	.text       start:0x000185F4 end:0x00018D38
 
 InitObjectF:
@@ -533,7 +533,7 @@ FreeObjectFSound2:
 UpdateObjectF:
 	.text       start:0x00019988 end:0x0001A580
 
-fn_11_1A580:
+CheckObjectFHit:
 	.text       start:0x0001A580 end:0x0001A818
 
 RejectHitCallback:
@@ -551,7 +551,7 @@ DrawBarrierEffect:
 UpdateBarrierEffect:
 	.text       start:0x0001B164 end:0x0001B6D0
 
-fn_11_1B6D0:
+UpdateBarrierAction:
 	.text       start:0x0001B6D0 end:0x0001CBB8
 
 InitObjectG:
@@ -566,13 +566,13 @@ FreeObjectG:
 DrawObjectG:
 	.text       start:0x0001CE6C end:0x0001CEF8
 
-fn_11_1CEF8:
+UpdateObjectG:
 	.text       start:0x0001CEF8 end:0x0001D5A8
 
 DamageObjectG:
 	.text       start:0x0001D5A8 end:0x0001D6D0
 
-fn_11_1D6D0:
+UpdateObjectHTick:
 	.text       start:0x0001D6D0 end:0x0001E01C
 
 InitObjectH:
@@ -593,7 +593,7 @@ UpdateObjectH:
 AbsorbHitCallbackB:
 	.text       start:0x0001E9B0 end:0x0001EA9C
 
-fn_11_1EA9C:
+UpdateObjectITick:
 	.text       start:0x0001EA9C end:0x0001F390
 
 InitObjectI:
@@ -608,13 +608,13 @@ DrawObjectI:
 FreeObjectI:
 	.text       start:0x0001F6CC end:0x0001F6F0
 
-fn_11_1F6F0:
+UpdateObjectI:
 	.text       start:0x0001F6F0 end:0x0001FC00
 
 AbsorbHitCallbackC:
 	.text       start:0x0001FC00 end:0x0001FCEC
 
-fn_11_1FCEC:
+UpdateObjectJTick:
 	.text       start:0x0001FCEC end:0x00021364
 
 InitObjectJ:
@@ -632,10 +632,10 @@ FreeObjectJ:
 UpdateObjectJ:
 	.text       start:0x000217F4 end:0x00021EA0
 
-fn_11_21EA0:
+DamageObjectJ:
 	.text       start:0x00021EA0 end:0x00021FB0
 
-fn_11_21FB0:
+UpdateObjectKTick:
 	.text       start:0x00021FB0 end:0x000242B0
 
 InitObjectK:
@@ -656,7 +656,7 @@ UpdateObjectK:
 DamageObjectK:
 	.text       start:0x00024CD0 end:0x00024EC4
 
-fn_11_24EC4:
+UpdateBossSlotTick:
 	.text       start:0x00024EC4 end:0x00026644
 
 InitBossSlot:
@@ -674,13 +674,13 @@ DrawBossSlot:
 UpdateBossSlot:
 	.text       start:0x00026A44 end:0x00027130
 
-fn_11_27130:
+DamageBossSlot:
 	.text       start:0x00027130 end:0x00027304
 
-fn_11_27304:
+UpdateObjectLTick:
 	.text       start:0x00027304 end:0x0002920C
 
-fn_11_2920C:
+InitObjectL:
 	.text       start:0x0002920C end:0x00029430
 
 SpawnObjectL:
@@ -692,13 +692,13 @@ FreeObjectL:
 DrawObjectL:
 	.text       start:0x000294B4 end:0x00029540
 
-fn_11_29540:
+UpdateObjectL:
 	.text       start:0x00029540 end:0x00029BF0
 
-fn_11_29BF0:
+DamageObjectL:
 	.text       start:0x00029BF0 end:0x00029D40
 
-fn_11_29D40:
+UpdateObjectMTick:
 	.text       start:0x00029D40 end:0x0002A590
 
 InitObjectM:
@@ -725,7 +725,7 @@ CutsceneTimerTick:
 InitCutsceneObject:
 	.text       start:0x0002B370 end:0x0002B458
 
-fn_11_2B458:
+SpawnGlobalEffectFromCurve:
 	.text       start:0x0002B458 end:0x0002B5AC
 
 tu_11_2B5AC:
@@ -734,10 +734,10 @@ tu_11_2B5AC:
 CountSfxHits:
 	.text       start:0x0002B72C end:0x0002B780
 
-fn_11_2B780:
+UpdateSfxObject:
 	.text       start:0x0002B780 end:0x0002B964
 
-fn_11_2B964:
+ComputeM4BossChildRotation:
 	.text       start:0x0002B964 end:0x0002BF18
 
 IncrementSpawnCounter:
@@ -746,7 +746,7 @@ IncrementSpawnCounter:
 ShellDummyDraw:
 	.text       start:0x0002BF4C end:0x0002BFF4
 
-fn_11_2BFF4:
+SetupM4BossChildMatrix:
 	.text       start:0x0002BFF4 end:0x0002C114
 
 BossDamageCallback:
@@ -761,13 +761,13 @@ PlayBossAttackSfx:
 HideIfFlagSetA:
 	.text       start:0x0002C354 end:0x0002C394
 
-fn_11_2C394:
+UpdateM4BossChild:
 	.text       start:0x0002C394 end:0x0002D52C
 
-fn_11_2D52C:
+DamageM4Boss:
 	.text       start:0x0002D52C end:0x0002D680
 
-fn_11_2D680:
+FreeM4Boss:
 	.text       start:0x0002D680 end:0x0002D798
 
 M4BossDraw:
@@ -776,7 +776,7 @@ M4BossDraw:
 HideIfFlagSetB:
 	.text       start:0x0002DAC8 end:0x0002DB08
 
-fn_11_2DB08:
+UpdateM4Boss:
 	.text       start:0x0002DB08 end:0x0002FB50
 
 M4BossChild:
@@ -788,37 +788,37 @@ M4Boss:
 SpawnM4Boss:
 	.text       start:0x00030630 end:0x00030664
 
-fn_11_30664:
+SpawnM4BossController:
 	.text       start:0x00030664 end:0x000306D0
 
-fn_11_306D0:
+FreeM4BossController:
 	.text       start:0x000306D0 end:0x00030704
 
-fn_11_30704:
+UpdateM4BossController:
 	.text       start:0x00030704 end:0x00031198
 
-fn_11_31198:
+ResetSpawnNodeTable:
 	.text       start:0x00031198 end:0x00031560
 
-fn_11_31560:
+RefreshM4BossController:
 	.text       start:0x00031560 end:0x00031B1C
 
-fn_11_31B1C:
+UpdateM4BossControllerState:
 	.text       start:0x00031B1C end:0x00032010
 
-fn_11_32010:
+SpawnTimedSpawnObject:
 	.text       start:0x00032010 end:0x00032660
 
-fn_11_32660:
+SpawnTimedSpawnObjectB:
 	.text       start:0x00032660 end:0x00032938
 
-fn_11_32938:
+SpawnTimedEffectObject:
 	.text       start:0x00032938 end:0x00033588
 
-fn_11_33588:
+CheckBoundsEntry:
 	.text       start:0x00033588 end:0x00033854
 
-fn_11_33854:
+InitM4BossController:
 	.text       start:0x00033854 end:0x00033AC4
 
 UpdateTimedSpawn:
@@ -857,19 +857,19 @@ FindObjectByKey:
 GetObjectDataEntry:
 	.text       start:0x00034440 end:0x00034498
 
-fn_11_34498:
+ClearM4BossNodes:
 	.text       start:0x00034498 end:0x000346C0
 
 IsSpecialObjectId:
 	.text       start:0x000346C0 end:0x00034784
 
-fn_11_34784:
+SetupM4BossGroup:
 	.text       start:0x00034784 end:0x00034918
 
 GetPlayerTransform:
 	.text       start:0x00034918 end:0x0003499C
 
-fn_11_3499C:
+ApplyM4BossGroupPositions:
 	.text       start:0x0003499C end:0x00034BCC
 
 CheckProximityId:
@@ -881,13 +881,13 @@ GetObjectStateValue:
 SetMasterVolume:
 	.text       start:0x00034C88 end:0x00034CD4
 
-fn_11_34CD4:
+FindM4BossGroupEntry:
 	.text       start:0x00034CD4 end:0x00034FD4
 
-fn_11_34FD4:
+ResetM4BossGroup:
 	.text       start:0x00034FD4 end:0x00035104
 
-fn_11_35104:
+UpdateM4BossGroupSpline:
 	.text       start:0x00035104 end:0x00035280
 
 GetTableValueByKey:
@@ -914,31 +914,31 @@ SumTableEntryCounts:
 SumTableEntryCosts:
 	.text       start:0x00035530 end:0x000355CC
 
-fn_11_355CC:
+UpdateM4BossPaletteGroup:
 	.text       start:0x000355CC end:0x0003569C
 
-fn_11_3569C:
+AdvanceM4BossGroup:
 	.text       start:0x0003569C end:0x00035784
 
 AdjustObjectCounter:
 	.text       start:0x00035784 end:0x00035898
 
-fn_11_35898:
+ComputeM4BossSpawnPosition:
 	.text       start:0x00035898 end:0x00035BA4
 
-fn_11_35BA4:
+SetTableEntryFlags:
 	.text       start:0x00035BA4 end:0x00035C78
 
-fn_11_35C78:
+ComputeSpreadPosition:
 	.text       start:0x00035C78 end:0x00035DFC
 
 SetPositionFromIndex:
 	.text       start:0x00035DFC end:0x00035E6C
 
-fn_11_35E6C:
+SpawnTimedEffectFromEntry:
 	.text       start:0x00035E6C end:0x0003607C
 
-fn_11_3607C:
+SpawnScenarioChildObject:
 	.text       start:0x0003607C end:0x00036FC8
 
 NoOpStub_36FC8:
@@ -962,7 +962,7 @@ FadeStateB:
 FadeStateC:
 	.text       start:0x0003731C end:0x000373D8
 
-fn_11_373D8:
+UpdateEffectFadeC:
 	.text       start:0x000373D8 end:0x000374E8
 
 FadeStateA_2:
@@ -971,40 +971,40 @@ FadeStateA_2:
 FadeStateD:
 	.text       start:0x0003755C end:0x00037618
 
-fn_11_37618:
+UpdateEffectFadeB:
 	.text       start:0x00037618 end:0x00037854
 
-fn_11_37854:
+UpdateEffectFadeA:
 	.text       start:0x00037854 end:0x00037964
 
-fn_11_37964:
+UpdateEffectEmitterA:
 	.text       start:0x00037964 end:0x00037C60
 
-fn_11_37C60:
+UpdateEffectEmitterB:
 	.text       start:0x00037C60 end:0x00037DD0
 
-fn_11_37DD0:
+UpdateEffectEmitterC:
 	.text       start:0x00037DD0 end:0x000381A0
 
-fn_11_381A0:
+SetupEffectFade:
 	.text       start:0x000381A0 end:0x0003846C
 
-fn_11_3846C:
+SpawnScenarioPropChildren:
 	.text       start:0x0003846C end:0x00038B5C
 
 MeasureSplineLength:
 	.text       start:0x00038B5C end:0x00038B9C
 
-fn_11_38B9C:
+GetObjectParamInt:
 	.text       start:0x00038B9C end:0x00038D38
 
-fn_11_38D38:
+GetObjectParamFloat:
 	.text       start:0x00038D38 end:0x00038F14
 
-fn_11_38F14:
+SpawnSubObjectFromPosition:
 	.text       start:0x00038F14 end:0x0003901C
 
-fn_11_3901C:
+UpdateEntrySubObject:
 	.text       start:0x0003901C end:0x000391B4
 
 SpawnTimedSfxObject:
@@ -1014,7 +1014,7 @@ SpawnTimedSfxObject:
 NoOpStub_392BC:
 	.text       start:0x000392BC end:0x000392C0
 
-fn_11_392C0:
+UpdateTimedSfxObject:
 	.text       start:0x000392C0 end:0x000393E4
 
 SpawnGlobalEffect:
@@ -1029,19 +1029,19 @@ DespawnOnStageFlag:
 DespawnIfBossActive:
 	.text       start:0x00039508 end:0x00039544
 
-fn_11_39544:
+CleanupBattleObjects:
 	.text       start:0x00039544 end:0x00039D5C
 
 ResetBattleState:
 	.text       start:0x00039D5C end:0x00039E18
 
-fn_11_39E18:
+SetupBattleState:
 	.text       start:0x00039E18 end:0x0003A0F0
 
 ComputeAngleBetween:
 	.text       start:0x0003A0F0 end:0x0003A150
 
-fn_11_3A150:
+ComputePitchYawFromEntry:
 	.text       start:0x0003A150 end:0x0003A2A8
 
 SetDrawColorFromEntry:
@@ -1050,20 +1050,20 @@ SetDrawColorFromEntry:
 InterpolateTransform:
 	.text       start:0x0003A300 end:0x0003A398
 
-fn_11_3A398:
+ComputeRandomScatterPosition:
 	.text       start:0x0003A398 end:0x0003A530
 
 JitterPosition:
 	.text       start:0x0003A530 end:0x0003A658
 	.rodata     start:0x00001588 end:0x00001590
 
-fn_11_3A658:
+SpawnTypedHitEffect:
 	.text       start:0x0003A658 end:0x0003A85C
 
 CountActiveEntries:
 	.text       start:0x0003A85C end:0x0003A8B0
 
-fn_11_3A8B0:
+SelectProjectileEntry:
 	.text       start:0x0003A8B0 end:0x0003AA60
 
 SelectEntryByIndex:
@@ -1075,25 +1075,25 @@ SpawnEntrySubObjects:
 SpawnHitSpark:
 	.text       start:0x0003AD28 end:0x0003AE0C
 
-fn_11_3AE0C:
+SetupProjectileFromEntry:
 	.text       start:0x0003AE0C end:0x0003B23C
 
 PlayHitSoundById:
 	.text       start:0x0003B23C end:0x0003B2EC
 
-fn_11_3B2EC:
+UpdateProjectileEffect:
 	.text       start:0x0003B2EC end:0x0003B674
 
 KillCheckAndDespawn:
 	.text       start:0x0003B674 end:0x0003B74C
 
-fn_11_3B74C:
+SpawnImpactEffect:
 	.text       start:0x0003B74C end:0x0003BB18
 
-fn_11_3BB18:
+SpawnImpactEffectB:
 	.text       start:0x0003BB18 end:0x0003BD3C
 
-fn_11_3BD3C:
+UpdateObjectLifeState:
 	.text       start:0x0003BD3C end:0x0003BF48
 
 DamageAndKnockback:
@@ -1123,7 +1123,7 @@ UpdateSpringMotion:
 InitSpringMotion:
 	.text       start:0x0003C504 end:0x0003C64C
 
-fn_11_3C64C:
+FindNearestEntryIndex:
 	.text       start:0x0003C64C end:0x0003C7F8
 
 SetRotationFromAngle:
@@ -1139,10 +1139,10 @@ SamplePositionCurve:
 	.text       start:0x0003C9B4 end:0x0003CB28
 	.data       start:0x000019D8 end:0x000019F4
 
-fn_11_3CB28:
+FindNextPathPoint:
 	.text       start:0x0003CB28 end:0x0003D478
 
-fn_11_3D478:
+SpawnPickupFromEntry:
 	.text       start:0x0003D478 end:0x0003D610
 
 GetEffectIdFromEntry:
@@ -1160,14 +1160,14 @@ GetObjectTypeId:
 InitEffectFromEntry:
 	.text       start:0x0003D8F8 end:0x0003D9D8
 
-fn_11_3D9D8:
+SpawnEffectAtPositionA:
 	.text       start:0x0003D9D8 end:0x0003DC0C
 
 InitEffectFromEntryAlt:
 	.text       start:0x0003DC0C end:0x0003DE30
 	.data       start:0x00001A10 end:0x00001A2C
 
-fn_11_3DE30:
+SpawnEffectAtPositionB:
 	.text       start:0x0003DE30 end:0x0003E04C
 
 DrawModelInstance:
@@ -1197,22 +1197,22 @@ BeginEffectRender:
 InitEffectFromEntryB:
 	.text       start:0x0003E5E8 end:0x0003E684
 
-fn_11_3E684:
+SpawnQueuedEffect:
 	.text       start:0x0003E684 end:0x0003E884
 
 FlushQueuedEffect:
 	.text       start:0x0003E884 end:0x0003E944
 
-fn_11_3E944:
+DispatchObjectSpawnRequest:
 	.text       start:0x0003E944 end:0x0003EDB4
 
-fn_11_3EDB4:
+UpdateEffectSpawner:
 	.text       start:0x0003EDB4 end:0x0003F3F4
 
-fn_11_3F3F4:
+UpdateSpawnConditionObject:
 	.text       start:0x0003F3F4 end:0x0003F5FC
 
-fn_11_3F5FC:
+SpawnTableDamageEffect:
 	.text       start:0x0003F5FC end:0x0003FA40
 
 SpawnTableObject:
@@ -1239,7 +1239,7 @@ FadeoutAfterDelay:
 BeginFadeIn:
 	.text       start:0x0003FED4 end:0x0003FF50
 
-fn_11_3FF50:
+UpdateTriggerUnit:
 	.text       start:0x0003FF50 end:0x00040180
 
 ContinueFadeIn:
@@ -1257,7 +1257,7 @@ NoOpStub_40250:
 NoOpStub_40254:
 	.text       start:0x00040254 end:0x00040258
 
-fn_11_40258:
+UpdateTerminalObject:
 	.text       start:0x00040258 end:0x000408D8
 
 InitProjectileState:
@@ -1308,7 +1308,7 @@ MoveProjectileStepAlt:
 InitDelayEntryAlt:
 	.text       start:0x00040DB0 end:0x00040DE4
 
-fn_11_40DE4:
+UpdateHomingPickupMovement:
 	.text       start:0x00040DE4 end:0x00041168
 
 MoveAlongPath:

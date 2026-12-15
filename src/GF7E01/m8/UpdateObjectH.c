@@ -5,9 +5,9 @@
 typedef f32 A16[4] __attribute__((aligned(16)));
 typedef struct { u32 a; u32 b; u32 c; } W3;
 
-extern void fn_11_3607C(u32, s32, void *, void *, s32);
-extern void fn_11_3B74C(void *, u32);
-extern s32 fn_11_3BD3C(void *, u32);
+extern void SpawnScenarioChildObject(u32, s32, void *, void *, s32);
+extern void SpawnImpactEffect(void *, u32);
+extern s32 UpdateObjectLifeState(void *, u32);
 extern void UpdateSpringMotion(void *, void *);
 extern void *GetEffectIdFromEntry(u32);
 extern f32 RotateTowardTarget(u8 *, u8 *, void *);
@@ -33,7 +33,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_FD4;
 __declspec(section ".data") extern f32 lbl_11_rodata_FD8;
 __declspec(section ".data") extern const f32 lbl_11_rodata_FE4;
 __declspec(section ".data") extern f32 lbl_11_rodata_FFC;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 void UpdateObjectH(u8 *arg0) {
     f32 vD[16] __attribute__((aligned(16)));
@@ -66,7 +66,7 @@ void UpdateObjectH(u8 *arg0) {
     }
     fn_8001FDE0(arg0);
     UpdateSpringMotion(arg0, arg0 + 0x1F0);
-    M2C_FIELD(arg0, f32 *, 0x144) = (f32) (M2C_FIELD(arg0, f32 *, 0x144) - (lbl_11_rodata_101C * lbl_80385B08 * lbl_80385B08));
+    M2C_FIELD(arg0, f32 *, 0x144) = (f32) (M2C_FIELD(arg0, f32 *, 0x144) - (lbl_11_rodata_101C * FrameDeltaTime * FrameDeltaTime));
     M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x144));
     M2C_FIELD(arg0, f32 *, 0x80) = (f32) (M2C_FIELD(arg0, f32 *, 0x80) + M2C_FIELD(arg0, f32 *, 0x140));
     temp_f2 = M2C_FIELD(arg0, f32 *, 0x88);
@@ -114,7 +114,7 @@ void UpdateObjectH(u8 *arg0) {
     if (!(M2C_FIELD(arg0, u16 *, 0x122) & 0x80)) {
         flag = 1;
     }
-    fn_800CC4C0(arg0 + 0x3B4, (s32) arg0, vA, (f32) (M2C_FIELD(arg0, f32 *, 0x184) / lbl_80385B08), lbl_11_rodata_FD8, (s32) r29val, (s32) flag, ((s32)0), ((s32)0));
+    fn_800CC4C0(arg0 + 0x3B4, (s32) arg0, vA, (f32) (M2C_FIELD(arg0, f32 *, 0x184) / FrameDeltaTime), lbl_11_rodata_FD8, (s32) r29val, (s32) flag, ((s32)0), ((s32)0));
     temp_f0 = M2C_FIELD(arg0, f32 *, 0x184);
     if (temp_f0 > lbl_11_rodata_FD4) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x3B0) == -1) {
@@ -134,7 +134,7 @@ void UpdateObjectH(u8 *arg0) {
         temp_f2_3 = M2C_FIELD(arg0, f32 *, 0x13C);
         phi_f1 = lbl_11_rodata_FD4;
         if (temp_f2_3 > lbl_11_rodata_FD4) {
-            M2C_FIELD(arg0, f32 *, 0x13C) = (f32) (temp_f2_3 - lbl_80385B08);
+            M2C_FIELD(arg0, f32 *, 0x13C) = (f32) (temp_f2_3 - FrameDeltaTime);
             if (M2C_FIELD(arg0, f32 *, 0x13C) < lbl_11_rodata_FD4) {
                 M2C_FIELD(arg0, f32 *, 0x13C) = (f32) lbl_11_rodata_FD4;
             }
@@ -159,21 +159,21 @@ void UpdateObjectH(u8 *arg0) {
         fn_80094654(arg0 + 0x18C, lbl_11_rodata_FD8);
     }
     if (M2C_FIELD(arg0, s16 *, 0xDE) <= 0) {
-        fn_11_3607C(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+        SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
         M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
-        fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
+        SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
         RemoveObjectChildren(ObjectArena, (s32) arg0);
         fn_8003CFD0(ObjectArena, (s32) arg0);
         return;
     }
-    if (fn_11_3BD3C(arg0, M2C_FIELD(arg0, s32 *, 0x11C)) < 0) {
-        fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
+    if (UpdateObjectLifeState(arg0, M2C_FIELD(arg0, s32 *, 0x11C)) < 0) {
+        SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
         RemoveObjectChildren(ObjectArena, (s32) arg0);
         fn_8003CFD0(ObjectArena, (s32) arg0);
         return;
     }
     if (M2C_FIELD(arg0, f32 *, 0x84) < lbl_11_rodata_1024) {
-        fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
+        SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x11C));
         RemoveObjectChildren(ObjectArena, (s32) arg0);
         fn_8003CFD0(ObjectArena, (s32) arg0);
     }

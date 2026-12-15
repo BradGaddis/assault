@@ -1,7 +1,7 @@
 #include "dolphin/types.h"
 #include "main/game_object.h"
 
-extern f32 fn_11_38D38(s32, s32);
+extern f32 GetObjectParamFloat(s32, s32);
 extern s32 GetTableValueForObject(s32);
 extern u32 GetTableValueForObjectB(s32);
 extern void SetObjectIdFromParam(void *, s32, u32);
@@ -14,7 +14,7 @@ extern void fn_80127D0C(void *, void *, void *);
 extern void fn_801278A0(u32);
 extern s32 fn_80015AB8(s32);
 extern void fn_8003D75C(void *);
-extern void fn_11_21FB0(void);
+extern void UpdateObjectKTick(void);
 extern void FreeObjectK(void);
 extern void DrawObjectK(void);
 extern void UpdateObjectK(void);
@@ -60,8 +60,8 @@ void InitObjectK(u8 *a, s32 x) {
     *(s32 *)(a + 0x1B4) = 0;
     *(s32 *)(a + 0x1B0) = 0;
     SetObjectIdFromParam(a, *(s32 *)(a + 0x128), r5);
-    *(s32 *)(a + 0x1C0) = (s32)(lbl_11_rodata_1144 * fn_11_38D38(*(s32 *)(a + 0x128), 0xC) / lbl_11_rodata_1148);
-    *(s32 *)(a + 0x1C4) = (s32)(lbl_11_rodata_1144 * fn_11_38D38(*(s32 *)(a + 0x128), 0xB) / lbl_11_rodata_1148);
+    *(s32 *)(a + 0x1C0) = (s32)(lbl_11_rodata_1144 * GetObjectParamFloat(*(s32 *)(a + 0x128), 0xC) / lbl_11_rodata_1148);
+    *(s32 *)(a + 0x1C4) = (s32)(lbl_11_rodata_1144 * GetObjectParamFloat(*(s32 *)(a + 0x128), 0xB) / lbl_11_rodata_1148);
     f1v = lbl_11_rodata_1134;
     *(f32 *)(a + 0x1C8) = f1v;
     *(s16 *)(a + 0x12E) = 0;
@@ -73,7 +73,7 @@ void InitObjectK(u8 *a, s32 x) {
     *(u16 *)(a + 6) = *(u16 *)(a + 6) | 1;
     *(u16 *)(a + 6) = *(u16 *)(a + 6) & 0xFFFFFFFD;
     *(s8 *)(a + 4) = 4;
-    fn_80127D0C(a + 0x100, a, fn_11_21FB0);
+    fn_80127D0C(a + 0x100, a, UpdateObjectKTick);
     fn_801278A0(*(u32 *)(a + 0x100));
     *(s8 *)(a + 0xAC) = 2;
     *(s32 *)(a + 0x94) = fn_80015AB8(3);

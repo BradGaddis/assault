@@ -18,7 +18,7 @@ extern void fn_8015D25C(void *);
 extern void fn_80127D0C(void *, void *, void *, u32);
 extern void fn_801278A0(u32);
 extern u32 fn_80015AB8(s32);
-extern void fn_11_17758(void);
+extern void UpdatePlayerMovement(void);
 extern void DrawObjectF(void);
 extern void FreeObjectFSounds(void);
 extern void FreeObjectFSound2(void);
@@ -105,7 +105,7 @@ void InitObjectF(u8 *arg0, s32 arg1) {
     tempt = M2C_FIELD(arg0, u16 *, 6) & 0xFFFFFFFD;
     M2C_FIELD(arg0, u16 *, 6) = tempt;
     M2C_FIELD(arg0, s8 *, 4) = 4;
-    fn_80127D0C(arg0 + 0x100, arg0, (void *) &fn_11_17758, tempt);
+    fn_80127D0C(arg0 + 0x100, arg0, (void *) &UpdatePlayerMovement, tempt);
     fn_801278A0(M2C_FIELD(arg0, u32 *, 0x100));
     v = *(Vec *) &lbl_11_rodata_D94;
     M2C_FIELD(arg0, f32 *, 0x9C) = v.x;

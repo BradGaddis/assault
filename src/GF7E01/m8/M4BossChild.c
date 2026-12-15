@@ -8,7 +8,7 @@ extern void BossDamageCallback();
 extern void NoOpStub_2C22C();
 extern void PlayBossAttackSfx();
 extern void HideIfFlagSetA();
-extern void fn_11_2C394();
+extern void UpdateM4BossChild();
 
 extern void fn_8002010C(void *a, s32 b, s32 c);
 extern void fn_8001F4C0(void *a, s32 b);
@@ -27,7 +27,7 @@ u8 *M4BossChild(s16 arg0, s32 arg1, void *arg2, void *arg3) {
         *(u16 *) (p + 0xC8) = *(u16 *) (p + 0xC8) | 0x8000;
         fn_8001F4C0(p, 0x14);
         *(s16 *) (p + 0xE4) = 0;
-        *(u8 **) (p + 0x20) = (u8 *) &fn_11_2C394;
+        *(u8 **) (p + 0x20) = (u8 *) &UpdateM4BossChild;
         *(u8 **) (p + 0x24) = (u8 *) &HideIfFlagSetA;
         *(u16 *) (p + 6) = *(u16 *) (p + 6) | 1;
         *(u8 **) (p + 0x2C) = (u8 *) &PlayBossAttackSfx;

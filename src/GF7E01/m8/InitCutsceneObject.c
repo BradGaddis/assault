@@ -6,7 +6,7 @@ extern u8 lbl_11_data_10E8[];
 extern f32 lbl_11_bss_60[];
 extern void fn_80040C8C(void *, void *, f32, s32);
 extern void CutsceneTimerTick(void);
-extern void fn_8003E878(s32);
+extern void SetPlayerObjectVisible(s32);
 extern void fn_8001CF98(void);
 
 void InitCutsceneObject(u8 *self) {
@@ -36,6 +36,6 @@ void InitCutsceneObject(u8 *self) {
     *(f32 *)(self + 0x12C) = lbl_11_rodata_1314[0];
     *(f32 *)(self + 0x60) = lbl_11_rodata_1314[0];
     *(f32 *)(self + 0x200) = lbl_11_bss_60[8];
-    fn_8003E878(0x10);
+    SetPlayerObjectVisible(0x10);
     fn_8001CF98();
 }

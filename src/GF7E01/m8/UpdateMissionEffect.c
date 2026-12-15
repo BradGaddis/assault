@@ -26,8 +26,8 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_6E4[];
 __declspec(section ".data") extern const f32 lbl_11_rodata_6E8[];
 __declspec(section ".data") extern const f64 lbl_11_rodata_6F0[];
 extern M2C_UNK ScenarioState;
-extern volatile s32 lbl_80385AF4;
-extern volatile f32 lbl_80385B08;
+extern volatile s32 FrameRate;
+extern volatile f32 FrameDeltaTime;
 
 asm void UpdateMissionEffect(u8 *arg0)
 {
@@ -89,9 +89,9 @@ asm void UpdateMissionEffect(u8 *arg0)
     lha r5, 0xde(r29)
     cmpwi r5, 0x0
     ble @3
-    lis r3, lbl_80385AF4@ha
+    lis r3, FrameRate@ha
     li r4, 0x78
-    lwz r0, lbl_80385AF4@l(r3)
+    lwz r0, FrameRate@l(r3)
     divw r0, r4, r0
     add r0, r5, r0
     sth r0, 0xde(r29)
@@ -108,10 +108,10 @@ asm void UpdateMissionEffect(u8 *arg0)
 @2:
     cmpwi r3, 0x2
     bne @5
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     lis r3, lbl_11_rodata_6C8@ha
     lfs f2, 0x164(r29)
-    lfs f1, lbl_80385B08@l(r4)
+    lfs f1, FrameDeltaTime@l(r4)
     lfs f0, lbl_11_rodata_6C8@l(r3)
     fsubs f1, f2, f1
     stfs f1, 0x164(r29)
@@ -163,9 +163,9 @@ asm void UpdateMissionEffect(u8 *arg0)
     bl fn_8003CFD0
     b @8
 @5:
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     lfs f1, 0x100(r29)
-    lfsu f0, lbl_80385B08@l(r4)
+    lfsu f0, FrameDeltaTime@l(r4)
     lis r3, lbl_11_rodata_6C8@ha
     lfs f2, lbl_11_rodata_6C8@l(r3)
     fsubs f0, f1, f0
@@ -202,9 +202,9 @@ asm void UpdateMissionEffect(u8 *arg0)
     stfs f0, 0x104(r29)
 @10:
     lis r3, lbl_11_rodata_6E8@ha
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     addi r5, r3, lbl_11_rodata_6E8@l
-    lfs f2, lbl_80385B08@l(r4)
+    lfs f2, FrameDeltaTime@l(r4)
     lfs f3, 0x0(r5)
     lis r3, lbl_11_rodata_6D8@ha
     lfs f0, 0x114(r29)
@@ -216,9 +216,9 @@ asm void UpdateMissionEffect(u8 *arg0)
     stfs f0, 0x114(r29)
     bl fn_8015E8DC
     lfs f1, 0x110(r29)
-    lis r3, lbl_80385B08@ha
+    lis r3, FrameDeltaTime@ha
     lfs f0, 0x20(r1)
-    addi r5, r3, lbl_80385B08@l
+    addi r5, r3, FrameDeltaTime@l
     addi r3, r1, 0x20
     addi r4, r29, 0x110
     fsubs f0, f1, f0

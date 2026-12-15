@@ -2,7 +2,7 @@
 
 extern u8 *lbl_80386450;
 extern void fn_801268AC(void *, void *, void *, s32);
-extern void fn_11_3A398(void *, f32, f32, void *);
+extern void ComputeRandomScatterPosition(void *, f32, f32, void *);
 
 s32 SetRotationFromAngle(u8 *a, void *b) {
     u8 buf[0x20] __attribute__((aligned(16)));
@@ -19,6 +19,6 @@ s32 SetRotationFromAngle(u8 *a, void *b) {
             fn_801268AC(buf + 0x10, buf + 0x4, buf, v);
         }
     }
-    fn_11_3A398(buf + 0x10, *(f32 *)(buf + 0x4), *(f32 *)(buf + 0x0), b);
+    ComputeRandomScatterPosition(buf + 0x10, *(f32 *)(buf + 0x4), *(f32 *)(buf + 0x0), b);
     return 0;
 }

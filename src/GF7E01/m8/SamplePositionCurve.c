@@ -6,7 +6,7 @@ extern void fn_801269FC(s32);
 extern void SetPositionFromIndex(void *, s32);
 extern void fn_801268AC(void *, f32 *, f32 *, s32);
 extern void JitterPosition(void *, void *, f32, f32);
-extern void fn_11_3CB28(void *, void *);
+extern void FindNextPathPoint(void *, void *);
 extern u8 *lbl_80386450;
 
 s32 SamplePositionCurve(u8 *a0, u8 *a1) {
@@ -39,7 +39,7 @@ s32 SamplePositionCurve(u8 *a0, u8 *a1) {
         *(f32 *)(a1 + 0x4) = *(f32 *)(a1 + 0x4) + y;
         break;
     case 3:
-        fn_11_3CB28(a0, a1);
+        FindNextPathPoint(a0, a1);
         break;
     case 5:
         *(f32 *)(a1 + 0x0) = *(f32 *)(lbl_80386450 + 0x6F0);

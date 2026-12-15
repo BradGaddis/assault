@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK fn_11_3607C();  /* extern */
-extern f32 fn_11_38D38();                      /* extern */
-extern M2C_UNK fn_11_3B74C();                   /* extern */
-extern s32 fn_11_3BD3C();                       /* extern */
+extern M2C_UNK SpawnScenarioChildObject();  /* extern */
+extern f32 GetObjectParamFloat();                      /* extern */
+extern M2C_UNK SpawnImpactEffect();                   /* extern */
+extern s32 UpdateObjectLifeState();                       /* extern */
 extern M2C_UNK UpdateSpringMotion();                /* extern */
-extern M2C_UNK fn_11_3D478();   /* extern */
+extern M2C_UNK SpawnPickupFromEntry();   /* extern */
 extern s32 GetEffectIdFromEntry();                               /* extern */
 extern M2C_UNK RotateTowardTarget();      /* extern */
 extern s32 StepAngleToward();                     /* extern */
@@ -41,7 +41,7 @@ __declspec(section ".data") extern f32 lbl_11_rodata_D50;
 __declspec(section ".data") extern f32 lbl_11_rodata_D54;
 extern f32 lbl_80385AF8;
 extern s32 lbl_80385AFC;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 void UpdatePickupNode(u8 *arg0) {
     u8 sp_frame[0x80] __attribute__((aligned(16)));
@@ -126,20 +126,20 @@ void UpdatePickupNode(u8 *arg0) {
         if ((u32) M2C_FIELD(arg0, u32 *, 0x104) == 0xEU) {
             if (((s32) M2C_FIELD(arg0, s32 *, 0x94) != (s32) M2C_FIELD(arg0, s32 *, 0x124)) && (M2C_FIELD(arg0, u16 *, 0x12E) & 2)) {
                 if (lbl_11_rodata_CF4 == M2C_FIELD(arg0, f32 *, 0x120)) {
-                    var_r30 = (s32) (((lbl_11_rodata_CD0 * fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) / lbl_80385AF8);
+                    var_r30 = (s32) (((lbl_11_rodata_CD0 * GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) / lbl_80385AF8);
                 } else {
-                    var_r30 = (s32) ((((lbl_11_rodata_CD0 * fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) * lbl_11_rodata_D48) / lbl_80385AF8);
+                    var_r30 = (s32) ((((lbl_11_rodata_CD0 * GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) * lbl_11_rodata_D48) / lbl_80385AF8);
                 }
             }
         } else {
             if ((s32) M2C_FIELD(arg0, s32 *, 0x94) != (s32) M2C_FIELD(arg0, s32 *, 0x124)) {
-                var_r30 = (s32) (((lbl_11_rodata_CD0 * fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) / lbl_80385AF8);
+                var_r30 = (s32) (((lbl_11_rodata_CD0 * GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 9)) / lbl_11_rodata_CD4) / lbl_80385AF8);
             }
             if (((lbl_11_rodata_CBC != M2C_FIELD(arg0, f32 *, 0x1A0)) || (lbl_11_rodata_CBC != M2C_FIELD(arg0, f32 *, 0x1A8))) && !(M2C_FIELD(arg0, u16 *, 0x12E) & 8)) {
-                var_f31 = fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 5);
+                var_f31 = GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 5);
             }
         }
-        fn_11_3D478(M2C_FIELD(arg0, s16 *, 0xF4), M2C_FIELD(arg0, u32 *, 0x210), var_r30, 0, var_f31);
+        SpawnPickupFromEntry(M2C_FIELD(arg0, s16 *, 0xF4), M2C_FIELD(arg0, u32 *, 0x210), var_r30, 0, var_f31);
     }
     if ((u16) M2C_FIELD(arg0, u16 *, 0x158) != 0) {
         if ((u32) M2C_FIELD(arg0, u32 *, 0x104) != 0x10U) {
@@ -155,7 +155,7 @@ void UpdatePickupNode(u8 *arg0) {
         }
         temp_f2 = M2C_FIELD(arg0, f32 *, 0x1DC);
         if (temp_f2 > lbl_11_rodata_CBC) {
-            M2C_FIELD(arg0, f32 *, 0x1DC) = (f32) (temp_f2 - lbl_80385B08);
+            M2C_FIELD(arg0, f32 *, 0x1DC) = (f32) (temp_f2 - FrameDeltaTime);
             if (M2C_FIELD(arg0, f32 *, 0x1DC) < lbl_11_rodata_CBC) {
                 M2C_FIELD(arg0, f32 *, 0x1DC) = (f32) lbl_11_rodata_CBC;
             }
@@ -176,7 +176,7 @@ void UpdatePickupNode(u8 *arg0) {
         }
     }
     if (!(M2C_FIELD(arg0, u16 *, 0x12E) & 4)) {
-        temp_f5 = lbl_11_rodata_D4C * lbl_80385B08 * lbl_80385B08;
+        temp_f5 = lbl_11_rodata_D4C * FrameDeltaTime * FrameDeltaTime;
         M2C_FIELD(arg0, f32 *, 0x1A4) = (f32) (M2C_FIELD(arg0, f32 *, 0x1A4) - temp_f5);
         M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x1A4));
         M2C_FIELD(arg0, f32 *, 0x80) = (f32) (M2C_FIELD(arg0, f32 *, 0x80) + M2C_FIELD(arg0, f32 *, 0x1A0));
@@ -272,7 +272,7 @@ void UpdatePickupNode(u8 *arg0) {
         fn_800CC4C0(temp_r29_2 + 0xC, arg0, &arg_sp30, arg_spB6, temp_r28, 0, 1, temp_f31, lbl_11_rodata_CC0);
     }
     if ((u32) (M2C_FIELD(arg0, s32 *, 0x100) & 7) == (u32) (fn_801272A4() & 7)) {
-        fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 3);
+        GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 3);
         M2C_FIELD(arg0, f32 *, 0x1BC) = GetVisibleTargetDistance(arg0 + 0x80, arg0 + 0x90, M2C_FIELD(arg0, s32 *, 0x1C0), M2C_FIELD(arg0, s32 *, 0x1C4));
     }
     M2C_FIELD(arg0, u16 *, 0x12E) = (u16) (M2C_FIELD(arg0, u16 *, 0x12E) & 0xFFFFFDFF);
@@ -287,9 +287,9 @@ void UpdatePickupNode(u8 *arg0) {
                 M2C_FIELD(arg0, u16 *, 0x12E) = (u16) (temp_r3_2 | 4);
                 temp_r4 = M2C_FIELD(arg0, s16 *, 0xF4);
                 if (((temp_r4 == 0x2C) || (temp_r4 == 0x2D)) && (M2C_FIELD(arg0, u16 *, 0x12E) & 0x40)) {
-                    fn_11_3607C(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 1);
+                    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 1);
                 } else {
-                    fn_11_3607C(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 0);
+                    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), arg0 + 0x80, arg0 + 0x90, 0);
                 }
                 M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
             }
@@ -300,19 +300,19 @@ void UpdatePickupNode(u8 *arg0) {
             M2C_FIELD(arg0, s32 *, 0x1B8) = 0;
             M2C_FIELD(arg0, s32 *, 0x1B4) = 0;
             M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-            fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+            SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
             RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
             fn_8003CFD0((u32) ObjectArena, (u32) arg0);
         }
     } else {
-        if (fn_11_3BD3C(arg0, M2C_FIELD(arg0, s32 *, 0x128)) < 0) {
-            fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+        if (UpdateObjectLifeState(arg0, M2C_FIELD(arg0, s32 *, 0x128)) < 0) {
+            SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
             RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
             fn_8003CFD0((u32) ObjectArena, (u32) arg0);
             return;
         }
         if (M2C_FIELD(arg0, f32 *, 0x84) < lbl_11_rodata_D54) {
-            fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+            SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
             RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
             fn_8003CFD0((u32) ObjectArena, (u32) arg0);
         }

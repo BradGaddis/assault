@@ -2,13 +2,13 @@
 
 typedef f32 A16[4] __attribute__((aligned(16)));
 
-extern void fn_11_35E6C(void *, void *);
+extern void SpawnTimedEffectFromEntry(void *, void *);
 extern void fn_801269FC(s32, void *);
 extern void SetPositionFromIndex(void *, s32);
 extern void fn_801268AC(void *, f32 *, f32 *, s32);
 extern void JitterPosition(void *, void *, f32, f32);
-extern void fn_11_3CB28(void *, void *);
-extern void fn_11_3E944(void *, void *, s32, s32, void *, void *, s32);
+extern void FindNextPathPoint(void *, void *);
+extern void DispatchObjectSpawnRequest(void *, void *, s32, s32, void *, void *, s32);
 extern u8 *lbl_80386450;
 extern u8 lbl_802A2B50[];
 
@@ -22,7 +22,7 @@ void InitEffectFromEntryAlt(u8 *a0, u8 *a1, u8 *a2, s32 a3) {
     u32 *p;
     s16 t;
 
-    fn_11_35E6C(a1, a2);
+    SpawnTimedEffectFromEntry(a1, a2);
     *(s16 *)(a1 + 0x8) = *(s16 *)(a2 + 0x4);
     *(s16 *)(a1 + 0xA) = a3;
     np = (u32 *)(a1 + (*(u32 *)(a2 + 0x1C) << 5));
@@ -53,7 +53,7 @@ void InitEffectFromEntryAlt(u8 *a0, u8 *a1, u8 *a2, s32 a3) {
             *(f32 *)(out + 1) = *(f32 *)(out + 1) + y;
             break;
         case 3:
-            fn_11_3CB28(a1, out);
+            FindNextPathPoint(a1, out);
             break;
         case 5:
             *(f32 *)(out + 0) = *(f32 *)(lbl_80386450 + 0x6F0);
@@ -72,6 +72,6 @@ void InitEffectFromEntryAlt(u8 *a0, u8 *a1, u8 *a2, s32 a3) {
     *(u32 *)(info + 8) = p[2];
     *(u32 *)(info + 4) = (*(u8 *)(a2 + 0x16) << 13) & 0xE000;
     *(u8 *)(a1 + 0x1) = *(u8 *)(a1 + 0x1) | 2;
-    fn_11_3E944(a0, a1, *(s16 *)(a2 + 0x6), *(s16 *)(a2 + 0x4), out, info,
+    DispatchObjectSpawnRequest(a0, a1, *(s16 *)(a2 + 0x6), *(s16 *)(a2 + 0x4), out, info,
                 *(s8 *)(a2 + 0x14));
 }

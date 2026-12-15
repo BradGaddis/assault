@@ -7,14 +7,14 @@ extern s32 fn_80025264(void *);
 extern void SpawnDeathEffect(void *, void *, u32);
 extern f32 lbl_11_rodata_B68[];
 extern f32 lbl_11_rodata_B48[];
-extern f32 lbl_80385B08[];
+extern f32 FrameDeltaTime[];
 
 void FallingObjectTick(u8 *a) {
     u8 buf[0x40];
     f32 f;
 
     fn_8001F194(*(u16 *)(a + 0x12C));
-    *(f32 *)(a + 0x84) = *(f32 *)(a + 0x84) - lbl_11_rodata_B68[0] * lbl_80385B08[0];
+    *(f32 *)(a + 0x84) = *(f32 *)(a + 0x84) - lbl_11_rodata_B68[0] * FrameDeltaTime[0];
     f = fn_80066520(a + 0x80, buf, 0, 0x20);
     if (*(s16 *)(buf) >= 0) {
         if (*(f32 *)(a + 0x84) < lbl_11_rodata_B48[0] + f) {

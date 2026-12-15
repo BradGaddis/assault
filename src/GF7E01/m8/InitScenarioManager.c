@@ -16,22 +16,22 @@
  *   scenario pointers cleared      stage flags, mission parent, stage end
  */
 void InitScenarioManager(u32 module) {
-    ScenarioManagerObj *p;
+    ScenarioManagerObj *scene;
 
-    lbl_80385AF4[0] = 30;                                        /* FrameRate */
+    FrameRate[0] = 30;
     ScenarioStageActive[0] = 0;
-    fn_80177900(3, 1);                                           /* SetGameOption */
+    SetGameOption(3, 1);
     memset(ScenarioState + SCENARIO_STAGE_FLAG_WORD0_OFFSET, 0, 4);
     *(u32 *)(ScenarioState + SCENARIO_MISSION_PARENT_OFFSET) = 0;
     ScenarioState[SCENARIO_STAGE_END_FLAG_OFFSET] = 0;
-    p = (ScenarioManagerObj *)CreateObject(ObjectArena, module, OBJECT_CHILD_APPEND, sizeof(ScenarioManagerObj));
-    if (p != 0) {
+    scene = (ScenarioManagerObj *)CreateObject(ObjectArena, module, OBJECT_CHILD_APPEND, sizeof(ScenarioManagerObj));
+    if (scene != 0) {
         /* Enable the rumble cue slot for player 1 from the option byte. */
-        fn_801263D0(0, ScenarioState[SCENARIO_SLOT0_ENABLE_OFFSET]);
-        p->stageObject = NULL;
-        p->update = UpdateScenarioManager;
-        p->draw = ScenarioManagerDraw;
-        p->destroy = ScenarioManagerDestroy;
-        RegisterMissionObjectTables(p);
+        SetMotorCueEnabled(0, ScenarioState[SCENARIO_SLOT0_ENABLE_OFFSET]);
+        scene->stageObject = NULL;
+        scene->update = UpdateScenarioManager;
+        scene->draw = ScenarioManagerDraw;
+        scene->destroy = ScenarioManagerDestroy;
+        RegisterMissionObjectTables(scene);
     }
 }

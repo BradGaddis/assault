@@ -26,8 +26,8 @@ extern const f32 lbl_11_rodata_16F4;
 extern const f32 lbl_11_rodata_16F8;
 extern const f32 lbl_11_rodata_16FC;
 extern const f32 lbl_11_rodata_1700;
-extern const f32 lbl_80385B08;
-extern s32 lbl_80385AF4;
+extern const f32 FrameDeltaTime;
+extern s32 FrameRate;
 
 void BallisticProjectileTick(u8 *arg0) {
     u16 mat[4];
@@ -53,7 +53,7 @@ void BallisticProjectileTick(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x34) <= 0) {
         return;
     }
-    *(f32 *)(arg0 + 0x114) = *(f32 *)(arg0 + 0x114) - (lbl_11_rodata_16E0 * lbl_80385B08 * lbl_80385B08);
+    *(f32 *)(arg0 + 0x114) = *(f32 *)(arg0 + 0x114) - (lbl_11_rodata_16E0 * FrameDeltaTime * FrameDeltaTime);
     fn_8015E874(arg0 + 0x80, arg0 + 0x80, arg0 + 0x110);
     f = fn_8015ECE4(arg0 + 0x110);
     *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x11C) + f;
@@ -67,7 +67,7 @@ void BallisticProjectileTick(u8 *arg0) {
     fn_8015D1C4();
     fn_8015D484(*(s32 *)(p + 0x54));
     fn_8015D2A4(*(s32 *)(p + 0x50));
-    *(s32 *)(p + 0x58) = *(s32 *)(p + 0x58) + (0x20000 / lbl_80385AF4);
+    *(s32 *)(p + 0x58) = *(s32 *)(p + 0x58) + (0x20000 / FrameRate);
     fn_8015D660(*(s32 *)(p + 0x58));
     fn_8015D25C(p);
     *(f32 *)(arg0 + 0xE4) = *(f32 *)(arg0 + 0x80);

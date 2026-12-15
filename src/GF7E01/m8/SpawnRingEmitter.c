@@ -10,11 +10,11 @@ extern void fn_8002010C(void *, s32, s32);
 extern s32 SamplePositionCurve(s32, Vec3 *);
 extern s32 GetObjectNameIdByPtr(s32, s32);
 extern s32 GetObjectTypeId(s32);
-extern void fn_11_E778(u32, s32, u8 *);
-extern u32 fn_11_3A8B0(u32, u32, f32 *, s32);
+extern void InitRingSegment(u32, s32, u8 *);
+extern u32 SelectProjectileEntry(u32, u32, f32 *, s32);
 extern u32 CountActiveEntries(u32, u32);
 extern void SetObjectIdFromParam(void *, u32);
-extern void fn_11_F6D4(u32, s32, s32);
+extern void SetRingSegmentPosition(u32, s32, s32);
 extern void RingUpdate(void);
 extern void UpdateChargeTimer(void);
 
@@ -37,7 +37,7 @@ u32 SpawnRingEmitter(u32 arg0, s32 arg1) {
         for (i = 0; i < 0xE; i++) {
             q = (u32) CreateObject(ObjectArena, (s32) p, -1, 0x180);
             if (q != 0) {
-                fn_11_E778(q, (s32) i, lbl_11_data_CC0);
+                InitRingSegment(q, (s32) i, lbl_11_data_CC0);
             }
         }
         *(u32 *) (p + 0xC4) = 0;
@@ -47,12 +47,12 @@ u32 SpawnRingEmitter(u32 arg0, s32 arg1) {
         *(f32 *) (p + 0x13C) = lbl_11_rodata_A74[0];
         SetObjectIdFromParam((void *) p, *(u32 *) (p + 0x100));
         *(f32 *) (p + 0xEC) = lbl_11_rodata_A78[0];
-        *(f32 *) (p + 0x13C) = (f32) (s32) fn_11_3A8B0(p, *(u32 *) (p + 0x100),
+        *(f32 *) (p + 0x13C) = (f32) (s32) SelectProjectileEntry(p, *(u32 *) (p + 0x100),
                                                      (f32 *) (p + 0x80), 0);
         *(u16 *) (p + 0x140) = CountActiveEntries(p, *(u32 *) (p + 0x100));
         *(u16 *) (p + 0x142) = 0;
         *(f32 *) (p + 0x130) = lbl_11_rodata_A7C[0];
-        fn_11_F6D4(p, 0, 0);
+        SetRingSegmentPosition(p, 0, 0);
     }
     return p;
 }

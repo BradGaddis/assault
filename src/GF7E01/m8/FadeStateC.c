@@ -18,9 +18,9 @@ typedef struct {
 
 __declspec(section ".rodata") extern const f32 lbl_11_rodata_14B0;
 __declspec(section ".rodata") extern const f32 lbl_11_rodata_14C0;
-__declspec(section ".rodata") extern const f32 lbl_80385B08;
+__declspec(section ".rodata") extern const f32 FrameDeltaTime;
 
-extern void fn_11_3607C(u32, s32, void *, void *, u32);
+extern void SpawnScenarioChildObject(u32, s32, void *, void *, u32);
 
 void FadeStateC(Obj *o) {
     f32 x = o->unk110;
@@ -33,10 +33,10 @@ void FadeStateC(Obj *o) {
     } else {
         o->unk108 = lbl_11_rodata_14B0;
     }
-    o->unk110 = o->unk110 - lbl_80385B08;
+    o->unk110 = o->unk110 - FrameDeltaTime;
     if (o->unk110 <= lbl_11_rodata_14C0) {
         if (o->unk128 != 0) {
-            fn_11_3607C(o->unk10, -o->unk128, o->unk80, o->unk90, 0);
+            SpawnScenarioChildObject(o->unk10, -o->unk128, o->unk80, o->unk90, 0);
         }
         o->unk100++;
     }

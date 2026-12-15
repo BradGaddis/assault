@@ -5,7 +5,7 @@ typedef struct {
     f32 x, y, z;
 } Vec3;
 
-extern u8 lbl_802A2D20[];
+extern u8 BattleState[];
 extern const f32 lbl_11_rodata_918;
 extern const f32 lbl_11_rodata_920;
 extern f32 lbl_11_rodata_924[];
@@ -13,7 +13,7 @@ extern const f32 lbl_11_rodata_92C;
 extern const f32 lbl_11_rodata_950;
 extern const f32 lbl_11_rodata_954;
 extern f64 lbl_11_rodata_958;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 extern void fn_8002010C(void *, s32, s32);
 extern s16 fn_80067D2C(s32, void *, s32, void *, s32);
@@ -120,7 +120,7 @@ s32 SubObjectDamageCallback(u8 *self0, u8 *b, u8 *a) {
     if (*(s16 *)(other + 0xDE) <= 0) {
         return 0;
     }
-    if (*(u8 *)(lbl_802A2D20 + 0xA8) != 0) {
+    if (*(u8 *)(BattleState + 0xA8) != 0) {
         return 0;
     }
 
@@ -146,7 +146,7 @@ s32 SubObjectDamageCallback(u8 *self0, u8 *b, u8 *a) {
             if (*(s16 *)(self + 0xF4) == 0x70) {
                 q = *(u8 **)(other + 0x100);
                 sh = q == NULL ? 0 : *(s8 *)(q + 4);
-                *(s16 *)(lbl_802A2D20 + 0xD0) = (s16)(*(s16 *)(lbl_802A2D20 + 0xD0) | (1 << sh));
+                *(s16 *)(BattleState + 0xD0) = (s16)(*(s16 *)(BattleState + 0xD0) | (1 << sh));
             }
             *(s16 *)(self + 0xDE) = 0;
             fn_80020FD4(self, 6, b, a);
@@ -157,7 +157,7 @@ s32 SubObjectDamageCallback(u8 *self0, u8 *b, u8 *a) {
         if (*(s16 *)(self + 0xF4) == 0x70) {
             q = *(u8 **)(other + 0x100);
             sh = q == NULL ? 0 : *(s8 *)(q + 4);
-            *(s16 *)(lbl_802A2D20 + 0xD0) = (s16)(*(s16 *)(lbl_802A2D20 + 0xD0) | (1 << sh));
+            *(s16 *)(BattleState + 0xD0) = (s16)(*(s16 *)(BattleState + 0xD0) | (1 << sh));
         }
         *(s16 *)(self + 0xDE) = 0;
         fn_80020FD4(self, 6, b, a);
@@ -234,7 +234,7 @@ void UpdateSubObject(void *arg) {
             fn_8015E8A8(&sp, (Vec3 *)(self + 0x80), (Vec3 *)(a + 0x80));
             fn_8015E904(&sp, &sp);
             fn_8015E8DC((Vec3 *)(self + 0x120), &sp,
-                        lbl_11_rodata_924[0] * lbl_80385B08);
+                        lbl_11_rodata_924[0] * FrameDeltaTime);
             *(s32 *)(self + 0x110) = (u8)GameRand16__Fi(0) - 0x80;
             *(s32 *)(self + 0x34) = *(s32 *)(self + 0x34) + 1;
         }
@@ -246,7 +246,7 @@ void UpdateSubObject(void *arg) {
                     (Vec3 *)(self + 0x120));
         fn_8015E874((Vec3 *)(self + 0x120), (Vec3 *)(self + 0x120),
                     (Vec3 *)(self + 0x130));
-        *(f32 *)(self + 0x104) = *(f32 *)(self + 0x104) - lbl_11_rodata_954 * lbl_80385B08;
+        *(f32 *)(self + 0x104) = *(f32 *)(self + 0x104) - lbl_11_rodata_954 * FrameDeltaTime;
         if (*(f32 *)(self + 0x104) < lbl_11_rodata_92C) {
             fn_8003CFD0(ObjectArena, self);
         }

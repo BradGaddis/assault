@@ -3,7 +3,7 @@
 
 extern void *lbl_80386450[];
 extern void fn_80020288(void *, s32);
-extern void fn_11_392C0(void);
+extern void UpdateTimedSfxObject(void);
 extern void NoOpStub_392BC(void);
 extern void AdjustObjectCounter(s32, s32, s32, s32, s32);
 
@@ -19,7 +19,7 @@ void SpawnTimedSfxObject(void *a, void *b, s32 c) {
         return;
     }
     fn_80020288(p, 0);
-    *(void **)(p + 0x20) = fn_11_392C0;
+    *(void **)(p + 0x20) = UpdateTimedSfxObject;
     *(void **)(p + 0x28) = NoOpStub_392BC;
     *(void **)(p + 0x3C) = b;
     if (c >= 0) {

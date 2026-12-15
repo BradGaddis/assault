@@ -4,7 +4,7 @@ extern u32 lbl_80386450;
 extern void fn_801269FC(void *, void *);
 extern u8 *GetObjectValueByKeyA(s32);
 extern u8 *GetObjectDataEntry(s32, s32);
-extern u32 fn_11_32660(void *, s32, void *, void *, s32, s32, u32, void *, s32);
+extern u32 SpawnTimedSpawnObjectB(void *, s32, void *, void *, s32, s32, u32, void *, s32);
 
 u32 SpawnEntrySubObjects(u32 arg0, s32 arg1, s32 arg2) {
     u8 buf[16] __attribute__((aligned(16)));
@@ -37,7 +37,7 @@ u32 SpawnEntrySubObjects(u32 arg0, s32 arg1, s32 arg2) {
             if (*(s16 *) s + (s8) s[0xA] >= *(s8 *) (e + 0x12)) { return 0; }
             s[4] |= 0x20;
         }
-        r = fn_11_32660(e, arg2, t, s, *(s8 *) (e + 0x12), arg1, arg0, buf, 0);
+        r = SpawnTimedSpawnObjectB(e, arg2, t, s, *(s8 *) (e + 0x12), arg1, arg0, buf, 0);
         if (r != 0) { return r; }
     }
     return 0;

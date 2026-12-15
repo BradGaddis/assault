@@ -54,4 +54,35 @@ void UnregisterObjectSpawnFunction(u16 id);
 void RegisterMissionEffectSpawnFunction(u16 id, void *spawn);
 void UnregisterMissionEffectSpawnFunction(u16 id);
 
+/*
+ * Player-object table helpers.  lbl_802B2B00 holds five object pointers and
+ * lbl_803853A0 holds the two player objects.
+ *
+ * SetPlayerObjectActive / SetPlayerObjectVisible (0x8003E828 / 0x8003E878)
+ * apply a bit mask over the five lbl_802B2B00 objects: the first sets or
+ * clears bit 0 of each object header's +0x06 flag word, the second calls
+ * fn_8003CE38(obj, enable, enable) so the whole object subtree follows.
+ *
+ * ResetPlayerObjects (0x80073C40) removes the children of both players, runs
+ * fn_80071874 on them, reseeds GameSeedRand with (2, ScenarioState[0x13E])
+ * and clears lbl_80385E30.
+ */
+void SetPlayerObjectActive(s32 mask);
+void SetPlayerObjectVisible(s32 mask);
+void ResetPlayerObjects(void);
+
+/*
+ * GetPlayerTransform (m8 .text 0x34918): copy the first player object's world
+ * position (f32[3]) and rotation words (u32[3], +0x100..+0x108) into the two
+ * output arrays.  When the player object (DOL .bss lbl_80386450) is not live,
+ * the position is filled with lbl_11_rodata_1488 (0.0f) and the rotation with
+ * zeros.
+ *
+ * The body ignores the third argument, but both retail callers materialise a
+ * value in r5 for it (StartMissionStage passes ScenarioState, the scenario
+ * manager BattleState), so the parameter stays in the prototype as an untyped
+ * context pointer.
+ */
+void GetPlayerTransform(f32 *pos, u32 *rot, void *unused);
+
 #endif // MAIN_GAME_OBJECT_H

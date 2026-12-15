@@ -19,7 +19,7 @@ typedef struct {
 extern s16 GetObjectTypeId(s32);
 extern s32 GetObjectNameIdByPtr(s32, s32);
 extern void SetObjectIdFromParam(void *, s32, f32, f32);
-extern s32 fn_11_3C64C(void *, s32, void *, s32);
+extern s32 FindNearestEntryIndex(void *, s32, void *, s32);
 extern void fn_8002010C(void *, s32, s32);
 extern void fn_800D335C(void *, s32, void *, s32, void *, void *, s32, s32, f32);
 extern void fn_800D2EF8(void *, void *);
@@ -83,7 +83,7 @@ void InitObjectD(u8 *self, u8 *arg1) {
     *(f32 *) (self + 0x88) = f0;
     SetObjectIdFromParam(self, *(s32 *) (self + 0x100), f1, f2);
     *(s32 *) (self + 0x11C) =
-        fn_11_3C64C(self, *(s32 *) (self + 0x100), self + 0x110, 0);
+        FindNearestEntryIndex(self, *(s32 *) (self + 0x100), self + 0x110, 0);
     if (*(s16 *) (self + 0xF4) == 6) {
         sp30.a = lbl_11_rodata_B98.a;
         sp30.b = lbl_11_rodata_B98.b;

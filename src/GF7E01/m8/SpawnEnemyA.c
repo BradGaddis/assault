@@ -6,7 +6,7 @@ extern void fn_8002010C(void *, s32, s32);
 extern s32 SamplePositionCurve(s32, Vec3 *);
 extern s32 GetObjectNameIdByPtr(s32, s32);
 extern s32 GetObjectTypeId(s32);
-extern u32 fn_11_3A8B0(u32, u32, f32 *, s32);
+extern u32 SelectProjectileEntry(u32, u32, f32 *, s32);
 extern u32 CountActiveEntries(u32, u32);
 extern void SetObjectIdFromParam(void *, u32);
 extern void EnemyUpdateA(void);
@@ -34,7 +34,7 @@ u32 SpawnEnemyA(u32 arg0, s32 arg1) {
         *(f32 *) (p + 0x88) = v.z;
         *(f32 *) (p + 0xEC) = lbl_11_rodata_7E8[0];
         SetObjectIdFromParam((void *) p, *(u32 *) (p + 0x100));
-        *(f32 *) (p + 0x104) = (f32) (s32) fn_11_3A8B0(p, *(u32 *) (p + 0x100), (f32 *) (p + 0x80), 0);
+        *(f32 *) (p + 0x104) = (f32) (s32) SelectProjectileEntry(p, *(u32 *) (p + 0x100), (f32 *) (p + 0x80), 0);
         *(u32 *) (p + 0x10C) = CountActiveEntries(p, *(u32 *) (p + 0x100));
     }
     return p;

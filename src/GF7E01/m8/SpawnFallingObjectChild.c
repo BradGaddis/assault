@@ -7,7 +7,7 @@ extern const f32 lbl_11_rodata_B48;
 extern const f32 lbl_11_rodata_B4C;
 extern u32 lbl_11_rodata_B28[];
 extern u32 lbl_11_rodata_B34[];
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 extern void InitFallingObjectChild(void);
 extern void DamageAndKnockback(void);
@@ -65,7 +65,7 @@ u32 SpawnFallingObjectChild(s32 arg0, Vec3 *arg1, s32 arg2, s32 arg3) {
         o->f80 = arg1->x;
         o->f84 = arg1->y;
         o->f88 = arg1->z;
-        o->f124 = lbl_11_rodata_B40 * (lbl_11_rodata_B44 * lbl_80385B08);
+        o->f124 = lbl_11_rodata_B40 * (lbl_11_rodata_B44 * FrameDeltaTime);
         o->f104 = lbl_11_rodata_B48;
         o->f108 = arg3;
         if (o->f108 >= 0) {

@@ -3,14 +3,14 @@
 extern const f32 lbl_11_rodata_AD8[];
 extern const f32 lbl_11_rodata_ADC[];
 extern const f32 lbl_11_rodata_AE0[];
-extern const f32 lbl_80385B08[];
+extern const f32 FrameDeltaTime[];
 extern void UpdateObjectEffect(u8 *, u32);
 extern void fn_8001F770(u8 *);
 extern f32 CountdownTimer(f32);
 extern u8 *fn_8001DBB8(s32);
 extern void CountMessageRepeat(s16);
 extern void fn_80020FD4(u8 *, s32, void *, void *);
-extern void fn_11_FB70(u8 *);
+extern void CheckSpecialAttackHits(u8 *);
 extern void KillCheckAndDespawn(u8 *, u32);
 
 void SpecialAttackUpdate(u8 *self) {
@@ -36,6 +36,6 @@ void SpecialAttackUpdate(u8 *self) {
         }
         *(u16 *)(self + 0xE2) = 0;
     }
-    fn_11_FB70(self);
+    CheckSpecialAttackHits(self);
     KillCheckAndDespawn(self, *(u32 *)(self + 0x100));
 }

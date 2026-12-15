@@ -1,7 +1,7 @@
 #include "dolphin/types.h"
 #include "m2c_macros.h"
 
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 extern const f32 lbl_11_rodata_9E8;
 extern const f32 lbl_11_rodata_9EC;
 extern const char lbl_11_rodata_9F0[];
@@ -45,7 +45,7 @@ void DebugPrintDistance(u8* self, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     u8* r30;
 
     temp_f1 = *(f32*)(self + 0x17C);
-    *(f32*)(self + 0x17C) = temp_f1 - lbl_80385B08;
+    *(f32*)(self + 0x17C) = temp_f1 - FrameDeltaTime;
     fn_800208FC(self, self + 0x120, self + 0x120, &sp8, temp_f1);
     fn_8003B000(lbl_11_rodata_9F0, *(f32*)sp8);
     switch (*(s32*)(self + 0x34)) {

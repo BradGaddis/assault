@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 
 extern s32 CountActiveEntries();                    /* extern */
-extern s32 fn_11_3A8B0();      /* extern */
+extern s32 SelectProjectileEntry();      /* extern */
 extern s32 SelectEntryByIndex(); /* extern */
-extern M2C_UNK fn_11_3AE0C();  /* extern */
-extern M2C_UNK fn_11_3B2EC(); /* extern */
+extern M2C_UNK SetupProjectileFromEntry();  /* extern */
+extern M2C_UNK UpdateProjectileEffect(); /* extern */
 extern M2C_UNK CountMessageRepeat();                           /* extern */
 extern M2C_UNK RotateTowardTarget(); /* extern */
 __declspec(section ".data") extern M2C_UNK lbl_11_rodata_970;
@@ -16,7 +16,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_990;
 __declspec(section ".data") extern f32 lbl_11_rodata_994;
 __declspec(section ".data") extern f32 lbl_11_rodata_998;
 __declspec(section ".data") extern f32 lbl_11_rodata_99C;
-extern const f32 lbl_80385B08;
+extern const f32 FrameDeltaTime;
 
 void UpdateEnemyProjectile(u8 *arg0) {
     u8 sp_frame[128] __attribute__((aligned(16)));
@@ -132,7 +132,7 @@ loop_9:
             M2C_FIELD(arg0, f32 *, 0x118) = (f32) M2C_FIELD(arg0, f32 *, 0x88);
             M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
         } else {
-            M2C_FIELD(arg0, f32 *, 0x84) = (f32) -((lbl_11_rodata_998 * lbl_80385B08) - M2C_FIELD(arg0, f32 *, 0x84));
+            M2C_FIELD(arg0, f32 *, 0x84) = (f32) -((lbl_11_rodata_998 * FrameDeltaTime) - M2C_FIELD(arg0, f32 *, 0x84));
         }
         break;
     case 1:                                         /* switch 1 */
@@ -146,7 +146,7 @@ loop_9:
                     }
                     M2C_FIELD(arg0, s16 *, 0xDE) = (s16) M2C_FIELD(arg0, s32 *, 0x11C);
                     M2C_FIELD(arg0, s16 *, 0xE2) = 0;
-                    M2C_FIELD(arg0, f32 *, 0x158) = (f32) (M2C_FIELD(arg0, f32 *, 0x158) - lbl_80385B08);
+                    M2C_FIELD(arg0, f32 *, 0x158) = (f32) (M2C_FIELD(arg0, f32 *, 0x158) - FrameDeltaTime);
                     if (M2C_FIELD(arg0, f32 *, 0x158) < lbl_11_rodata_990) {
                         var_ctr = 4;
 loop_21:
@@ -199,8 +199,8 @@ loop_21:
             var_r31_2 = 1;
         }
         if (var_r31_2 == 1) {
-            M2C_FIELD(arg0, f32 *, 0x124) = (f32) (M2C_FIELD(arg0, f32 *, 0x124) - lbl_80385B08);
-            if ((M2C_FIELD(arg0, f32 *, 0x124) <= lbl_11_rodata_990) && (fn_11_3A8B0(0, M2C_FIELD(arg0, void **, 0x100), arg0 + 0x80, M2C_FIELD(arg0, s32 *, 0x12C)) > 0)) {
+            M2C_FIELD(arg0, f32 *, 0x124) = (f32) (M2C_FIELD(arg0, f32 *, 0x124) - FrameDeltaTime);
+            if ((M2C_FIELD(arg0, f32 *, 0x124) <= lbl_11_rodata_990) && (SelectProjectileEntry(0, M2C_FIELD(arg0, void **, 0x100), arg0 + 0x80, M2C_FIELD(arg0, s32 *, 0x12C)) > 0)) {
                 arg_sp50 = lbl_11_rodata_990;
                 arg_sp54 = lbl_11_rodata_99C;
                 arg_sp58 = lbl_11_rodata_990;
@@ -224,7 +224,7 @@ loop_21:
                     }
                 }
                 if (M2C_FIELD(arg0, f32 *, 0x124) >= lbl_11_rodata_990) {
-                    fn_11_3AE0C(arg0, arg0 + 0x80, 1, lbl_11_rodata_98C);
+                    SetupProjectileFromEntry(arg0, arg0 + 0x80, 1, lbl_11_rodata_98C);
                 }
             }
         }
@@ -237,5 +237,5 @@ loop_21:
     M2C_FIELD(arg0, f32 *, 0x80) = (f32) M2C_FIELD(arg0, f32 *, 0x110);
     M2C_FIELD(arg0, f32 *, 0x84) = (f32) M2C_FIELD(arg0, f32 *, 0x114);
     M2C_FIELD(arg0, f32 *, 0x88) = (f32) M2C_FIELD(arg0, f32 *, 0x118);
-    fn_11_3B2EC(arg0, M2C_FIELD(arg0, void **, 0x100), arg0 + 0x15C, arg0 + 0x164);
+    UpdateProjectileEffect(arg0, M2C_FIELD(arg0, void **, 0x100), arg0 + 0x15C, arg0 + 0x164);
 }

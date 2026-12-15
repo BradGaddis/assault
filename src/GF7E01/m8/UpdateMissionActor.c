@@ -2,7 +2,7 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK fn_11_3607C();
+extern M2C_UNK SpawnScenarioChildObject();
 extern M2C_UNK fn_8001FDE0();
 extern M2C_UNK fn_8001F770();
 extern M2C_UNK fn_800208FC();
@@ -10,7 +10,7 @@ extern M2C_UNK fn_8015E8DC();
 extern M2C_UNK fn_800284DC();
 extern M2C_UNK fn_8009145C();
 extern M2C_UNK fn_800FE83C();
-extern volatile f32 lbl_80385B08;
+extern volatile f32 FrameDeltaTime;
 extern f32 lbl_11_rodata_3A0;
 extern f32 lbl_11_rodata_3BC;
 extern f32 lbl_11_rodata_3E8;
@@ -122,10 +122,10 @@ asm void UpdateMissionActor(u8 *arg0)
     lfs f0, lbl_11_rodata_3E8@l(r3)
     fcmpo cr0, f1, f0
     bge @5
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     lis r3, lbl_11_rodata_3F8@ha
     lfs f2, 0x130(r31)
-    lfs f1, lbl_80385B08@l(r4)
+    lfs f1, FrameDeltaTime@l(r4)
     lfs f0, lbl_11_rodata_3F8@l(r3)
     fsubs f1, f2, f1
     stfs f1, 0x130(r31)
@@ -168,7 +168,7 @@ asm void UpdateMissionActor(u8 *arg0)
     lha r4, 0xf4(r31)
     addi r6, r31, 0x90
     li r7, 0x0
-    bl fn_11_3607C
+    bl SpawnScenarioChildObject
     lis r3, ObjectArena@ha
     mr r4, r31
     addi r3, r3, ObjectArena@l
@@ -191,9 +191,9 @@ asm void UpdateMissionActor(u8 *arg0)
     lfs f0, lbl_11_rodata_41C@l(r3)
     stfs f0, 0x134(r31)
     @10:
-    lis r3, lbl_80385B08@ha
+    lis r3, FrameDeltaTime@ha
     lfs f1, 0x134(r31)
-    lfs f0, lbl_80385B08@l(r3)
+    lfs f0, FrameDeltaTime@l(r3)
     li r4, 0x2
     fsubs f0, f1, f0
     stfs f0, 0x134(r31)

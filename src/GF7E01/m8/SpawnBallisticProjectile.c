@@ -15,7 +15,7 @@ extern f32 lbl_11_rodata_16D4;
 extern f32 lbl_11_rodata_16D8;
 extern f32 lbl_11_rodata_16DC;
 extern f32 lbl_11_rodata_16E0;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 void SpawnBallisticProjectile(u8 *arg0, u8 *arg1, s32 arg2, u16 arg3)
 {
@@ -49,7 +49,7 @@ void SpawnBallisticProjectile(u8 *arg0, u8 *arg1, s32 arg2, u16 arg3)
               &lbl_11_rodata_16D8,
               (f32) * (s16 *) (r11 + 0) * lbl_11_rodata_16D8 / lbl_11_rodata_16DC,
               lbl_11_rodata_16E0, lbl_11_rodata_16D8);
-  fn_8015E8DC(t + 0x110, t + 0x110, lbl_80385B08);
+  fn_8015E8DC(t + 0x110, t + 0x110, FrameDeltaTime);
   fn_800D12C0(t, *(u16 *) (t + 0x108), t + 0x40, t + 0x80, 1);
   fn_80026310(t, 5, t + 0x80, arg3);
   *(u16 *) (t + 6) = *(u16 *) (t + 6) | 1;

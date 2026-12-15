@@ -1,7 +1,7 @@
 #include "m8/m8_types.h"
 
 extern const f32 lbl_11_rodata_1670;
-extern const f32 lbl_80385B08[];
+extern const f32 FrameDeltaTime[];
 
 extern u32 fn_80065284(u32, u32, u32, u32, f32);
 extern void RotateTowardTarget(u8 *, u8 *, void *);
@@ -33,6 +33,6 @@ void MoveProjectileStep(u8 *self) {
         *(f32 *) (self + 0x120) = *(f32 *) (self + 0x84);
         *(f32 *) (self + 0x124) = *(f32 *) (self + 0x88);
     } else {
-        *(f32 *) (self + 0x84) = *(f32 *) (self + 0x84) - *(f32 *) (self + 0x198) * lbl_80385B08[0];
+        *(f32 *) (self + 0x84) = *(f32 *) (self + 0x84) - *(f32 *) (self + 0x198) * FrameDeltaTime[0];
     }
 }

@@ -2,7 +2,7 @@
 #include "main/game_object.h"
 
 extern void SamplePositionCurve(u32, Vec3 *);
-extern void fn_11_93A8(u32, Vec3 *);
+extern void SpawnChargingEnemyB(u32, Vec3 *);
 
 u32 SpawnEnemyB(u32 arg0, u32 arg1) {
     u32 p = (u32) CreateObject(ObjectArena, arg0, -1, 0x1C0);
@@ -12,7 +12,7 @@ u32 SpawnEnemyB(u32 arg0, u32 arg1) {
 
         SamplePositionCurve(arg1, &v);
         *(u32 *) (p + 0x100) = arg1;
-        fn_11_93A8(p, &v);
+        SpawnChargingEnemyB(p, &v);
     }
     return p;
 }

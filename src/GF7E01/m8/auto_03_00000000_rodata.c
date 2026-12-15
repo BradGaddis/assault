@@ -15,7 +15,7 @@ extern u8 SpawnObjectK[];
 extern u8 SpawnBossSlot[];
 extern u8 SpawnObjectL[];
 extern u8 SpawnObjectM[];
-extern u8 fn_11_2B458[];
+extern u8 SpawnGlobalEffectFromCurve[];
 extern u8 SpawnSfxObjectA[];
 extern u8 SpawnSfxObjectB[];
 extern u8 SpawnM4Boss[];
@@ -37,17 +37,17 @@ extern u8 SpawnMissionEffect14[];
 extern u8 SpawnMissionEffect13[];
 extern u8 SpawnMissionEffect0E[];
 extern u8 SpawnMissionEffect0D[];
-extern u8 fn_11_5A14[];
+extern u8 SpawnMissionSoundSeqObject[];
 extern u8 SpawnSfxEmitter[];
 extern u8 SpawnEnemyFromParam[];
 extern u8 SpawnEnemyA[];
-extern u8 fn_11_8B44[];
-extern u8 fn_11_8DC0[];
+extern u8 SpawnEnemyDeathSequence[];
+extern u8 SpawnChargingEnemyA[];
 extern u8 SpawnEnemyB[];
 extern u8 SpawnEnemyC[];
 extern u8 SpawnProjectileEnemy[];
 extern u8 SpawnColorProjectile[];
-extern u8 fn_11_D080[];
+extern u8 SpawnDamageOverTimeProjectile[];
 extern u8 SpawnBarrageEmitter[];
 extern u8 SpawnRingEmitter[];
 extern u8 SpawnSpecialAttack[];
@@ -61,13 +61,13 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x0002, 0x0000, (u8*) SpawnScenarioObjectWithPos },
     { 0x0003, 0x0000, (u8*) SpawnFromTable_47C },
     { 0x0004, 0x0000, (u8*) SpawnFromTable_488 },
-    { 0x0009, 0x0000, (u8*) fn_11_D080 },
+    { 0x0009, 0x0000, (u8*) SpawnDamageOverTimeProjectile },
     { 0x000B, 0x0000, (u8*) SpawnFallingObject },
     { 0x000C, 0x0000, (u8*) SpawnFallingObject },
     { 0x000D, 0x0000, (u8*) SpawnFromTable_470 },
     { 0x000E, 0x0000, (u8*) SpawnFromTable_470 },
     { 0x000F, 0x0000, (u8*) SpawnFromTable_470 },
-    { 0x0010, 0x0000, (u8*) fn_11_2B458 },
+    { 0x0010, 0x0000, (u8*) SpawnGlobalEffectFromCurve },
     { 0x0015, 0x0000, (u8*) SpawnFromTable_494 },
     { 0x0016, 0x0000, (u8*) SpawnFromTable_4A0 },
     { 0x001A, 0x0000, (u8*) SpawnScenarioPropSet4 },
@@ -83,7 +83,7 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x0035, 0x0000, (u8*) SpawnSpecialAttack },
     { 0x0036, 0x0000, (u8*) SpawnEnemyFromParam },
     { 0x0038, 0x0000, (u8*) SpawnColorProjectile },
-    { 0x0043, 0x0000, (u8*) fn_11_5A14 },
+    { 0x0043, 0x0000, (u8*) SpawnMissionSoundSeqObject },
     { 0x0045, 0x0000, (u8*) SpawnEnemyFromParam },
     { 0x0046, 0x0000, (u8*) SpawnEnemyFromParam },
     { 0x0047, 0x0000, (u8*) SpawnScenarioObjectWithPos },
@@ -97,8 +97,8 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionObjectSpawnTable[MIS
     { 0x005C, 0x0000, (u8*) SpawnFromTable_4AC },
     { 0x0101, 0x0000, (u8*) SpawnScenarioObjectWithPos },
     { 0x006D, 0x0000, (u8*) SpawnEnemyA },
-    { 0x006F, 0x0000, (u8*) fn_11_8B44 },
-    { 0x0070, 0x0000, (u8*) fn_11_8DC0 },
+    { 0x006F, 0x0000, (u8*) SpawnEnemyDeathSequence },
+    { 0x0070, 0x0000, (u8*) SpawnChargingEnemyA },
     { 0x0071, 0x0000, (u8*) SpawnEnemyB },
     { 0x0072, 0x0000, (u8*) SpawnEnemyC },
     { 0x0021, 0x0000, (u8*) SpawnPickup },
@@ -148,8 +148,8 @@ __declspec(section ".rodata") MissionSpawnTableEntry MissionEffectSpawnTable[MIS
     { 0x0012, 0x0000, (u8*) SpawnSfxObjectA },
 };
 __declspec(section ".rodata") u32 ScenarioDespawnFlags[8] = { 0x01010101, 0x01000000, 0x01010100, 0x01010101, 0x01010101, 0x01010101, 0x01010101, 0x01010101 };
-__declspec(section ".rodata") u8 lbl_11_rodata_348[4] = { 0x00, 0x00, 0x00, 0x00 };
-__declspec(section ".rodata") u8 lbl_11_rodata_34C[4] = { 0x48, 0xAF, 0xC8, 0x00 };
+__declspec(section ".rodata") u8 ZeroFloat[4] = { 0x00, 0x00, 0x00, 0x00 };
+__declspec(section ".rodata") u8 MaxStageTime[4] = { 0x48, 0xAF, 0xC8, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_350[4] = { 0x3F, 0x80, 0x00, 0x00 };
 __declspec(section ".rodata") u8 lbl_11_rodata_354[4] = { 0x3E, 0x99, 0x99, 0x9A };
 __declspec(section ".rodata") u8 lbl_11_rodata_358[4] = { 0x3C, 0x23, 0xD7, 0x0A };

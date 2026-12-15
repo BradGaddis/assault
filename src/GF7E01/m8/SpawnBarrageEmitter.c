@@ -9,7 +9,7 @@ extern s32 SamplePositionCurve(s32, Vec3 *);
 extern s32 GetObjectNameIdByPtr(s32, s32);
 extern s32 GetObjectTypeId(s32);
 extern void SpawnRingSegment(void *, s32, u8 *);
-extern u32 fn_11_3A8B0(u32, u32, f32 *, s32);
+extern u32 SelectProjectileEntry(u32, u32, f32 *, s32);
 extern u32 CountActiveEntries(u32, u32);
 extern void SetObjectIdFromParam(void *, u32);
 extern void BarrageUpdate(void);
@@ -40,7 +40,7 @@ u32 SpawnBarrageEmitter(u32 arg0, s32 arg1) {
         *(f32 *) (p + 0x88) = v.z;
         *(f32 *) (p + 0x130) = lbl_11_rodata_A48[0];
         SetObjectIdFromParam((void *) p, *(u32 *) (p + 0x100));
-        *(f32 *) (p + 0x13C) = (f32) (s32) fn_11_3A8B0(p, *(u32 *) (p + 0x100),
+        *(f32 *) (p + 0x13C) = (f32) (s32) SelectProjectileEntry(p, *(u32 *) (p + 0x100),
                                                      (f32 *) (p + 0x80), 0);
         *(u16 *) (p + 0x140) = CountActiveEntries(p, *(u32 *) (p + 0x100));
         *(u16 *) (p + 0x142) = 0;

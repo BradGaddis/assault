@@ -7,10 +7,10 @@ extern void fn_8015E874(void *, void *, void *);
 extern const f32 lbl_11_rodata_1658;
 extern f32 lbl_802A2B50[];
 extern u32 lbl_80385AFC;
-extern const f32 lbl_80385B08;
+extern const f32 FrameDeltaTime;
 
 extern s32 StepAngleToward(s32, s32, u32);
-extern f32 fn_11_38D38(s32, s32);
+extern f32 GetObjectParamFloat(s32, s32);
 extern s32 ComputeAngleBetween(void *, void *);
 extern void SetPositionFromIndex(void *, s32);
 
@@ -30,7 +30,7 @@ void MoveAlongPath(u8 *arg0) {
     v.y = *(f32 *)(arg0 + 0x1C4) - *(f32 *)(arg0 + 0x84);
     v.z = *(f32 *)(arg0 + 0x1C8) - *(f32 *)(arg0 + 0x88);
     f1 = fn_8015ECE4(&v);
-    if (f1 < *(f32 *)(arg0 + 0x198) * lbl_80385B08) {
+    if (f1 < *(f32 *)(arg0 + 0x198) * FrameDeltaTime) {
         *(f32 *)(arg0 + 0x80) = *(f32 *)(arg0 + 0x1C0);
         *(f32 *)(arg0 + 0x84) = *(f32 *)(arg0 + 0x1C4);
         *(f32 *)(arg0 + 0x88) = *(f32 *)(arg0 + 0x1C8);
@@ -47,7 +47,7 @@ void MoveAlongPath(u8 *arg0) {
                 *(s32 *)(arg0 + 0x19C) = ComputeAngleBetween(&nv, arg0 + 0x80);
                 f1 = *(f32 *)(p + 4);
                 if (lbl_11_rodata_1658 == f1) {
-                    f1 = fn_11_38D38(*(s32 *)(arg0 + 0x104), 5);
+                    f1 = GetObjectParamFloat(*(s32 *)(arg0 + 0x104), 5);
                 }
                 if (*(s16 *)(arg0 + 0x1B2) == 1) {
                     *(f32 *)(arg0 + 0x194) = lbl_11_rodata_1658;
@@ -73,7 +73,7 @@ void MoveAlongPath(u8 *arg0) {
         *(s32 *)(arg0 + 0x108) = 0;
     } else {
         fn_8015E904(&v, &v);
-        fn_8015E8DC(&v, &v, *(f32 *)(arg0 + 0x198) * lbl_80385B08);
+        fn_8015E8DC(&v, &v, *(f32 *)(arg0 + 0x198) * FrameDeltaTime);
         fn_8015E874(arg0 + 0x80, arg0 + 0x80, &v);
     }
 }

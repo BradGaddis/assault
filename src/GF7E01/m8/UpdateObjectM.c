@@ -34,7 +34,7 @@ extern f32 lbl_11_rodata_1304;
 extern f32 lbl_11_rodata_1308;
 extern u32 lbl_11_rodata_1288[6];
 extern s32 lbl_80385AFC;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 extern Handle lbl_80386170;
 
 extern s32 GetEffectIdFromEntry(s32);
@@ -58,9 +58,9 @@ extern void fn_800EFBD0(void *, s32, f32, f32);
 extern void fn_800EF1A0(void *, s32, void *, s32, s32, f32);
 extern void fn_800EF830(void *, s32, f32, f32);
 extern void fn_80067728(void);
-extern void fn_11_3607C(s32, s32, void *, void *, s32);
-extern void fn_11_3B74C(void *, s32);
-extern s32 fn_11_3BD3C(void *, s32);
+extern void SpawnScenarioChildObject(s32, s32, void *, void *, s32);
+extern void SpawnImpactEffect(void *, s32);
+extern s32 UpdateObjectLifeState(void *, s32);
 
 void UpdateObjectM(u8 *arg0) {
     Handle h20;
@@ -109,7 +109,7 @@ void UpdateObjectM(u8 *arg0) {
     *(f32 *) (arg0 + 0x84) = v60.y;
     *(f32 *) (arg0 + 0x88) = v60.z;
     *(s32 *) (arg0 + 0x1C0) += (s32) (lbl_80385AFC << 8) / 256;
-    *(f32 *) (arg0 + 0x84) = lbl_80385B08 * fn_8015F068(*(s32 *) (arg0 + 0x1C0)) + *(f32 *) (arg0 + 0x84);
+    *(f32 *) (arg0 + 0x84) = FrameDeltaTime * fn_8015F068(*(s32 *) (arg0 + 0x1C0)) + *(f32 *) (arg0 + 0x84);
     fn_80067828(*(f32 *) (arg0 + 0x80), *(f32 *) (arg0 + 0x88), lbl_11_rodata_12E0);
 
     zero = lbl_11_rodata_12A8[0];
@@ -132,7 +132,7 @@ void UpdateObjectM(u8 *arg0) {
             *(u16 *) (arg0 + 0x12E) |= w;
         }
         *(f32 *) (p26 + 0x254) = top - f1;
-        *(f32 *) (p26 + 0x264) -= lbl_80385B08;
+        *(f32 *) (p26 + 0x264) -= FrameDeltaTime;
         if (*(f32 *) (p26 + 0x264) < zero) {
             fn_800D335C(&h20, &lbl_80386170, arg0, lbl_11_rodata_12B4, 0x2A0, 0, 0, 0, 1);
             ok = 0;
@@ -177,21 +177,21 @@ void UpdateObjectM(u8 *arg0) {
     fn_80067728();
 
     if (*(s16 *) (arg0 + 0xDE) <= 0) {
-        fn_11_3607C(*(s32 *) (arg0 + 0x10), *(s16 *) (arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+        SpawnScenarioChildObject(*(s32 *) (arg0 + 0x10), *(s16 *) (arg0 + 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
         *(u16 *) (arg0 + 6) &= 0xFFFE;
-        fn_11_3B74C(arg0, *(s32 *) (arg0 + 0x128));
+        SpawnImpactEffect(arg0, *(s32 *) (arg0 + 0x128));
         RemoveObjectChildren(ObjectArena, arg0);
         fn_8003CFD0(ObjectArena, arg0);
         return;
     }
-    if (fn_11_3BD3C(arg0, *(s32 *) (arg0 + 0x128)) < 0) {
-        fn_11_3B74C(arg0, *(s32 *) (arg0 + 0x128));
+    if (UpdateObjectLifeState(arg0, *(s32 *) (arg0 + 0x128)) < 0) {
+        SpawnImpactEffect(arg0, *(s32 *) (arg0 + 0x128));
         RemoveObjectChildren(ObjectArena, arg0);
         fn_8003CFD0(ObjectArena, arg0);
         return;
     }
     if (*(f32 *) (arg0 + 0x84) < lbl_11_rodata_1308) {
-        fn_11_3B74C(arg0, *(s32 *) (arg0 + 0x128));
+        SpawnImpactEffect(arg0, *(s32 *) (arg0 + 0x128));
         RemoveObjectChildren(ObjectArena, arg0);
         fn_8003CFD0(ObjectArena, arg0);
     }

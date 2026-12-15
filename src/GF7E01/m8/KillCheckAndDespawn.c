@@ -16,21 +16,21 @@ typedef struct {
     s16 unkf4;
 } Obj;
 
-extern s32 fn_11_3BD3C(Obj *, u32);
-extern void fn_11_3B74C(Obj *, u32);
-extern void fn_11_3607C(u32, s32, void *, void *, s32);
+extern s32 UpdateObjectLifeState(Obj *, u32);
+extern void SpawnImpactEffect(Obj *, u32);
+extern void SpawnScenarioChildObject(u32, s32, void *, void *, s32);
 
 s32 KillCheckAndDespawn(Obj *a, u32 b) {
     a->unke2 = 0;
-    if (fn_11_3BD3C(a, b) < 0) {
-        fn_11_3B74C(a, b);
+    if (UpdateObjectLifeState(a, b) < 0) {
+        SpawnImpactEffect(a, b);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
         return -1;
     }
     if (a->unkde <= 0) {
-        fn_11_3607C(a->unk10, a->unkf4, a->unk80, a->unk90, 0);
-        fn_11_3B74C(a, b);
+        SpawnScenarioChildObject(a->unk10, a->unkf4, a->unk80, a->unk90, 0);
+        SpawnImpactEffect(a, b);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
         return -1;

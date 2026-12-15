@@ -18,9 +18,9 @@ typedef struct {
 } Obj;
 
 extern void fn_8001FDE0(Obj *);
-extern void fn_11_E0EC(Obj *);
-extern void fn_11_3B74C(Obj *, u32);
-extern s32 fn_11_3BD3C(Obj *, u32);
+extern void UpdateRingEmitter(Obj *);
+extern void SpawnImpactEffect(Obj *, u32);
+extern s32 UpdateObjectLifeState(Obj *, u32);
 
 void RingUpdate(Obj *a) {
     {
@@ -29,7 +29,7 @@ void RingUpdate(Obj *a) {
     }
     fn_8015E874(a->unk180, a->unk180, a->unk190);
     fn_8001FDE0(a);
-    fn_11_E0EC(a);
+    UpdateRingEmitter(a);
     if (a->unke2 != 0) {
         a->unkde -= a->unke2;
         a->unke2 = 0;
@@ -38,11 +38,11 @@ void RingUpdate(Obj *a) {
         }
     }
     if (a->unk8 == 0) {
-        fn_11_3B74C(a, a->unk100);
+        SpawnImpactEffect(a, a->unk100);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
-    } else if (fn_11_3BD3C(a, a->unk100) < 0) {
-        fn_11_3B74C(a, a->unk100);
+    } else if (UpdateObjectLifeState(a, a->unk100) < 0) {
+        SpawnImpactEffect(a, a->unk100);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
     }

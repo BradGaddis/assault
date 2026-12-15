@@ -1,12 +1,12 @@
 #include "dolphin/types.h"
 
-extern void fn_11_35E6C(u8*, u8*);
+extern void SpawnTimedEffectFromEntry(u8*, u8*);
 extern void fn_8001FED0(s32, u8*, u8*);
 
 void InitEffectFromEntryB(u8* a, u8* b, u8* c, s32 d) {
     u8* t;
 
-    fn_11_35E6C(b, c);
+    SpawnTimedEffectFromEntry(b, c);
     *(s16*)(b + 8) = *(s16*)(c + 4);
     *(s16*)(b + 0xA) = d;
     t = b + (*(u32*)(c + 0x1C) << 5);

@@ -4,10 +4,10 @@ extern void fn_8015E8A8(void *, f32 *, f32 *);
 extern void fn_8015E904(void *, void *);
 extern void fn_8015E8DC(void *, void *, f32);
 extern f32 lbl_802A2B50[];
-extern f32 lbl_80385B08[];
+extern f32 FrameDeltaTime[];
 extern u8 *FindTableEntry(u8, s16, s32, u32);
 extern void SetPositionFromIndex(f32 *, u32);
-extern void fn_11_3A150(void *, void *);
+extern void ComputePitchYawFromEntry(void *, void *);
 
 u8 *SetupProjectileTransform(u8 *a, u8 *b, u32 *o26, f32 *v27, void *o28, f32 *v29, u8 *o30) {
     Vec3 m __attribute__((aligned(16)));
@@ -20,8 +20,8 @@ u8 *SetupProjectileTransform(u8 *a, u8 *b, u32 *o26, f32 *v27, void *o28, f32 *v
         *(f32 *)(o30 + 0x1C) = *(f32 *)(p + 0x4);
         fn_8015E8A8(&m, v29, v27);
         fn_8015E904(&m, &m);
-        fn_11_3A150(o28, &m);
-        fn_8015E8DC(o30, &m, *(f32 *)(o30 + 0x1C) * lbl_80385B08[0]);
+        ComputePitchYawFromEntry(o28, &m);
+        fn_8015E8DC(o30, &m, *(f32 *)(o30 + 0x1C) * FrameDeltaTime[0]);
     } else {
         v29[0] = v27[0];
         v29[1] = v27[1];

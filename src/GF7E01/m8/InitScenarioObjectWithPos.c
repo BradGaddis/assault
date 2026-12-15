@@ -6,10 +6,10 @@ extern M2C_UNK fn_8001F4C0();
 extern M2C_UNK UpdateScenarioObjectWithPos();
 extern M2C_UNK fn_80020BC4();
 extern M2C_UNK GetObjectNameIdByPtr();
-extern M2C_UNK fn_11_38D38();
-extern M2C_UNK fn_11_38B9C();
+extern M2C_UNK GetObjectParamFloat();
+extern M2C_UNK GetObjectParamInt();
 extern M2C_UNK GetObjectTypeId();
-extern M2C_UNK fn_11_3A658();
+extern M2C_UNK SpawnTypedHitEffect();
 __declspec(section ".data") extern const f32 lbl_11_rodata_424;
 __declspec(section ".data") extern const f32 lbl_11_rodata_430[];
 __declspec(section ".data") extern const f32 lbl_11_rodata_434;
@@ -17,7 +17,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_444;
 __declspec(section ".data") extern const f32 lbl_11_rodata_460;
 __declspec(section ".data") extern const f32 lbl_11_rodata_464;
 __declspec(section ".data") extern const f32 lbl_11_rodata_468;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
 {
@@ -79,7 +79,7 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
     stw r3, 0xa8(r31)
     li r4, 0x7
     lwz r3, 0x184(r31)
-    bl fn_11_38D38
+    bl GetObjectParamFloat
     lis r3, lbl_11_rodata_424@ha
     lfs f0, lbl_11_rodata_424@l(r3)
     fcmpo cr0, f1, f0
@@ -91,7 +91,7 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
 @5:
     lwz r3, 0x184(r31)
     li r4, 0x6
-    bl fn_11_38D38
+    bl GetObjectParamFloat
     lis r3, lbl_11_rodata_424@ha
     lfs f0, lbl_11_rodata_424@l(r3)
     fcmpo cr0, f1, f0
@@ -106,7 +106,7 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
 @7:
     lwz r3, 0x184(r31)
     li r4, 0x9
-    bl fn_11_38D38
+    bl GetObjectParamFloat
     lis r3, lbl_11_rodata_424@ha
     lfs f0, lbl_11_rodata_424@l(r3)
     fcmpo cr0, f1, f0
@@ -117,9 +117,9 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
     b @9
 @8:
     lis r3, lbl_11_rodata_430@ha
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     addi r5, r3, lbl_11_rodata_430@l
-    lfs f2, lbl_80385B08@l(r4)
+    lfs f2, FrameDeltaTime@l(r4)
     lfs f0, 0x0(r5)
     lis r3, lbl_11_rodata_434@ha
     fmuls f1, f0, f1
@@ -132,7 +132,7 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
     stw r0, 0x150(r31)
 @9:
     lwz r3, 0x184(r31)
-    bl fn_11_38B9C
+    bl GetObjectParamInt
     clrlwi r4, r3, 16
     mr r3, r31
     bl fn_8001F4C0
@@ -194,7 +194,7 @@ asm void InitScenarioObjectWithPos(u8 *arg0, u8 *arg1)
     sth r0, 0xf6(r31)
 @18:
     mr r3, r31
-    bl fn_11_3A658
+    bl SpawnTypedHitEffect
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

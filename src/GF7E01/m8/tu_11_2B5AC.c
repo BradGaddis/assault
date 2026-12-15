@@ -2,7 +2,7 @@
 #include "main/game_object.h"
 
 extern void fn_8002010C(u8*, s32, s32);
-extern void fn_11_2B780(void);
+extern void UpdateSfxObject(void);
 extern void CountSfxHits(void);
 extern const f32 lbl_11_rodata_1318;
 
@@ -13,7 +13,7 @@ u8* SpawnSfxObjectA(s32 a, u8* b) {
     p = (u8 *)CreateObject(ObjectArena, a, -1, 0x110);
     if (p != NULL) {
         fn_8002010C(p, 4, 0xD7);
-        *(u32*)(p + 0x20) = (u32)fn_11_2B780;
+        *(u32*)(p + 0x20) = (u32)UpdateSfxObject;
         *(u16*)(p + 6) &= 0xFFFE;
         *(u16*)(p + 0xC8) |= 0x4000;
         *(f32*)(p + 0x80) = *(f32*)(bb + 0);
@@ -32,7 +32,7 @@ u8* SpawnSfxObjectB(s32 a, u8* b) {
     p = (u8 *)CreateObject(ObjectArena, a, -1, 0x110);
     if (p != NULL) {
         fn_8002010C(p, 4, 0xD7);
-        *(u32*)(p + 0x20) = (u32)fn_11_2B780;
+        *(u32*)(p + 0x20) = (u32)UpdateSfxObject;
         *(u16*)(p + 6) &= 0xFFFE;
         *(u16*)(p + 0xC8) |= 0x4000;
         *(f32*)(p + 0x80) = *(f32*)(bb + 0);

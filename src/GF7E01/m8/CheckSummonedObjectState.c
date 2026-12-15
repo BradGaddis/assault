@@ -21,7 +21,7 @@ typedef struct {
 } Sub;
 
 extern void SetMasterVolume(void);
-extern const f32 lbl_80385B08;
+extern const f32 FrameDeltaTime;
 extern const f32 lbl_11_rodata_92C;
 
 void CheckSummonedObjectState(Obj *a) {
@@ -49,7 +49,7 @@ ok:
     }
     switch (a->unk34) {
     case 0:
-        a->unk38 -= lbl_80385B08;
+        a->unk38 -= FrameDeltaTime;
         if (a->unk38 < lbl_11_rodata_92C) {
             a->unk34++;
         }

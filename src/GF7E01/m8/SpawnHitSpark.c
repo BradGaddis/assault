@@ -12,7 +12,7 @@ extern T20 lbl_11_data_1D50[];
 extern u8 lbl_11_rodata_15EC[];
 
 extern void fn_80160E14(s32, s32, u8 *);
-extern void fn_11_3AE0C(u8 *, u8 *, u32, f32);
+extern void SetupProjectileFromEntry(u8 *, u8 *, u32, f32);
 
 void SpawnHitSpark(u8 *p, u8 *q)
 {
@@ -35,7 +35,7 @@ void SpawnHitSpark(u8 *p, u8 *q)
     v = *(s32 *) (g + 0x6e4);
     if (v % 4 == 0) {
         fn_80160E14(lbl_11_data_1D50[n].id, -1, buf);
-        fn_11_3AE0C(p, p + 0x80, 0, *(f32 *) lbl_11_rodata_15EC * *(f32 *) (buf + 0xc));
+        SetupProjectileFromEntry(p, p + 0x80, 0, *(f32 *) lbl_11_rodata_15EC * *(f32 *) (buf + 0xc));
         *(u32 *) (lbl_80386450 + 0x6e4) = 0;
     }
     *(u32 *) (lbl_80386450 + 0x6e4) += 1;

@@ -1,12 +1,12 @@
 #include "dolphin/types.h"
 #include "m2c_macros.h"
 
-extern f32 fn_11_38D38();     /* extern */
+extern f32 GetObjectParamFloat();     /* extern */
 extern M2C_UNK SetObjectIdFromParam();                   /* extern */
 extern M2C_UNK SamplePositionCurve();                   /* extern */
 extern s16 GetObjectTypeId();                               /* extern */
 extern M2C_UNK SetObjectParam();               /* extern */
-extern void fn_11_29D40();
+extern void UpdateObjectMTick();
 extern void FreeObjectM();
 extern void DrawObjectM();
 extern void UpdateObjectM();
@@ -34,9 +34,9 @@ void InitObjectM(u8 * __restrict arg0, s32 arg1) {
     M2C_FIELD(self, u16 *, 0xC8) = (u16) (M2C_FIELD(self, u16 *, 0xC8) | 0xC000);
     M2C_FIELD(self, M2C_UNK **, 0xC4) = (M2C_UNK *) (&AbsorbHitCallbackD);
     SetObjectIdFromParam(self, M2C_FIELD(self, s32 *, 0x128));
-    temp_f1 = lbl_11_rodata_12D4 * fn_11_38D38(M2C_FIELD(self, s32 *, 0x128), 0xC);
+    temp_f1 = lbl_11_rodata_12D4 * GetObjectParamFloat(M2C_FIELD(self, s32 *, 0x128), 0xC);
     M2C_FIELD(self, s32 *, 0x1B0) = (s32) (temp_f1 / lbl_11_rodata_12D8);
-    M2C_FIELD(self, s32 *, 0x1B4) = (s32) ((lbl_11_rodata_12D4 * fn_11_38D38(M2C_FIELD(self, s32 *, 0x128), 0xB)) / lbl_11_rodata_12D8);
+    M2C_FIELD(self, s32 *, 0x1B4) = (s32) ((lbl_11_rodata_12D4 * GetObjectParamFloat(M2C_FIELD(self, s32 *, 0x128), 0xB)) / lbl_11_rodata_12D8);
     M2C_FIELD(self, f32 *, 0x1B8) = (f32) lbl_11_rodata_12A8;
     M2C_FIELD(self, s16 *, 0x12E) = 0;
     M2C_FIELD(self, f32 *, 0x1BC) = (f32) lbl_11_rodata_12A8;
@@ -55,7 +55,7 @@ void InitObjectM(u8 * __restrict arg0, s32 arg1) {
     M2C_FIELD(self, u16 *, 6) = (u16) (M2C_FIELD(self, u16 *, 6) | 1);
     M2C_FIELD(self, u16 *, 6) = (u16) (M2C_FIELD(self, u16 *, 6) & 0xFFFFFFFD);
     M2C_FIELD(self, s8 *, 4) = 4;
-    fn_80127D0C(self + 0x100, (s32) self, (s32) &fn_11_29D40);
+    fn_80127D0C(self + 0x100, (s32) self, (s32) &UpdateObjectMTick);
     fn_801278A0(M2C_FIELD(self, u32 *, 0x100));
     M2C_FIELD(self, s8 *, 0xAC) = 2;
     M2C_FIELD(self, s32 *, 0x94) = GameRand16__Fi(3);

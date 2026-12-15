@@ -14,14 +14,14 @@ extern void *fn_8001F194(u16);
 extern void fn_800D12C0(void *, u16, void *, void *, s32);
 extern void fn_800D335C(void *, s32, s32, u32, void *, s32, s32, s32, f32);
 extern void fn_8001FDE0(void *);
-extern void fn_11_3607C(s32, s16, void *, void *, s32);
+extern void SpawnScenarioChildObject(s32, s16, void *, void *, s32);
 extern void *lbl_80386450;
 extern f32 lbl_11_rodata_B40[];
 extern f32 lbl_11_rodata_B50[];
 extern f32 lbl_11_rodata_B54[];
 extern f32 lbl_11_rodata_B58[];
 extern f64 lbl_11_rodata_B60[];
-extern f32 lbl_80385B08[];
+extern f32 FrameDeltaTime[];
 
 void InitFallingObjectChild(u8 *a) {
     u8 sp8;
@@ -33,7 +33,7 @@ void InitFallingObjectChild(u8 *a) {
     fn_8015E874(a + 0x80, a + 0x80, a + 0x110);
     fn_8015E874(a + 0x110, a + 0x110, a + 0x120);
     if (*(s32 *)(a + 0x34) == 0) {
-        *(f32 *)(a + 0x104) = *(f32 *)(a + 0x104) - lbl_80385B08[0];
+        *(f32 *)(a + 0x104) = *(f32 *)(a + 0x104) - FrameDeltaTime[0];
         if (*(f32 *)(a + 0x104) < lbl_11_rodata_B50[0]) {
             if (*(s32 *)(a + 0x108) >= 0) {
                 SelectEntryByIndex(0, *(s32 *)(a + 0x100), a + 0x80);
@@ -76,7 +76,7 @@ void InitFallingObjectChild(u8 *a) {
         return;
     }
     if (*(s16 *)(a + 0xDE) <= 0) {
-        fn_11_3607C(*(s32 *)(a + 0x10), *(s16 *)(a + 0xF4), a + 0x80, a + 0x90, 0);
+        SpawnScenarioChildObject(*(s32 *)(a + 0x10), *(s16 *)(a + 0xF4), a + 0x80, a + 0x90, 0);
         RemoveObjectChildren(ObjectArena, a);
         fn_8003CFD0(ObjectArena, a);
     }

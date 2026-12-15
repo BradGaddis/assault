@@ -7,7 +7,7 @@ s16 GetObjectTypeId(s32);                               /* extern */
 u32 GetTableValueForObjectB(s32);                               /* extern */
 void SetObjectParam(void *, s32);                      /* extern */
 void InitAttackParams(void *, s32);                      /* extern */
-f32 fn_11_38D38(s32, s32);                          /* extern */
+f32 GetObjectParamFloat(s32, s32);                          /* extern */
 void SetObjectIdFromParam(void *, s32, u32);                 /* extern */
 void SamplePositionCurve(s32, void *);                      /* extern */
 void fn_800950A4(void *, s32, void *, void *);              /* extern */
@@ -15,11 +15,11 @@ void fn_80127D0C(void *, void *, void *);           /* extern */
 void fn_801278A0(u32);                              /* extern */
 s32 fn_80015AB8(s32);                               /* extern */
 void fn_8003D75C(void *);                           /* extern */
-void fn_11_13240();                                 /* extern */
+void UpdatePlayerAttack();                                 /* extern */
 void FreePickupNode();                                 /* extern */
 void DrawPickupNode();                                 /* extern */
 void UpdatePickupNode();                                 /* extern */
-void fn_11_1734C();                                 /* extern */
+void ApplyEnemyDeathImpulse();                                 /* extern */
 extern const f32 lbl_11_rodata_CBC;
 extern f32 lbl_11_rodata_CD0;
 extern f32 lbl_11_rodata_CD4;
@@ -148,13 +148,13 @@ void InitPickupNode(u8 *arg0, s32 arg1) {
     flags = M2C_FIELD(arg0, u16 *, 0xC8);
     flags |= 0xC000;
     M2C_FIELD(arg0, u16 *, 0xC8) = flags;
-    M2C_FIELD(arg0, void **, 0xC4) = (void *) fn_11_1734C;
+    M2C_FIELD(arg0, void **, 0xC4) = (void *) ApplyEnemyDeathImpulse;
     M2C_FIELD(arg0, s32 *, 0x1B8) = 0;
     M2C_FIELD(arg0, s32 *, 0x1B4) = 0;
     M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
     SetObjectIdFromParam(arg0, M2C_FIELD(arg0, s32 *, 0x128), flags);
-    M2C_FIELD(arg0, s32 *, 0x1C0) = (s32) (lbl_11_rodata_CD0 * fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 0xC) / lbl_11_rodata_CD4);
-    M2C_FIELD(arg0, s32 *, 0x1C4) = (s32) (lbl_11_rodata_CD0 * fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 0xB) / lbl_11_rodata_CD4);
+    M2C_FIELD(arg0, s32 *, 0x1C0) = (s32) (lbl_11_rodata_CD0 * GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 0xC) / lbl_11_rodata_CD4);
+    M2C_FIELD(arg0, s32 *, 0x1C4) = (s32) (lbl_11_rodata_CD0 * GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 0xB) / lbl_11_rodata_CD4);
     M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_11_rodata_CBC;
     M2C_FIELD(arg0, s16 *, 0x12E) = 0;
     M2C_FIELD(arg0, f32 *, 0x1DC) = lbl_11_rodata_CBC;
@@ -166,7 +166,7 @@ void InitPickupNode(u8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, u16 *, 6) = M2C_FIELD(arg0, u16 *, 6) | 1;
     M2C_FIELD(arg0, u16 *, 6) = M2C_FIELD(arg0, u16 *, 6) & 0xFFFFFFFD;
     M2C_FIELD(arg0, u8 *, 4) = 4;
-    fn_80127D0C(arg0 + 0x100, arg0, (void *) fn_11_13240);
+    fn_80127D0C(arg0 + 0x100, arg0, (void *) UpdatePlayerAttack);
     fn_801278A0(M2C_FIELD(arg0, u32 *, 0x100));
     M2C_FIELD(arg0, u8 *, 0xAC) = 2;
     M2C_FIELD(arg0, s32 *, 0x94) = fn_80015AB8(3);

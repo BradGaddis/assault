@@ -31,7 +31,7 @@ extern const f32 lbl_11_rodata_9C8[];
 extern const f32 lbl_11_rodata_9CC[];
 extern const f32 lbl_11_rodata_9D0[];
 extern u8 lbl_11_rodata_9A8[];
-extern const f32 lbl_80385B08[];
+extern const f32 FrameDeltaTime[];
 
 extern f32 fn_80065284(void *, Res *, f32, s32, s32);
 extern void RotateTowardTarget(u8 *, u8 *, void *);
@@ -44,7 +44,7 @@ extern void fn_800D335C(void *, void *, void *, s32, void *, void *, s32, f32, s
 extern void fn_800D1834(void *, void *, s32);
 extern void fn_800D32DC(void *__restrict, u32, f32, f32);
 extern void fn_800D255C(void *, const f32 *, f32, f32, f32);
-extern void fn_11_3B2EC(u8 *, void *, u8 *, u8 *);
+extern void UpdateProjectileEffect(u8 *, void *, u8 *, u8 *);
 
 void UpdateColorProjectile(u8 *p) {
     Res r;
@@ -93,7 +93,7 @@ void UpdateColorProjectile(u8 *p) {
             d += 0xFFFF0000;
         }
         *(s32 *) (p + 0x110) = d;
-        *(f32 *) (p + 0x114) += lbl_80385B08[0];
+        *(f32 *) (p + 0x114) += FrameDeltaTime[0];
         break;
     }
 
@@ -134,5 +134,5 @@ void UpdateColorProjectile(u8 *p) {
         }
     }
 
-    fn_11_3B2EC(p, *(void **) (p + 0x100), p + 0x138, p + 0x140);
+    UpdateProjectileEffect(p, *(void **) (p + 0x100), p + 0x138, p + 0x140);
 }

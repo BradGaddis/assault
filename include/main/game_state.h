@@ -11,15 +11,27 @@
 
 /* FrameRate (DOL .sbss 0x80385AF4), frames per second.
  *
- * InitObjectSystem (fn_8003AF6C, called from main at 0x8000E0C0) sets it to 30
- * at boot and InitScenarioManager sets it to 30 again.  It is a runtime global,
- * not a constant: UpdateMissionEffect and UpdateMissionSoundSeqA read it every
- * frame.  Timing code turns it into a per-frame fixed-point step by dividing
- * 0x10000 (fn_11_5CDC, fn_11_FB70), 0x20000 (BallisticProjectileTick,
+ * InitObjectSystem (called from main at 0x8000E0C0) sets it to 30 at boot and
+ * InitScenarioManager sets it to 30 again.  It is a runtime global, not a
+ * constant: UpdateMissionEffect and UpdateMissionSoundSeqA read it every frame.
+ * Timing code turns it into a per-frame fixed-point step by dividing 0x10000
+ * (fn_11_5CDC, fn_11_FB70), 0x20000 (BallisticProjectileTick,
  * HomingProjectileTick) or 0x20000 / 4 (fn_11_FB70) by it. */
-extern u32 lbl_80385AF4[];
+extern u32 FrameRate[];
 
-/* SetGameOption (fn_80177900), the game-wide option switchboard.
+/* FrameDeltaTime (DOL .sbss 0x80385B08), seconds per frame.
+ *
+ * Recomputes as 1.0f / FrameRate (fn_8003AEB0 writes it that way; the default
+ * 30 fps gives 0.016666668).  Every per-frame timer integration in m8 scales
+ * its step by this value instead of assuming a fixed frame time: the scenario
+ * stage clock/elapsed pair (UpdateMissionTimers, UpdateScenarioManager), the
+ * countdown timers, projectile steps and effect fades.  The neighbouring
+ * members of the same .sbss block are the fixed-point variants
+ * (0x80385AFC = 0x3C00 / FrameRate, 0x80385B00 = 60 / FrameRate,
+ * 0x80385B04 = 0x10000 / FrameRate). */
+extern f32 FrameDeltaTime[];
+
+/* SetGameOption (DOL .text 0x80177900), the game-wide option switchboard.
  *
  * One large switch over `id`; `value` is stored either raw or as (value == 1)
  * into the renderer's .sdata/.sbss block at 0x80385938..0x80385968 and
@@ -40,16 +52,16 @@ extern u32 lbl_80385AF4[];
  * Option 3 drives the play clock in fn_80169B54: while lbl_8038593C is set it
  * accumulates the elapsed seconds in lbl_80386974 and wraps at 0x12C0 (80
  * minutes).  Pausing (fn_8009FA68) clears it, unpausing (fn_80058CC4) and the
- * stage reset fn_8001D4F8 set it. */
-void fn_80177900(s32 id, s32 value);
+ * stage reset ResetStageState set it. */
+void SetGameOption(s32 id, s32 value);
 
-/* SetMotorCueEnabled (fn_801263D0).
+/* SetMotorCueEnabled (DOL .text 0x801263D0).
  *
  * Writes (flag == 1) into the enable byte (+0x02) of motor/rumble cue slot
- * `slot & 3` in MotorCueSlots (lbl_802DD4C0, four 0xC-byte slots, one per
- * controller).  StartMotorCue and UpdateMotorCues skip disabled slots.  The
- * only caller is InitScenarioManager, which enables slot 0 from
+ * `slot & 3` in MotorCueSlots (DOL .bss 0x802DD4C0, four 0xC-byte slots, one
+ * per controller).  StartMotorCue and UpdateMotorCues skip disabled slots.
+ * The only caller is InitScenarioManager, which enables slot 0 from
  * ScenarioState[SCENARIO_SLOT0_ENABLE_OFFSET]. */
-void fn_801263D0(s32 slot, u32 flag);
+void SetMotorCueEnabled(s32 slot, u32 flag);
 
 #endif // MAIN_GAME_STATE_H

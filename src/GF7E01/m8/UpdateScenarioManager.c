@@ -1,58 +1,23 @@
 #include "dolphin/types.h"
 #include "main/game_object.h"
 #include "main/game_state.h"
+#include "m8/m8_data.h"
 #include "m8/m8_scenario.h"
 
-extern u8 lbl_802A2D20[];
-extern u8 lbl_80223560[];
-extern const f32 lbl_11_rodata_348[];
-extern const f32 lbl_11_rodata_34C[];
-extern f32 lbl_80385B08[];
-
-extern void fn_8001DCD4(void);
-extern void fn_8001D398(s32);
-extern s32 fn_8001AF34(void);
-extern s32 fn_80059138(s32);
-extern void fn_80057E9C(void);
-extern void fn_8003E878(s32);
-extern void fn_8003E828(s32);
-extern void fn_8010C758(void);
-extern void fn_80114454(void);
-extern void fn_8001D4F8(void);
-extern void fn_8001D100(f32);
-extern void fn_8001E04C(void);
-extern void fn_80073C40(void);
-extern void fn_8001D458(s32);
-extern s32 fn_8003AB80(void *, void *, s32);
-extern s32 fn_800796A4(s32, s32, s32, void *, void *, s32);
-extern void fn_80042068(s32, s32, s32, f32);
-extern void fn_80042DE4(s32, s32, void *, f32);
-extern void fn_80040EFC(s32, s32, f32);
-extern void fn_800B4028(void);
-extern void fn_8007323C(s32);
-extern void fn_80096ECC(void);
-extern void fn_8008FD50(s32, s32);
-extern void fn_801143CC(void);
-extern s32 fn_8011442C(void);
-extern void fn_80114188(void);
-extern s32 fn_80114404(void);
-extern void fn_800A9C40(s32);
-extern void StartMissionStage(ScenarioManagerObj *);
-extern void fn_11_31198(s32);
-extern void GetPlayerTransform(void *, void *, void *);
-
 void UpdateScenarioManager(ScenarioManagerObj *self) {
-    u8 sp8[8];
-    u8 sp10[12];
-    u8 sp1c[12];
-    u8 *p;
+    u8 actorAngles[8];
+    u8 playerRot[12];
+    u8 playerPos[12];
+    GameObjectHeader *p;
     s32 mode;
     s32 res;
     s32 ret;
+    s32 stageId;
+    f32 rate;
 
-    fn_8001DCD4();
+    UpdateMissionTimers();
     if (ScenarioState[SCENARIO_STAGE_END_FLAG_OFFSET] != 0) {
-        fn_8001D398(7);
+        SetScenarioPhase(7);
         return;
     }
     if (*(u16 *) (ScenarioState + SCENARIO_FLAGS_OFFSET) == 0) {
@@ -64,8 +29,8 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
     /* One-shot: create the stage timer objects once the stage is live and no
      * mission object is left in the 0x60-slot table. */
     if (ScenarioStageActive[0] != 0) {
-        if (fn_8001AF34() <= 0 && fn_80059138(0x1000) != 0) {
-            fn_80057E9C();
+        if (CountActiveMissionObjects() <= 0 && GetPlayerPressingButton(SCENARIO_TIMER_PROMPT_BUTTON) != 0) {
+            CreateStageTimerObjects();
         }
     }
     if (*(u16 *) (ScenarioState + SCENARIO_FLAGS_OFFSET) & SCENARIO_FLAG_PAUSED) {
@@ -73,13 +38,13 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
     }
     switch (self->state) {
     case 0:
-        fn_8001D398(1);
+        SetScenarioPhase(1);
         *(u32 *) (ScenarioState + SCENARIO_MISSION_COUNTER_OFFSET) = 0;
         StartMissionStage(self);
-        fn_8003E878(0);
-        fn_8003E828(0);
-        fn_8010C758();
-        fn_80114454();
+        SetPlayerObjectVisible(0);
+        SetPlayerObjectActive(0);
+        ResetScreenFlash();
+        ResetStageFade();
         (self->step)++;
         self->state = 1;
         self->step = 0;
@@ -87,47 +52,48 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
         if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] < 3) {
             break;
         }
-        fn_8003E878(1);
-        fn_8001D398(4);
-        fn_8001D398(5);
+        SetPlayerObjectVisible(1);
+        SetScenarioPhase(4);
+        SetScenarioPhase(5);
         self->state = 2;
         self->step = 0;
         break;
     case 2:
         switch (self->step) {
         case 0:
-            fn_8003E828(1);
+            SetPlayerObjectActive(1);
             ScenarioStageActive[0] = 1;
-            fn_8001D4F8();
+            ResetStageState();
             *(u16 *) (ScenarioState + SCENARIO_FLAGS_OFFSET) = 0;
-            lbl_802A2D20[0xB8] = 0;
+            BattleState[BATTLE_RESULT_READY_OFFSET] = 0;
             (self->step)++;
             /* fallthrough */
         case 1:
             if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] == 5) {
                 ScenarioStageActive[0] = 1;
-                *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) += lbl_80385B08[0];
-                if (*(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) > lbl_11_rodata_34C[0]) {
-                    *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) = lbl_11_rodata_34C[0];
+                *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) += (rate = FrameDeltaTime[0]);
+                if (*(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) > 360000.0f) {
+                    *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_OFFSET) = 360000.0f;
                 }
-                *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) -= lbl_80385B08[0];
-                if (*(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) < lbl_11_rodata_348[0]) {
-                    *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) = lbl_11_rodata_348[0];
+                *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) -= rate;
+                if (*(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) < 0.0f) {
+                    *(f32 *) (ScenarioState + SCENARIO_STAGE_TIME_REMAIN_OFFSET) = 0.0f;
                 }
-                p = *(u8 **) ScenarioState;
-                if (p != 0 && *(u32 *) p == *(u32 *) (ScenarioState + 4)) {
+                p = *(GameObjectHeader **) (ScenarioState + SCENARIO_WATCH_OBJECT_OFFSET);
+                if (p != NULL && p->link == *(u32 *) (ScenarioState + SCENARIO_WATCH_LINK_OFFSET)) {
+                    p = *(GameObjectHeader **) (ScenarioState + SCENARIO_WATCH_OBJECT_OFFSET);
                 } else {
-                    p = 0;
+                    p = NULL;
                 }
                 if (p == 0) {
-                    fn_8001D100(lbl_11_rodata_348[0]);
+                    RequestStageEnd(0.0f);
                 }
             } else {
                 ScenarioStageActive[0] = 0;
                 if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] >= 6) {
-                    if (lbl_802A2D20[0xA8] != 0) {
+                    if (BattleState[BATTLE_STAGE_END_PENDING_OFFSET] != 0) {
                         if (ScenarioState[SCENARIO_STAGE_ID_OFFSET] == 0x19 || ScenarioState[SCENARIO_STAGE_ID_OFFSET] == 0x1A) {
-                            if (*(s16 *) (ScenarioState + 0x1C) > 0) {
+                            if (*(s16 *) (ScenarioState + SCENARIO_RECORD_AMMO_OFFSET) > 0) {
                                 self->state = 9;
                                 self->step = 0;
                                 break;
@@ -152,15 +118,18 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
     case 3:
         switch (self->step) {
         case 0:
-            if (*(u8 *) (ScenarioState + 0x16F) & 2) {
+            if ((ScenarioState[SCENARIO_STAGE_ENDING_OFFSET] >> 1) & 1) {
                 break;
             }
-            *(f32 *) (lbl_802A2D20 + 0xB4) -= lbl_80385B08[0];
-            if (*(f32 *) (lbl_802A2D20 + 0xB4) <= lbl_11_rodata_348[0]) {
-                *(f32 *) (lbl_802A2D20 + 0xB4) = lbl_11_rodata_348[0];
+            rate = FrameDeltaTime[0];
+            *(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) -= rate;
+            if (*(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) <= 0.0f) {
+                *(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) = 0.0f;
+                SetScenarioPhase(7);
+                (self->step)++;
+            } else {
+                break;
             }
-            fn_8001D398(7);
-            (self->step)++;
             /* fallthrough */
         case 1:
             if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] < 9) {
@@ -176,36 +145,58 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
     case 4:
         switch (self->step) {
         case 0:
-            if (*(s8 *) lbl_802A2D20 <= 0) {
-                lbl_802A2D20[1] = 1;
+            if (*(s8 *) BattleState <= 0) {
+                BattleState[1] = 1;
             }
-            if (*(u8 *) (ScenarioState + 0x16F) & 2) {
+            if ((ScenarioState[SCENARIO_STAGE_ENDING_OFFSET] >> 1) & 1) {
                 break;
             }
-            if (*(s8 *) lbl_802A2D20 <= 0) {
-                fn_8008FD50(6, 2);
+            if (*(s8 *) BattleState <= 0) {
+                SetMissionResultScreen(6, 2);
             }
             (self->step)++;
             /* fallthrough */
         case 1:
-            *(f32 *) (lbl_802A2D20 + 0xB4) -= lbl_80385B08[0];
-            if (*(f32 *) (lbl_802A2D20 + 0xB4) <= lbl_11_rodata_348[0]) {
-                *(f32 *) (lbl_802A2D20 + 0xB4) = lbl_11_rodata_348[0];
+            rate = FrameDeltaTime[0];
+            *(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) -= rate;
+            if (*(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) <= 0.0f) {
+                *(f32 *) (BattleState + BATTLE_STAGE_END_DELAY_OFFSET) = 0.0f;
+                if (*(s16 *) (ScenarioState + SCENARIO_RECORD_HP_OFFSET) > 0 || *(s16 *) (ScenarioState + SCENARIO_RECORD_AMMO_OFFSET) > 0) {
+                    *(u16 *) (ScenarioState + SCENARIO_STAGE_FLAGS_OFFSET) |= SCENARIO_FLAG_STAGE_DONE;
+                    BeginStageFadeOut();
+                    self->step = 2;
+                    break;
+                }
+                self->state = 6;
+                self->step = 0;
             }
-            if (*(s16 *) (ScenarioState + 0x18) > 0 || *(s16 *) (ScenarioState + 0x1C) > 0) {
-                *(u16 *) (ScenarioState + 0x14A) |= 0x400;
-                fn_80114188();
-                self->step = 2;
+            break;
+        case 2:
+            if (IsStageFadeOutRunning() == 0) {
+                self->state = 6;
+                self->step = 0;
+            }
+            break;
+        }
+        break;
+    case 9:
+        switch (self->step) {
+        case 0:
+            if (*(s8 *) BattleState <= 0) {
+                BattleState[1] = 1;
+            }
+            SetSessionResultId(0x21);
+            SetScenarioPhase(1);
+            BeginStageFadeOut();
+            (self->step)++;
+            break;
+        default:
+            if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] < 3) {
                 break;
             }
             self->state = 6;
             self->step = 0;
-            break;
-        case 2:
-            if (fn_80114404() == 0) {
-                self->state = 6;
-                self->step = 0;
-            }
+            ResetStageFade();
             break;
         }
         break;
@@ -214,70 +205,74 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
         case 0:
             RemoveObjectChildren(ObjectArena, *(s32 *) (ScenarioState + SCENARIO_MISSION_OBJ_17C_OFFSET));
             RemoveObjectChildren(ObjectArena, *(s32 *) (ScenarioState + SCENARIO_MISSION_OBJ_188_OFFSET));
-            fn_8001E04C();
-            if (*(s8 *) lbl_802A2D20 <= 0) {
+            AdvanceMissionRound();
+            if (*(s8 *) BattleState <= 0) {
                 self->state = 7;
                 self->step = 0;
                 break;
             }
-            lbl_802A2D20[0] -= 1;
-            ScenarioState[0x15] = lbl_802A2D20[0];
-            fn_80073C40();
-            if (*(s8 *) lbl_802A2D20 >= 0) {
-                fn_8001D458(0);
-                ScenarioState[0x15] = lbl_802A2D20[0];
-                GetPlayerTransform(sp10, sp1c, lbl_802A2D20);
-                if (lbl_80223560[ScenarioState[SCENARIO_STAGE_ID_OFFSET] * 0x14 + 6] & 4) {
+            BattleState[0] -= 1;
+            ScenarioState[SCENARIO_PLAYER_LIVES_OFFSET] = BattleState[0];
+            ResetPlayerObjects();
+            res = 0;
+            if (*(s8 *) BattleState >= 0) {
+                ResetPlayerRecord(0);
+                ScenarioState[SCENARIO_PLAYER_LIVES_OFFSET] = BattleState[0];
+                GetPlayerTransform((f32 *) playerPos, (u32 *) playerRot, BattleState);
+                if (StageInfoTable[ScenarioState[SCENARIO_STAGE_ID_OFFSET] * 0x14 + 6] & 4) {
                     mode = 1;
-                } else if (lbl_80223560[ScenarioState[SCENARIO_STAGE_ID_OFFSET] * 0x14 + 6] & 2) {
+                } else if (StageInfoTable[ScenarioState[SCENARIO_STAGE_ID_OFFSET] * 0x14 + 6] & 2) {
                     mode = 3;
                 } else {
                     mode = 0;
                 }
                 if (mode != 0) {
-                    res = fn_8003AB80(sp10, sp1c, mode);
+                    res = SpawnStageWeaponObject(playerPos, playerRot, mode);
                     if (res == 0) {
                         mode = 0;
                     }
                 }
-                *(s16 *) (sp8 + 0) = (s16) *(s32 *) (sp1c + 0);
-                *(s16 *) (sp8 + 2) = (s16) *(s32 *) (sp1c + 4);
-                *(s16 *) (sp8 + 4) = (s16) *(s32 *) (sp1c + 8);
-                ret = fn_800796A4(*(s32 *) (ScenarioState + SCENARIO_MISSION_OBJ_17C_OFFSET), 0, ScenarioState[0x143],
-                                  sp10, sp8, res);
+                *(s16 *) (actorAngles + 0) = (s16) *(s32 *) (playerRot + 0);
+                *(s16 *) (actorAngles + 2) = (s16) *(s32 *) (playerRot + 4);
+                *(s16 *) (actorAngles + 4) = (s16) *(s32 *) (playerRot + 8);
+                ret = SpawnPlayerActor(*(s32 *) (ScenarioState + SCENARIO_MISSION_OBJ_17C_OFFSET), 0, ScenarioState[SCENARIO_PLAYER_ACTOR_VARIANT_OFFSET],
+                                  playerPos, actorAngles, res);
                 switch (mode) {
                 case 1:
-                    fn_80042068(0, res, 0, lbl_11_rodata_348[0]);
+                    AttachWeaponTrailA(0, res, 0, 0.0f);
                     break;
                 case 3:
-                    fn_80042DE4(0, res, (void *) lbl_11_rodata_348, lbl_11_rodata_348[0]);
+                    AttachWeaponTrailB(0, res, ZeroFloat[0]);
                     break;
+                case 0:
                 default:
-                    fn_80040EFC(0, ret, lbl_11_rodata_348[0]);
+                    AttachWeaponTrailDefault(0, ret, 0.0f);
                     break;
                 }
-                fn_8003E828(1);
-                fn_8003E878(1);
-                (self->step)++;
             }
+            SetPlayerObjectActive(1);
+            SetPlayerObjectVisible(1);
+            (self->step)++;
             break;
         case 1:
-            fn_11_31198(0);
-            fn_800B4028();
-            fn_8010C758();
-            fn_80114454();
-            fn_8007323C(0);
-            fn_8007323C(1);
-            fn_80096ECC();
-            fn_8008FD50(7, 0);
-            fn_80177900(3, 1);
-            if (ScenarioState[SCENARIO_STAGE_ID_OFFSET] < 11) {
-                if (ScenarioState[SCENARIO_STAGE_ID_OFFSET] >= 9) {
-                    ScenarioState[0x154] = 1;
-                }
+            ResetSpawnNodeTable(0);
+            ResetBattleDisplay();
+            ResetScreenFlash();
+            ResetStageFade();
+            SetupPlayerForStage(0);
+            SetupPlayerForStage(1);
+            AdvanceBossPhase();
+            SetMissionResultScreen(7, 0);
+            SetGameOption(3, 1);
+            stageId = ScenarioState[SCENARIO_STAGE_ID_OFFSET];
+            switch (stageId) {
+            case 9:
+            case 10:
+                ScenarioState[SCENARIO_PLAYER_NO_DEATH_OFFSET] = 1;
+                break;
             }
-            fn_8001D398(4);
-            fn_8001D398(5);
+            SetScenarioPhase(4);
+            SetScenarioPhase(5);
             self->state = 2;
             self->step = 0;
             break;
@@ -286,33 +281,15 @@ void UpdateScenarioManager(ScenarioManagerObj *self) {
     case 7:
         switch (self->step) {
         case 0:
-            *(u16 *) (ScenarioState + 0x14A) |= 0x400;
-            fn_801143CC();
+            *(u16 *) (ScenarioState + SCENARIO_STAGE_FLAGS_OFFSET) |= SCENARIO_FLAG_STAGE_DONE;
+            BeginStageFadeIn();
             (self->step)++;
             /* fallthrough */
         case 1:
-            if (fn_8011442C() == 0) {
-                fn_8001D398(7);
+            if (IsStageFadeInRunning() == 0) {
+                SetScenarioPhase(7);
             }
             break;
-        }
-        break;
-    case 9:
-        if (self->step == 0) {
-            if (*(s8 *) lbl_802A2D20 <= 0) {
-                lbl_802A2D20[1] = 1;
-            }
-            fn_800A9C40(0x21);
-            fn_8001D398(1);
-            fn_80114188();
-            (self->step)++;
-        } else {
-            if (ScenarioState[SCENARIO_STAGE_PHASE_OFFSET] < 3) {
-                break;
-            }
-            self->state = 6;
-            self->step = 0;
-            fn_80114454();
         }
         break;
     }

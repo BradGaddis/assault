@@ -5,7 +5,7 @@
 extern M2C_UNK fn_8001DA20();
 extern M2C_UNK fn_8015E8A8();
 extern M2C_UNK fn_8002010C();
-extern M2C_UNK fn_11_5CDC();
+extern M2C_UNK UpdateProximityAuraEffect();
 extern M2C_UNK PlayMissionSoundSeqB();
 extern M2C_UNK fn_8001F4C0();
 extern M2C_UNK fn_8015F068();
@@ -18,12 +18,12 @@ __declspec(section ".data") extern f32 lbl_11_rodata_730;
 __declspec(section ".data") extern f32 lbl_11_rodata_734;
 __declspec(section ".data") extern f32 lbl_11_rodata_738;
 __declspec(section ".data") extern f32 lbl_80385AA8;
-__declspec(section ".data") extern f32 lbl_80385B08;
+__declspec(section ".data") extern f32 FrameDeltaTime;
 __declspec(section ".data") extern const f32 lbl_11_rodata_6F8[];
 __declspec(section ".data") extern const f64 lbl_11_rodata_720[];
 __declspec(section ".data") extern const f64 lbl_11_rodata_728[];
 __declspec(section ".data") extern const f64 lbl_11_rodata_740[];
-extern s32 lbl_80385AF4;
+extern s32 FrameRate;
 extern u8 lbl_80385C90;
 
 asm void UpdateMissionSoundSeqA(u8 *arg0)
@@ -40,10 +40,10 @@ asm void UpdateMissionSoundSeqA(u8 *arg0)
     stw r30, 0x58(r1)
     stw r29, 0x54(r1)
     mr r29, r3
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     lfs f2, 0x110(r29)
     lis r3, lbl_11_rodata_718@ha
-    lfs f1, lbl_80385B08@l(r4)
+    lfs f1, FrameDeltaTime@l(r4)
     lfs f0, lbl_11_rodata_718@l(r3)
     fsubs f1, f2, f1
     stfs f1, 0x110(r29)
@@ -166,9 +166,9 @@ asm void UpdateMissionSoundSeqA(u8 *arg0)
     li r4, 0x4
     li r5, 0x3f
     bl fn_8002010C
-    lis r4, fn_11_5CDC@ha
+    lis r4, UpdateProximityAuraEffect@ha
     lis r3, PlayMissionSoundSeqB@ha
-    addi r0, r4, fn_11_5CDC@l
+    addi r0, r4, UpdateProximityAuraEffect@l
     li r5, 0x569
     stw r0, 0x20(r31)
     addi r4, r3, PlayMissionSoundSeqB@l
@@ -236,19 +236,19 @@ asm void UpdateMissionSoundSeqA(u8 *arg0)
     beq @13
     extsh. r0, r3
     ble @14
-    lis r4, lbl_80385B08@ha
+    lis r4, FrameDeltaTime@ha
     lis r3, lbl_11_rodata_718@ha
     lfs f2, 0x148(r29)
-    lfs f1, lbl_80385B08@l(r4)
+    lfs f1, FrameDeltaTime@l(r4)
     lfs f0, lbl_11_rodata_718@l(r3)
     fsubs f1, f2, f1
     stfs f1, 0x148(r29)
     lfs f1, 0x148(r29)
     fcmpo cr0, f1, f0
     bge @13
-    lis r3, lbl_80385AF4@ha
+    lis r3, FrameRate@ha
     lis r4, 0x2
-    lwz r0, lbl_80385AF4@l(r3)
+    lwz r0, FrameRate@l(r3)
     addi r3, r4, -0x8000
     lwz r5, 0x104(r29)
     divw r0, r3, r0
@@ -261,9 +261,9 @@ asm void UpdateMissionSoundSeqA(u8 *arg0)
     sth r0, 0x14c(r29)
     b @13
 @14:
-    lis r3, lbl_80385AF4@ha
+    lis r3, FrameRate@ha
     lis r4, 0x1
-    addi r3, r3, lbl_80385AF4@l
+    addi r3, r3, FrameRate@l
     lwz r0, 0x104(r29)
     lwz r3, 0x0(r3)
     subi r4, r4, 0x4000
@@ -278,8 +278,8 @@ asm void UpdateMissionSoundSeqA(u8 *arg0)
     sth r0, 0x14c(r29)
 @13:
     lwz r0, 0x158(r29)
-    lis r3, lbl_80385AF4@ha
-    addi r4, r3, lbl_80385AF4@l
+    lis r3, FrameRate@ha
+    addi r4, r3, FrameRate@l
     lwz r5, 0x154(r29)
     mulli r3, r0, 0x3c
     lwz r0, 0x0(r4)

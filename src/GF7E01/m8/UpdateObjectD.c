@@ -2,12 +2,12 @@
 
 /* array form: retail addresses this with HA/LO; a plain extern emits SDA21,
    which dtk cannot write into a REL */
-extern f32 lbl_80385B08[];
+extern f32 FrameDeltaTime[];
 extern void UpdateObjectEffect(void *self, u32 f);
 extern void fn_8001FDE0(void *self);
-extern void fn_11_12628(void *self);
+extern void UpdateObjectDState(void *self);
 extern void fn_8001F770(void *self);
-extern void fn_11_11AF0(void *self);
+extern void UpdateObjectDAttack(void *self);
 extern void KillCheckAndDespawn(void *self, u32 f);
 extern f32 fn_8015ECE4(void *p);
 extern void fn_8015E904(void *a, void *b);
@@ -55,24 +55,24 @@ void UpdateObjectD(S *self)
     default:
     case 6:
     case 8:
-        fn_11_12628(self);
+        UpdateObjectDState(self);
         fn_8001F770(self);
         break;
     case 0x104:
-        fn_11_11AF0(self);
+        UpdateObjectDAttack(self);
         fn_8001F770(self);
         break;
     case 7:
-        fn_11_11AF0(self);
+        UpdateObjectDAttack(self);
         break;
     }
     f1 = fn_8015ECE4(self->obj170);
-    f2 = lbl_80385B08[0];
+    f2 = FrameDeltaTime[0];
     f0 = self->f1a0 * f2;
     if (f1 > f0) {
         fn_8015E904(self->obj170, self->obj170);
         f1 = self->f1a0;
-        f0 = lbl_80385B08[0];
+        f0 = FrameDeltaTime[0];
         f1 = f1 * f0;
         fn_8015E8DC(self->obj170, self->obj170, f1);
         self->f18c = self->f1a0;
@@ -81,7 +81,7 @@ void UpdateObjectD(S *self)
         if (f1 < f0) {
             fn_8015E904(self->obj170, self->obj170);
             f1 = self->f19c;
-            f0 = lbl_80385B08[0];
+            f0 = FrameDeltaTime[0];
             f1 = f1 * f0;
             fn_8015E8DC(self->obj170, self->obj170, f1);
             self->f18c = self->f19c;
@@ -112,7 +112,7 @@ void UpdateObjectD(S *self)
             sp8[2] = f4;
             fn_8015E904(sp8, sp8);
             f0 = self->f190;
-            f1 = f0 * lbl_80385B08[0];
+            f1 = f0 * FrameDeltaTime[0];
             fn_8015E8DC(sp8, sp8, f1);
             fn_8015E874(self->obj180, self->obj180, sp8);
         }

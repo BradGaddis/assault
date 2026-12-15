@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
-extern M2C_UNK fn_11_3607C(); /* extern */
-extern M2C_UNK fn_11_38D38();                  /* extern */
-extern M2C_UNK fn_11_3B74C();                   /* extern */
-extern s32 fn_11_3BD3C();                       /* extern */
+extern M2C_UNK SpawnScenarioChildObject(); /* extern */
+extern M2C_UNK GetObjectParamFloat();                  /* extern */
+extern M2C_UNK SpawnImpactEffect();                   /* extern */
+extern s32 UpdateObjectLifeState();                       /* extern */
 extern s32 GetEffectIdFromEntry();                               /* extern */
 extern f32 GetVisibleTargetDistance();          /* extern */
 extern u8 CheckGroundHeight(); /* extern */
@@ -21,7 +21,7 @@ __declspec(section ".data") extern const f32 lbl_11_rodata_1178;
 __declspec(section ".data") extern f32 lbl_11_rodata_117C;
 __declspec(section ".data") extern f32 lbl_11_rodata_1180;
 __declspec(section ".data") extern f32 lbl_11_rodata_1184;
-extern f32 lbl_80385B08;
+extern f32 FrameDeltaTime;
 
 extern f32 fn_80065284();
 extern f32 fn_80066520();
@@ -111,7 +111,7 @@ block_5:
     if (!(temp_f2 > lbl_11_rodata_1134)) {
         goto block_10;
     }
-    M2C_FIELD(arg0, f32 *, 0x1DC) = (f32) (temp_f2 - lbl_80385B08);
+    M2C_FIELD(arg0, f32 *, 0x1DC) = (f32) (temp_f2 - FrameDeltaTime);
     if (!(M2C_FIELD(arg0, f32 *, 0x1DC) < lbl_11_rodata_1134)) {
         goto block_12;
     }
@@ -137,7 +137,7 @@ block_15:
     if (M2C_FIELD(arg0, u16 *, 0x12E) & 4) {
         goto block_17;
     }
-    temp_f0 = lbl_11_rodata_1180 * lbl_80385B08 * lbl_80385B08;
+    temp_f0 = lbl_11_rodata_1180 * FrameDeltaTime * FrameDeltaTime;
     M2C_FIELD(arg0, f32 *, 0x1A4) -= temp_f0;
     M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x1A4));
     M2C_FIELD(arg0, f32 *, 0x80) = (f32) (M2C_FIELD(arg0, f32 *, 0x80) + M2C_FIELD(arg0, f32 *, 0x1A0));
@@ -228,7 +228,7 @@ block_30:
     if ((u32) (M2C_FIELD(arg0, s32 *, 0x100) & 7) != (u32) (fn_801272A4() & 7)) {
         goto block_32;
     }
-    fn_11_38D38(M2C_FIELD(arg0, s32 *, 0x128), 3);
+    GetObjectParamFloat(M2C_FIELD(arg0, s32 *, 0x128), 3);
     M2C_FIELD(arg0, f32 *, 0x1BC) = GetVisibleTargetDistance(arg0 + 0x80, arg0 + 0x90, M2C_FIELD(arg0, s32 *, 0x1C0), M2C_FIELD(arg0, s32 *, 0x1C4));
 block_32:
     if (M2C_FIELD(arg0, s16 *, 0xDE) > 0) {
@@ -252,10 +252,10 @@ block_35:
     if (!(M2C_FIELD(arg0, u16 *, 0x12E) & 0x40)) {
         goto block_38;
     }
-    fn_11_3607C(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 1);
+    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 1);
     goto block_39;
 block_38:
-    fn_11_3607C(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
+    SpawnScenarioChildObject(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0xF4), arg0 + 0x80, arg0 + 0x90, 0);
 block_39:
     M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFE);
 block_40:
@@ -267,15 +267,15 @@ block_40:
     M2C_FIELD(arg0, s32 *, 0x1B8) = 0;
     M2C_FIELD(arg0, s32 *, 0x1B4) = 0;
     M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+    SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
     RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
     fn_8003CFD0((u32) ObjectArena, (u32) arg0);
     return;
 block_42:
-    if (fn_11_3BD3C(arg0, M2C_FIELD(arg0, s32 *, 0x128)) >= 0) {
+    if (UpdateObjectLifeState(arg0, M2C_FIELD(arg0, s32 *, 0x128)) >= 0) {
         goto block_44;
     }
-    fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+    SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
     RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
     fn_8003CFD0((u32) ObjectArena, (u32) arg0);
     return;
@@ -283,7 +283,7 @@ block_44:
     if (!(M2C_FIELD(arg0, f32 *, 0x84) < lbl_11_rodata_1184)) {
         goto block_46;
     }
-    fn_11_3B74C(arg0, M2C_FIELD(arg0, s32 *, 0x128));
+    SpawnImpactEffect(arg0, M2C_FIELD(arg0, s32 *, 0x128));
     RemoveObjectChildren((u32) ObjectArena, (u32) arg0);
     fn_8003CFD0((u32) ObjectArena, (u32) arg0);
 block_46:

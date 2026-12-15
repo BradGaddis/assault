@@ -2,7 +2,7 @@
 #include "main/game_object.h"
 
 extern void SamplePositionCurve(u32, Vec3 *);
-extern void fn_11_66B4(u32, Vec3 *);
+extern void InitSfxEmitter(u32, Vec3 *);
 
 u32 SpawnSfxEmitter(u32 arg0, u32 arg1) {
     u32 p = (u32) CreateObject(ObjectArena, arg0, -1, 0x150);
@@ -12,7 +12,7 @@ u32 SpawnSfxEmitter(u32 arg0, u32 arg1) {
 
         SamplePositionCurve(arg1, &v);
         *(u32 *) (p + 0x144) = arg1;
-        fn_11_66B4(p, &v);
+        InitSfxEmitter(p, &v);
     }
     return p;
 }
