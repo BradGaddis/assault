@@ -9,125 +9,149 @@
  * ScenarioState is the DOL-owned 0x1AC-byte state block used by the scenario
  * manager.  Only the offsets already identified by ported m8 code are named.
  */
-#define SCENARIO_STATE_SIZE 0x1AC
-#define SCENARIO_STAGE_ID_OFFSET 0x13C
-#define SCENARIO_STAGE_PHASE_OFFSET 0x142
+enum ScenarioStateOffset {
+    SCENARIO_STATE_SIZE = 0x1AC,
+    SCENARIO_STAGE_ID_OFFSET = 0x13C,
+    SCENARIO_STAGE_PHASE_OFFSET = 0x142,
 
-/* Stage-completion watch slot.  +0x00 holds a GameObjectHeader pointer whose
- * +0x00 link word must match +0x04 for the object to count as the live stage
- * object (arena links are reused, so the pair is a stale-pointer guard).
- * UpdateScenarioManager treats a missing/mismatched object as "stage over"
- * and calls RequestStageEnd.  Retail never populates the pair: the m10 stage
- * initialiser (fn_13_CF0) clears both words, so the guard always falls
- * through in the shipped build. */
-#define SCENARIO_WATCH_OBJECT_OFFSET 0x00
-#define SCENARIO_WATCH_LINK_OFFSET 0x04
+    /* Stage-completion watch slot.  +0x00 holds a GameObjectHeader pointer
+     * whose +0x00 link word must match +0x04 for the object to count as the
+     * live stage object (arena links are reused, so the pair is a
+     * stale-pointer guard).  UpdateScenarioManager treats a missing/mismatched
+     * object as "stage over" and calls RequestStageEnd.  Retail never
+     * populates the pair: the m10 stage initialiser (fn_13_CF0) clears both
+     * words, so the guard always falls through in the shipped build. */
+    SCENARIO_WATCH_OBJECT_OFFSET = 0x00,
+    SCENARIO_WATCH_LINK_OFFSET = 0x04,
 
-/* Scenario-state fields reset/read by InitScenarioManager. */
-/* Player-1 rumble option byte.  It is passed as the flag to SetMotorCueEnabled,
- * which stores (flag == 1) into the enable byte of motor cue slot 0 in
- * MotorCueSlots (DOL .bss 0x802DD4C0); when it is 0 rumble is off for that
- * player.  ScenarioState[0x124..0x127] are four independent option bytes (the
- * neighbouring 0x124/0x121/0x126 bytes are copied into spawned actors by
- * fn_800797EC and 0x127 is set to 3 by the mission-actor spawner fn_8007919C).
- * No writer for this byte exists in the shipped DOL text or in m8, so the slot
- * starts out disabled. */
-#define SCENARIO_SLOT0_ENABLE_OFFSET 0x125
+    /* Scenario-state fields reset/read by InitScenarioManager. */
+    /* Player-1 rumble option byte.  It is passed as the flag to
+     * SetMotorCueEnabled, which stores (flag == 1) into the enable byte of
+     * motor cue slot 0 in MotorCueSlots (DOL .bss 0x802DD4C0); when it is 0
+     * rumble is off for that player.  ScenarioState[0x124..0x127] are four
+     * independent option bytes (the neighbouring 0x124/0x121/0x126 bytes are
+     * copied into spawned actors by fn_800797EC and 0x127 is set to 3 by the
+     * mission-actor spawner fn_8007919C).  No writer for this byte exists in
+     * the shipped DOL text or in m8, so the slot starts out disabled. */
+    SCENARIO_SLOT0_ENABLE_OFFSET = 0x125,
 
-/* -------------------------------------------------------------------------
- * Per-player scenario records.
+    /* ---------------------------------------------------------------------
+     * Per-player scenario records.
+     *
+     * The first 0x120 bytes of ScenarioState are four 0x48-byte player
+     * records (fn_8001D3C0 initialises index 0..3 with `index * 0x48`;
+     * fn_80077328 and fn_8003488C walk the same array).  The offsets below
+     * are relative to the first record, which is the one
+     * UpdateScenarioManager uses.
+     *
+     *   0x15  remaining lives / credits, mirrored from the signed
+     *         BattleState[0] by the m10 stage initialiser fn_13_CF0, by the
+     *         round roll-over fn_8001E508 and by UpdateScenarioManager itself
+     *         after it advances the round.  SpawnTimedSpawnObject compares it
+     *         against a per-spawn threshold to scale its output, so it is the
+     *         live player count.
+     *   0x18  current hit points of the object tracked by the record, copied
+     *         from object +0xDE by the HUD sync fn_80077328.
+     *   0x1C  energy / ammo of the tracked object, copied from object +0xEA
+     *         by the same sync (fn_8002C19C treats object +0xEA as the shot
+     *         meter).
+     * --------------------------------------------------------------------- */
+    SCENARIO_PLAYER_LIVES_OFFSET = 0x15,
+    SCENARIO_RECORD_HP_OFFSET = 0x18,
+    SCENARIO_RECORD_AMMO_OFFSET = 0x1C,
+
+    /* Four per-player actor variants (0x143..0x146), filled from the round
+     * table (+0xB of each entry) by AdvanceMissionRound.  UpdateScenarioManager
+     * passes record 0's byte as the third SpawnPlayerActor argument. */
+    SCENARIO_PLAYER_ACTOR_VARIANT_OFFSET = 0x143,
+
+    /* Pause/exit word at 0x148 (see enum ScenarioFlag for its bits). */
+    SCENARIO_FLAGS_OFFSET = 0x148,
+    /* Stage-completion word at 0x14A (the upper half of the 0x148 word pair);
+     * see enum ScenarioFlag for its bits. */
+    SCENARIO_STAGE_FLAGS_OFFSET = 0x14A,
+    /* Stage finished/exit-requested byte.  The stage-complete path sets it to
+     * 1, after which UpdateScenarioManager switches the stage phase to 7 and
+     * returns.  Cleared by the stage reset (ResetStageState) and the full
+     * scenario reset (fn_8000ECC8). */
+    SCENARIO_STAGE_END_FLAG_OFFSET = 0x14C,
+    /* Elapsed stage time / countdown pair, advanced by FrameDeltaTime each
+     * frame while the stage phase is 5 and clamped by the ZeroFloat /
+     * MaxStageTime constants. */
+    SCENARIO_STAGE_TIME_OFFSET = 0x160,
+    SCENARIO_STAGE_TIME_REMAIN_OFFSET = 0x164,
+    /* Frame counter incremented by UpdateScenarioManager while the scenario is
+     * not pausing and reset when a stage starts. */
+    SCENARIO_MISSION_COUNTER_OFFSET = 0x15C,
+    /* First of three 32-bit stage-flag words (0x16C/0x170/0x174).  The stage
+     * reset ResetStageState clears all three (0xC bytes at 0x16C); the
+     * scenario manager only needs to clear word 0 at startup.
+     * The top byte (0x16F) carries the "stage is ending" bit (see
+     * SCENARIO_STAGE_ENDING_FLAG); fn_8001D024 and fn_8001D1FC raise it on
+     * the stage-end paths and UpdateScenarioManager waits for it before
+     * running the result countdown. */
+    SCENARIO_STAGE_FLAG_WORD0_OFFSET = 0x16C,
+    SCENARIO_STAGE_ENDING_OFFSET = 0x16F,
+
+    /* Player survival override.  When it is non-zero the weapon update
+     * fn_8002C19C clamps the player's hit points to 1 instead of 0, so the
+     * player cannot be killed.  fn_8001D5B4 sets it for stages whose per-stage
+     * spawn mode is 0 (except stage 0x14), and UpdateScenarioManager forces it
+     * for stages 9 and 10. */
+    SCENARIO_PLAYER_NO_DEATH_OFFSET = 0x154,
+
+    /* Mission parent-object pointer.  Cleared at scenario-manager init and by
+     * the full scenario reset fn_8001D904; CreateStageTimerObjects uses it as
+     * the CreateObject parent once the stage phase reaches 5. */
+    SCENARIO_MISSION_PARENT_OFFSET = 0x178,
+
+    /* Object-pointer slots in ScenarioState filled by the stage setup
+     * (StartMissionStage) and cleared by the ResetMissionVar* destroy
+     * callbacks.
+     *
+     *   0x17C  0x38-byte object created by StartMissionStage (destroy =
+     *          ResetMissionVar17C)
+     *   0x180  mission object handed to fn_80057378/fn_801272AC/
+     *          SpawnM4BossController
+     *   0x184  0x400-byte mission object container, update =
+     *          TryDespawnScenarioObject, destroy = ResetMissionVar184
+     *   0x188  mission stage object (destroy = ResetMissionVar188), also kept
+     *          at ScenarioManagerObj.stageObject
+     *   0x18C  mission object slots cleared by the full scenario reset
+     *   0x190
+     */
+    SCENARIO_MISSION_OBJ_17C_OFFSET = 0x17C,
+    SCENARIO_MISSION_FLAGS_OFFSET = 0x180,
+    SCENARIO_MISSION_OBJ_184_OFFSET = 0x184,
+    SCENARIO_MISSION_OBJ_188_OFFSET = 0x188,
+    SCENARIO_STAGE_OBJECT_OFFSET = SCENARIO_MISSION_OBJ_188_OFFSET,
+    SCENARIO_MISSION_OBJ_18C_OFFSET = 0x18C,
+    SCENARIO_MISSION_OBJ_190_OFFSET = 0x190,
+};
+
+/* Bit masks for the ScenarioState flag words.
  *
- * The first 0x120 bytes of ScenarioState are four 0x48-byte player records
- * (fn_8001D3C0 initialises index 0..3 with `index * 0x48`; fn_80077328 and
- * fn_8003488C walk the same array).  The offsets below are relative to the
- * first record, which is the one UpdateScenarioManager uses.
- *
- *   0x15  remaining lives / credits, mirrored from the signed BattleState[0]
- *         by the m10 stage initialiser fn_13_CF0, by the round roll-over
- *         fn_8001E508 and by UpdateScenarioManager itself after it advances
- *         the round.  SpawnTimedSpawnObject compares it against a per-spawn
- *         threshold to scale its output, so it is the live player count.
- *   0x18  current hit points of the object tracked by the record, copied from
- *         object +0xDE by the HUD sync fn_80077328.
- *   0x1C  energy / ammo of the tracked object, copied from object +0xEA by
- *         the same sync (fn_8002C19C treats object +0xEA as the shot meter).
- * ------------------------------------------------------------------------- */
-#define SCENARIO_PLAYER_LIVES_OFFSET 0x15
-#define SCENARIO_RECORD_HP_OFFSET 0x18
-#define SCENARIO_RECORD_AMMO_OFFSET 0x1C
-
-/* Four per-player actor variants (0x143..0x146), filled from the round table
- * (+0xB of each entry) by AdvanceMissionRound.  UpdateScenarioManager passes
- * record 0's byte as the third SpawnPlayerActor argument. */
-#define SCENARIO_PLAYER_ACTOR_VARIANT_OFFSET 0x143
-
-/* Pause/exit word at 0x148.  Bit 0 pauses the scenario (UpdateScenarioManager
- * returns early, ScenarioManagerDraw passes the bit on to fn_8003CB48). */
-#define SCENARIO_FLAGS_OFFSET 0x148
-#define SCENARIO_FLAG_PAUSED 0x0001
-/* Stage-completion word at 0x14A (the upper half of the 0x148 word pair).
- * Bit 0x400 is raised on the stage-complete / round-finish path;
- * fn_8001D024 additionally raises bits 0x4 and 0x8 there. */
-#define SCENARIO_STAGE_FLAGS_OFFSET 0x14A
-#define SCENARIO_FLAG_STAGE_DONE 0x0400
-/* Stage finished/exit-requested byte.  The stage-complete path sets it to 1,
- * after which UpdateScenarioManager switches the stage phase to 7 and
- * returns.  Cleared by the stage reset (ResetStageState) and the full scenario
- * reset (fn_8000ECC8). */
-#define SCENARIO_STAGE_END_FLAG_OFFSET 0x14C
-/* Elapsed stage time / countdown pair, advanced by FrameDeltaTime each frame
- * while the stage phase is 5 and clamped by the ZeroFloat/MaxStageTime
- * constants. */
-#define SCENARIO_STAGE_TIME_OFFSET 0x160
-#define SCENARIO_STAGE_TIME_REMAIN_OFFSET 0x164
-/* Frame counter incremented by UpdateScenarioManager while the scenario is
- * not pausing and reset when a stage starts. */
-#define SCENARIO_MISSION_COUNTER_OFFSET 0x15C
-/* First of three 32-bit stage-flag words (0x16C/0x170/0x174).  The stage
- * reset ResetStageState clears all three (0xC bytes at 0x16C); the scenario
- * manager only needs to clear word 0 at startup.
- * The top byte (0x16F) carries the "stage is ending" bit 3 (bit 1 of the
- * byte); fn_8001D024 and fn_8001D1FC raise it on the stage-end paths and
- * UpdateScenarioManager waits for it before running the result countdown. */
-#define SCENARIO_STAGE_FLAG_WORD0_OFFSET 0x16C
-#define SCENARIO_STAGE_ENDING_OFFSET 0x16F
-#define SCENARIO_STAGE_ENDING_FLAG 0x0002
-
-/* Player survival override.  When it is non-zero the weapon update
- * fn_8002C19C clamps the player's hit points to 1 instead of 0, so the player
- * cannot be killed.  fn_8001D5B4 sets it for stages whose per-stage spawn
- * mode is 0 (except stage 0x14), and UpdateScenarioManager forces it for
- * stages 9 and 10. */
-#define SCENARIO_PLAYER_NO_DEATH_OFFSET 0x154
+ * SCENARIO_FLAG_PAUSED lives in the 0x148 word: bit 0 pauses the scenario
+ * (UpdateScenarioManager returns early, ScenarioManagerDraw passes the bit on
+ * to fn_8003CB48).
+ * SCENARIO_FLAG_STAGE_DONE lives in the 0x14A word: bit 0x400 is raised on the
+ * stage-complete / round-finish path; fn_8001D024 additionally raises bits
+ * 0x4 and 0x8 there.
+ * SCENARIO_STAGE_ENDING_FLAG lives in the byte at 0x16F (top byte of stage-flag
+ * word 0); bit 1 is raised by fn_8001D024/fn_8001D1FC on the stage-end paths.
+ */
+enum ScenarioFlag {
+    SCENARIO_FLAG_PAUSED = 0x0001,
+    SCENARIO_FLAG_STAGE_DONE = 0x0400,
+    SCENARIO_STAGE_ENDING_FLAG = 0x0002,
+};
 
 /* Button mask passed to GetPlayerPressingButton when the scenario manager
  * creates the stage timer objects: 0x1000 is the GameCube START button
  * (PAD_BUTTON_START). */
-#define SCENARIO_TIMER_PROMPT_BUTTON 0x1000
-/* Mission parent-object pointer.  Cleared at scenario-manager init and by the
- * full scenario reset fn_8001D904; CreateStageTimerObjects uses it as the
- * CreateObject parent once the stage phase reaches 5. */
-#define SCENARIO_MISSION_PARENT_OFFSET 0x178
-
-/* Object-pointer slots in ScenarioState filled by the stage setup
- * (StartMissionStage) and cleared by the ResetMissionVar* destroy callbacks.
- *
- *   0x17C  0x38-byte object created by StartMissionStage (destroy = ResetMissionVar17C)
- *   0x180  mission object handed to fn_80057378/fn_801272AC/SpawnM4BossController
- *   0x184  0x400-byte mission object container, update = TryDespawnScenarioObject,
- *          destroy = ResetMissionVar184
- *   0x188  mission stage object (destroy = ResetMissionVar188), also kept at
- *          ScenarioManagerObj.stageObject
- *   0x18C  mission object slots cleared by the full scenario reset
- *   0x190
- */
-#define SCENARIO_MISSION_OBJ_17C_OFFSET 0x17C
-#define SCENARIO_MISSION_FLAGS_OFFSET 0x180
-#define SCENARIO_MISSION_OBJ_184_OFFSET 0x184
-#define SCENARIO_MISSION_OBJ_188_OFFSET 0x188
-#define SCENARIO_STAGE_OBJECT_OFFSET SCENARIO_MISSION_OBJ_188_OFFSET
-#define SCENARIO_MISSION_OBJ_18C_OFFSET 0x18C
-#define SCENARIO_MISSION_OBJ_190_OFFSET 0x190
+enum ScenarioButtonMask {
+    SCENARIO_TIMER_PROMPT_BUTTON = 0x1000,
+};
 
 /*
  * DOL game-object header, 0x20 bytes, zeroed by CreateObject.
@@ -236,9 +260,11 @@ extern u32 ScenarioStageActive[];
  *   0xB8  result data ready.  fn_8001DD64 builds the display snapshot and sets
  *         it to 1; UpdateEffectSpawner skips effect spawning while it is set.
  *         UpdateScenarioManager clears it when a new stage starts. */
-#define BATTLE_STAGE_END_PENDING_OFFSET 0xA8
-#define BATTLE_STAGE_END_DELAY_OFFSET 0xB4
-#define BATTLE_RESULT_READY_OFFSET 0xB8
+enum BattleStateOffset {
+    BATTLE_STAGE_END_PENDING_OFFSET = 0xA8,
+    BATTLE_STAGE_END_DELAY_OFFSET = 0xB4,
+    BATTLE_RESULT_READY_OFFSET = 0xB8,
+};
 extern u8 BattleState[];
 
 /* DOL per-stage parameter table at 0x80223560: 92 entries of 0x14 bytes,
