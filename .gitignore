@@ -33,5 +33,5 @@ compile_commands.json
 # Miscellaneous
 /*.txt
 *.exe
-/config/GF7E01/m8/symbols.db
+*.db
 /AGENTS.md

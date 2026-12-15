@@ -2,6 +2,9 @@
 #include "m2c_macros.h"
 #include "main/game_object.h"
 
+
+extern void UpdateMissionEffect();
+
 extern M2C_UNK fn_8008C92C();
 extern M2C_UNK fn_800317AC();
 extern M2C_UNK fn_80027C58();

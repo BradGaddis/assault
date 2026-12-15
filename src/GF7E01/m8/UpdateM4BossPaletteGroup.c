@@ -10,12 +10,11 @@ void UpdateM4BossPaletteGroup(u32 id) {
         if (e->id == 0) continue;
         if (e->id == id) return;
         s = (Sub *) e->chunks;
-        for (j = 0; j < 0xC0; j += 3) {
+        for (j = 0; j < 0xC0; j += 3, s += 4) {
             if (s[0].unk0 + s[0].unkA != 0) s[0].unk6 |= 1;
             if (s[1].unk0 + s[1].unkA != 0) s[1].unk6 |= 1;
             if (s[2].unk0 + s[2].unkA != 0) s[2].unk6 |= 1;
             if (s[3].unk0 + s[3].unkA != 0) s[3].unk6 |= 1;
-            s += 4;
         }
     }
 }

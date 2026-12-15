@@ -12,6 +12,10 @@
 enum SceneStateOffset {
     SCENE_STATE_SIZE = 0x1AC,
     SCENE_STAGE_ID_OFFSET = 0x13C,
+    /* Game mode byte (0 = normal mission; other values select versus/special
+     * mission variants).  See globals/GameState.h, which names the same byte
+     * isVersusMode. */
+    SCENE_GAME_MODE_OFFSET = 0x13E,
     SCENE_STAGE_PHASE_OFFSET = 0x142,
 
     /* Stage-completion watch slot.  +0x00 holds a GameObjectHeader pointer
@@ -333,6 +337,31 @@ s32 IsStageFadeOutRunning(void);
 void AttachWeaponTrailA(s32, s32, s32, f32);
 void AttachWeaponTrailB(s32, s32, f32);
 void AttachWeaponTrailDefault(s32, s32, f32);
+
+/*
+ * Timed mission-actor waypoint callbacks.  SpawnMissionActorTimed installs two
+ * of these per prop-spawn descriptor (lbl_11_data_28) at actor+0x190 and
+ * actor+0x194.  UpdateMissionActor calls them with the actor's target vector
+ * (actor+0x120) whenever it advances to the next waypoint, so each callback
+ * reloads that vector with the next target point.
+ *
+ * The B/C/D/E variants match the SetRandomSpawnPositionB..E entries they ship
+ * next to in the spawn table; B is the only one that picks its point at
+ * random.
+ */
+void SetTargetPositionB(f32 *target);
+void SetTargetPositionC(f32 *target);
+void SetTargetPositionD(f32 *target);
+void SetTargetPositionE(f32 *target);
+
+/*
+ * Damage callback installed at object+0xC4 by SpawnObjectFromTableEntry for
+ * breakable scene props.  A hit with a non-zero damage kind is ignored (the
+ * prop only reacts to the default kind); otherwise the hit is forwarded to
+ * the linked boss/state object cached at self+0x220 as long as its id word
+ * still matches self+0x224, and then the common damage handler runs.
+ */
+u32 ForwardDamageToLinkedObject(void *self, const void *hit, u32 damage);
 
 void TryDespawnSceneObject(SceneObjectHeader *obj);
 

@@ -1,12 +1,12 @@
 #include "dolphin/types.h"
 
-extern u8 fn_11_1A48[];
+extern u8 SetTargetPositionB[];
 extern u8 SetRandomSpawnPositionB[];
-extern u8 fn_11_1BD4[];
+extern u8 SetTargetPositionC[];
 extern u8 SetRandomSpawnPositionC[];
-extern u8 fn_11_1D0C[];
+extern u8 SetTargetPositionD[];
 extern u8 SetRandomSpawnPositionD[];
-extern u8 fn_11_1E44[];
+extern u8 SetTargetPositionE[];
 extern u8 SetRandomSpawnPositionE[];
 extern u8 SetRandomSpawnPosition[];
 extern u8 InitCutsceneObject[];
@@ -91,7 +91,7 @@ extern u8 lbl_80233A5C[];
 extern u8 lbl_80234320[];
 
 u8* jumptable_11_data_0[10] = {(u8*) UpdateSceneManager + 0xC8, (u8*) UpdateSceneManager + 0x11C, (u8*) UpdateSceneManager + 0x15C, (u8*) UpdateSceneManager + 0x304, (u8*) UpdateSceneManager + 0x3AC, (u8*) UpdateSceneManager + 0x830, (u8*) UpdateSceneManager + 0x54C, (u8*) UpdateSceneManager + 0x7DC, (u8*) UpdateSceneManager + 0x830, (u8*) UpdateSceneManager + 0x4D4};
-u8* lbl_11_data_28[26] = {(u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionD + 0x0, (u8*) fn_11_1D0C + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionE + 0x0, (u8*) fn_11_1E44 + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionC + 0x0, (u8*) fn_11_1BD4 + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionB + 0x0, (u8*) fn_11_1A48 + 0x0, (u8*) 0x0063000A, (u8*) 0x02000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionD + 0x0, (u8*) 0x00000000, (u8*) 0x00000000};
+u8* lbl_11_data_28[26] = {(u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionD + 0x0, (u8*) SetTargetPositionD + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionE + 0x0, (u8*) SetTargetPositionE + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionC + 0x0, (u8*) SetTargetPositionC + 0x0, (u8*) 0x00630014, (u8*) 0x03000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionB + 0x0, (u8*) SetTargetPositionB + 0x0, (u8*) 0x0063000A, (u8*) 0x02000000, (u8*) SetRandomSpawnPosition + 0x0, (u8*) SetRandomSpawnPositionD + 0x0, (u8*) 0x00000000, (u8*) 0x00000000};
 u8* jumptable_11_data_90[9] = {(u8*) UpdateSceneSequence + 0x228, (u8*) UpdateSceneSequence + 0x3EC, (u8*) UpdateSceneSequence + 0x48C, (u8*) UpdateSceneSequence + 0x51C, (u8*) UpdateSceneSequence + 0x564, (u8*) UpdateSceneSequence + 0x388, (u8*) UpdateSceneSequence + 0x3CC, (u8*) UpdateSceneSequence + 0x510, (u8*) UpdateSceneSequence + 0x7C0};
 u8* gap_04_000000B4_data[1] = {(u8*) 0x00000000};
 u8 lbl_11_data_B8[8] = { 0x40, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };

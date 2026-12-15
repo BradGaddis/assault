@@ -1,8 +1,0 @@
-#include "dolphin/types.h"
-#include "m2c_macros.h"
-
-void CopyVec3(void *__restrict arg0, void *__restrict arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-}
